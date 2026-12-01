@@ -7,4 +7,5 @@
 - [x] **Faz 5 — Ofis ekranı:** yerel sayfa; ajan masaları, durum ışıkları, teslimler, zaman çizelgesi, defter.
 - [x] **Faz 6 — Zamanlayıcı:** her gün otomatik koşu (masaüstü uygulaması zamanlanmış görevi; 2026-12-01: açılışta çalışacak şekilde 07:00 + kaçan koşu telafisi, ADR-009).
 - [ ] **Faz 7 — 2 hafta gözlem:** kabul oranı, takılma noktaları, kural güncellemeleri, haftalık değerlendirme.
-- [ ] **Sonra:** Vercel'de yayın · Türkçe sürüm · Kariyer, Web Sitesi, Routez departmanları.
+- [x] **Türkçe sürüm (2026-12-01):** `/tr`, Çevirmen ajanı + Bekçi çeviri turu, arşiv çevirisi (ADR-010).
+- [ ] **Sonra:** Vercel'de yayın · Kişisel Site departmanı · Kariyer, Routez departmanları.

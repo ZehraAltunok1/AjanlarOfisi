@@ -57,3 +57,17 @@
 - **Ek düzeltme:** Git Bash'te `TZ=Europe/Istanbul` tanınmıyor (zoneinfo yok) ve UTC veriyordu; kayıtlar 3 saat geriydi.
   Artık `date +%Y-%m-%dT%H:%M:%S%:z` (Windows saat dilimi = Türkiye). 2026-11-24 kayıtları olduğu gibi bırakıldı.
 - **Sonuç:** Zehra'nın yapması gereken: Code sekmesini açmak, giriş uyarısı çıkarsa yeniden girmek.
+
+## ADR-010: Türkçe sürüm — Çevirmen ajanı (2026-12-01)
+- **Bağlam:** Zehra blogun Türkçe bir alternatifini istedi. Seçenekler: (a) Yazar iki dilde yazar, (b) ayrı bir Çevirmen
+  ajanı kabul edilmiş İngilizceyi çevirir. Zehra (b)'yi ve eski 3 sayının da çevrilmesini seçti.
+- **Karar:**
+  - Site: sayfalar `[...lang]` rotasına taşındı; İngilizce adresler aynı kaldı, Türkçe `/tr/...`. Türkçe yazılar
+    `blog/src/content/posts/tr/` altında **İngilizceyle aynı dosya adıyla** (`lang: tr`); iki dil birbirine bu adla bağlanır.
+    Sayı numaraları dilden bağımsız (No. 002 iki dilde de 002). Başlıkta dil anahtarı, `hreflang`, dil başına RSS (`/tr/rss.xml`).
+  - Akış: … → Bekçi **kabul** (İngilizce) → **Çevirmen** (`03-ozet.tr.md`, `04-makale.tr.md`) → **Bekçi çeviri turu**
+    (ölçüt İngilizce taslak; en fazla 2 red) → Zehra'nın tek "onayla"sı iki dili birlikte yayınlatır.
+  - Doğrulama yalnızca İngilizcede yapılır; çeviri yeni bilgi ekleyemez, bir şey çıkaramaz (`kurallar.md` → "Türkçe çeviri").
+  - Etiketler (`tags`) iki dilde aynı İngilizce kısaltmalar (adresler için).
+- **Sonuç:** Günlük koşu biraz uzar (bir ajan + bir bekçi turu). Çeviri takılırsa İngilizce yine onaya hazır kalır.
+  Arşiv çevirisi tek seferlik bir koşuyla `takimlar/blog/ceviri-arsiv/` altında yapıldı (eski koşu kayıtlarına dokunulmadı).

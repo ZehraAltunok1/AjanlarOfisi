@@ -1,5 +1,12 @@
 # İlerleme günlüğü
 
+## 2026-12-01 (gece) — Zehra + Claude
+- **Yapıldı:** Ön sayfadaki makale rozeti yalnızca makalenin kaynaklarını sayıyor (3; önceden brief dahil 12).
+- **Türkçe sürüm (ADR-010, dal `feat/turkish-edition`):** site `/tr` altında iki dilli (dil anahtarı, hreflang, `/tr/rss.xml`);
+  yeni **Çevirmen** ajanı + Bekçi çeviri turu; günlük koşu, takım, kayıt formatı, Yayıncı güncellendi; ofiste Çevirmen masası.
+- **Arşiv çevirisi:** 3 sayı / 6 yazı → Bekçi tur 1 kabul → onay bekliyor (`takimlar/blog/ceviri-arsiv/`).
+- **Sıradaki:** Zehra'nın onayı → yayın → dalı main'e birleştirme (push sorulur). Kişisel Site departmanı için anayasa Madde 7 kararı.
+
 ## 2026-12-01 — Zehra + Claude
 - **Sorun:** 27 Kas–1 Ara arası otomatik koşu olmadı. Günlükler: uygulama o günler kapalıydı / Code sekmesi açılmadı;
   1 Aralık'ta kaçan koşu tetiklendi ama Claude girişi eskidiği için oturum açılamadı. Ayrıca Git Bash `TZ=Europe/Istanbul`

@@ -6,7 +6,7 @@
 
 ## 0. Dil
 - Zehra ile iletişim: **Türkçe**.
-- Blog içeriği: **İngilizce** (Türkçe sonra eklenecek — site baştan i18n'e hazır kurulur).
+- Blog içeriği: **İngilizce**, ardından Çevirmen ajanının Türkçe çevirisi (`/tr`, ADR-010).
 - Kod, değişken adları, commit mesajları: İngilizce, Conventional Commits.
 
 ## 1. Organizasyon
@@ -16,7 +16,8 @@ Zehra (patron, yayın onayı)
      ├─ haber-avcisi   (alt ajan)  kaynakları tarar
      ├─ dogrulayici    (alt ajan)  iddiaları doğrular
      ├─ yazar          (alt ajan)  özet + makale yazar
-     ├─ bekci          (alt ajan, Haiku)  kurallara göre denetler
+     ├─ bekci          (alt ajan, Haiku)  kurallara göre denetler (çeviriyi de)
+     ├─ cevirmen       (alt ajan)  kabul edilen yazıları Türkçeye çevirir
      └─ yayinci        (alt ajan)  onaylı taslağı blog'a yerleştirir
 ```
 Alt ajan tanımları: `.claude/agents/*.md`. Takımın iş tarifi: `takimlar/blog/takim.md`.
