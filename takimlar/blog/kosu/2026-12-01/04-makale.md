@@ -5,7 +5,7 @@ date: 2026-12-01
 status: draft
 tags: [ai, policy, safety]
 summary: "On Nov 30, Anthropic and OpenAI each published a plan to pace advanced AI; one asks for binding law, the other proposes capability thresholds."
-deck: "Anthropic's CEO calls for binding law and delays a training run, while OpenAI proposes capability thresholds and assigns no specific government role"
+deck: "Anthropic's Dario Amodei calls for binding law and delays a training run, while OpenAI proposes capability thresholds and assigns no specific government role"
 readingMinutes: 5
 ---
 On Nov 30, two AI developers published proposals to slow down. Anthropic's Dario Amodei released the second part of an essay titled "We Must Pace the Frontier" [1]. OpenAI, in a post by Sam Altman, Greg Brockman and the company, argued that people must remain in control of the future [2]. "The frontier" here means the most capable AI models. Both texts treat the speed of development as something to manage. They differ on who should do the managing.

@@ -7,8 +7,8 @@
 - **Yapıldı:** Görev açılışta çalışacak şekilde 07:00'ye alındı (kaçan koşu açılışta telafi edilir), saat komutu düzeltildi (ADR-009).
   Ofise figüran eklendi: Enes Ercan (Zehra'nın yanında).
 - **Koşu 2026-12-01 (elle):** 14 aday → 10 ✅ / 4 🟡 / 1 ⛔ → brief 7 madde + Deep Dive "Anthropic and OpenAI Both Propose Slowing the Frontier".
-  Bekçi tur 1 red (GitHub rakamı, CEO unvanı), tur 2 red (unvan `deck` satırında kalmış) → **takıldı**, karar Zehra'da.
-- **Sıradaki:** Zehra'nın kararı (3. tur ya da red); kaynaklar.md ve "düzeltmeyi bütün dosyada ara" kural önerileri.
+  Bekçi tur 1 red (GitHub rakamı, CEO unvanı), tur 2 red (unvan `deck` satırında kalmış) → takıldı; Zehra 3. tura izin verdi → tur 3 **kabul**, onay bekliyor.
+- **Sıradaki:** Zehra'nın yayın onayı; kaynaklar.md ve "düzeltmeyi bütün dosyada ara" kural önerileri.
 
 ## 2026-11-26 (2) — Zehra + Claude
 - **Yapıldı:** Faz 6 — zamanlayıcı. Masaüstü uygulamasında zamanlanmış görev `noonwire-gunluk-kosu`

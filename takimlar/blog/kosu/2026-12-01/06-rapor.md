@@ -1,13 +1,13 @@
 # Günün raporu — 2026-12-01
 
-**Durum:** takıldı — Bekçi 2. turda da red verdi (ANAYASA Madde 5: en fazla 2 red). Karar Zehra'da.
+**Durum:** onay bekliyor (Zehra) — Bekçi 2. turda takıldı; Zehra 3. tura istisna izni verdi, Bekçi tur 3'te **kabul** etti.
 
 | Adım | Ajan | Sonuç |
 |---|---|---|
 | Tarama | haber-avcisi | 30 sayfa (tavan), 14 aday. Cloudflare blogunda ajanlara yönelik bir talimat bloğu görüldü, uygulanmadı. |
 | Doğrulama | dogrulayici | 10 ✅ / 4 🟡 / 1 ⛔ (28 sayfa). ⛔: TechCrunch'ın "Nvidia 30 Kasım'da takip şartlı yeni çip kontrolleri" alt iddiası. Kafes saldırısının birincil kaynağı (Anthropic formal-math deposu) bulundu. Yazar'a 8 düzeltme. |
 | Yazım | yazar | Brief 7 madde; Deep Dive "Anthropic and OpenAI Both Propose Slowing the Frontier" (~870 kelime, 3 kaynak, 2 birincil). |
-| Denetim | bekci (Haiku) | Tur 1 **red**: GitHub rakamı (ağustos sonu 1,89M, "1,9M+" yazılmış) + makalede doğrulanmamış CEO unvanı. Tur 2 **red**: unvan gövdeden çıkmış ama `deck` satırında kalmış. |
+| Denetim | bekci (Haiku) | Tur 1 **red**: GitHub rakamı (ağustos sonu 1,89M, "1,9M+" yazılmış) + makalede doğrulanmamış CEO unvanı. Tur 2 **red**: unvan gövdeden çıkmış ama `deck` satırında kalmış. Tur 3 (Zehra istisnası) **kabul**: yalnızca `deck` düzeltildi. Red olmayan notlar: "Both documents are dated Nov 30" atfı [3]'e daraltılabilir; "kimleri etkiliyor" bölümü yok. |
 
 ## Brief maddeleri
 1. Anthropic delays its next model and asks for laws to pace AI
@@ -31,6 +31,5 @@ Yer bulamayan ✅: OpenAI+AWS, ty 1.0, Meta IRL.
 - Süre: ~14 dk (21:21 → 21:35).
 
 ## Zehra'ya
-Seçenekler:
-- **"3. tura izin ver"** → Yazar yalnızca `deck` satırını düzeltir, Bekçi 3. tur bakar; kabul ederse onayına gelir.
-- **"reddet: <gerekçe>"** → bugün sayı çıkmaz, gerekçe deftere ders olarak düşer.
+Taslaklar: `03-ozet.md`, `04-makale.md`. "onayla" → Yayıncı siteye koyar ve build alır. "reddet: <gerekçe>" → defter'e ders olur.
+(Geçmiş: 2. turdan sonra takıldı; Zehra "3. tura izin ver" dedi.)

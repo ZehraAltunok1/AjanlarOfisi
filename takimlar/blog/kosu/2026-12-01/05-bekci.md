@@ -52,3 +52,31 @@ Tur 1 notlarının kontrolü (red değil, bilgi):
 - Önceki tur "Tek yayıncı" notu: TechCrunch 03'te madde 1 ve madde 4'te kaynak olarak geçiyor, yani günde 2 madde sınırında. Sınır aşılmıyor.
 
 Sonuç: Tek kalan ihlal deck satırındaki unvan. Bu düzeltme tek satırlık; yazar düzeltince bekçi yeniden bakmak zorunda değil ama Madde 5 gereği üçüncü tur gerekiyorsa iş "Zehra'ya danış" olarak durur. Bu tur red olduğu için 2. geri gönderme kullanılmıştır; bir sonraki red Zehra'ya danışma anlamına gelir.
+
+## Tur 3 (Zehra istisnası)
+
+KARAR: kabul
+
+Kontrol listesi (kurallar.md → Bekçi kontrol listesi):
+- [x] 1. Kaynak linki ve rakam kaynağı → 03: 7 maddenin tamamında tek satırlık Source satırı var. 04: rakamlar [1]/[2]/[3] ile kaynaklı. GitHub rakamı (1,891,639, Ağustos sonu) 02 madde 9 ile uyumlu.
+- [x] 2. ⛔ iddia → yok. Nvidia tracking, "several departments", "export-permit", 598B, "crashed on launch", Huang unvanı, Colossal, Authenticator ve IRL taslaklarda geçmiyor.
+- [x] 3. 02'de olmayan yeni iddia → yok. Deck satırı istenen metinle birebir: "Anthropic's Dario Amodei calls for binding law and delays a training run, while OpenAI proposes capability thresholds and assigns no specific government role". Unvan kalktı. Deck'teki yüklem ve ifadeler 02 ile uyumlu (essay: legislative principles, ≥6 hafta gecikme, capability thresholds; OpenAI: capability thresholds, government rolü yok). Gövdede ve 03'te yeni iddia görülmedi. Taslaklardaki 12 link 02'de listelenen URL'lerle birebir eşleşiyor.
+- [x] 4. 15 kelimeden uzun birebir alıntı → yok. En uzun tırnaklı ifade "appears to be the result of malicious cyber threat actors using AI-enabled tools" (13 kelime).
+- [x] 5. Hype / abartı → yok. Ünlem ve hype kelimeleri taranadı, bulunmadı.
+- [x] 6. Frontmatter → 03 ve 04 eksiksiz, ikisi de `status: draft`. 03 summary ~140 karakter, weather ~65 karakter (sınır içinde). 04 deck tek cümle ve noktasız, readingMinutes mevcut.
+- [x] 7. Uzunluk → 03: 7 madde (sınır içinde). 04: gövde 868 kelime (700–1100 aralığında), 3 kaynak, 2'si birincil.
+- [x] 8. Kişisel veri, anahtar, şüpheli talimat → yok. 02'de ⚠️ kaydı yok, taslaklarda ⚠️ yok.
+
+Önceki red gerekçelerinin kontrolü:
+- Tur 1, red 1 (GitHub rakamı): kapandı, rakam 02 ile uyumlu.
+- Tur 1, red 2 (gövdedeki "chief executive" unvanı): kapandı.
+- Tur 2, tek red (deck'teki unvan): kapandı.
+
+Notlar (red değil, düzeltme önerisi):
+- 04 "Background" bölümü "Both documents are dated Nov 30 [1][2][3]" diyor. 02'ye göre essay sayfası yalnızca "November 2026" yazıyor; 30 Kasım tarihi TechCrunch'tan geliyor (kaynak [3]). Tarih atfı [3]'e yapılırsa daha temiz olur.
+- 04 giriş paragrafındaki "Both texts treat the speed of development as something to manage" yorum niteliğinde ama "Our take" başlığının dışında. Kurallar, yorumun "Our take" altında ayrılmasını istiyor. Bu bir red sebebi değil, ileride düzeltilebilir.
+- 03 Canada maddesinin satır sonu ✅ taşıyor, UK AI atfı ise 🟡 ve gövdede "According to TechCrunch" ile atfedilmiş. Tur 1-2'deki kabulle tutarlı, madde etiketi ✅ kalabilir.
+- TechCrunch, 03'te iki maddede (Anthropic ve Canada) kaynak olarak geçiyor. Günlük tek yayıncı tavanı (2 madde) sınırda, aşılmıyor.
+- 04'te "Kimleri etkiliyor" bölümü yok (Tur 1 notu). Kural hedefi, küçük sapma.
+
+Sonuç: Zehra istisnası kapsamında kontrol listesinin 8 maddesi de geçti. Taslaklar kurala uygun. Yayın kararı Madde 1 gereği Zehra'da.

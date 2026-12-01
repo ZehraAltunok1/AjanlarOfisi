@@ -16,3 +16,10 @@
 {"t":"2026-12-01T21:34:05+03:00","ajan":"bekci","olay":"basladi","kimden":"yayin-yonetmeni","not":"tur 2"}
 {"t":"2026-12-01T21:34:42+03:00","ajan":"bekci","olay":"red","cikti":"05-bekci.md","kimden":"bekci","kime":"yayin-yonetmeni","not":"tur 2: 04 deck satirinda hala 'Anthropic's CEO' unvani; tek satir duzeltme; diger maddeler kabul"}
 {"t":"2026-12-01T21:35:15+03:00","ajan":"yayin-yonetmeni","olay":"takildi","cikti":"06-rapor.md","kime":"zehra","not":"bekçi 2. tur red: makale deck satırında doğrulanmamış CEO unvanı; Zehra karar verecek"}
+{"t":"2026-12-01T21:38:07+03:00","ajan":"zehra","olay":"kabul","kimden":"zehra","kime":"yayin-yonetmeni","not":"3. bekçi turuna istisna izni (yalnızca deck satırı)"}
+{"t":"2026-12-01T21:38:07+03:00","ajan":"yazar","olay":"basladi","kimden":"yayin-yonetmeni","not":"bekçi tur 2 düzeltmesi: deck"}
+{"t":"2026-12-01T21:38:11+03:00","ajan":"yazar","olay":"bitti","cikti":"04-makale.md","not":"deck düzeltildi"}
+{"t":"2026-12-01T21:38:25+03:00","ajan":"yazar","olay":"teslim","cikti":"04-makale.md","kimden":"yazar","kime":"bekci","not":"deck düzeltildi"}
+{"t":"2026-12-01T21:38:25+03:00","ajan":"bekci","olay":"basladi","kimden":"yayin-yonetmeni","not":"tur 3 (Zehra istisnası)"}
+{"t":"2026-12-01T21:39:21+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","kimden":"bekci","kime":"yayin-yonetmeni","not":"tur 3: kontrol listesi gecti (deck duzeltildi); notlar red degil"}
+{"t":"2026-12-01T21:39:31+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"03-ozet.md, 04-makale.md","kime":"zehra","not":"bekçi tur 3 kabul (Zehra istisnası)"}
