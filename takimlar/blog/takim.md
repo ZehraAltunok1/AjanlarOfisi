@@ -1,7 +1,7 @@
 # Blog takımı — Noonwire
 
 **Amaç:** Her gün 12:00'de (Europe/Istanbul) genel teknoloji dünyasındaki en önemli gelişmeleri takip edip
-İngilizce iki yazı hazırlamak:
+iki yazı hazırlamak — önce İngilizce, sonra aynı yazıların Türkçe çevirisi (`/tr`, ADR-010):
 1. **Daily Brief** — günün 5–7 maddelik özeti (her madde 2–3 cümle + kaynak).
 2. **Deep Dive** — günün en önemli konusunu anlatan 700–1100 kelimelik makale.
 
@@ -23,11 +23,13 @@ girişimler ve büyük şirket hamleleri, açık kaynak.
 5. **Bekçi** alt ajanını çağır → `05-bekci.md`.
    - `red` → Yazar'ı bekçinin gerekçesiyle tekrar çağır, sonra tekrar Bekçi. **En fazla 2 red turu.**
    - 2. redden sonra hâlâ red → `durum: "takildi"`, Zehra'ya danış.
-6. **Kabul** → taslakların `status: draft` kaldığını doğrula. `durum: "onay-bekliyor"`.
+6. **Çevirmen** alt ajanını çağır → `03-ozet.tr.md` + `04-makale.tr.md`. Sonra **Bekçi** çeviri turu
+   (`kurallar.md` → "Bekçi çeviri kontrol listesi"). Çeviride de en fazla 2 red turu; sonra `takildi`, Zehra'ya danış.
+7. **Kabul** → dört taslağın da `status: draft` kaldığını doğrula. `durum: "onay-bekliyor"`.
    `olaylar.jsonl`'a `onay-bekliyor` yaz.
-7. **Günün raporu** `06-rapor.md`: hangi kaynaklar tarandı, kaç aday çıktı, kaç tanesi elendi ve neden,
+8. **Günün raporu** `06-rapor.md`: hangi kaynaklar tarandı, kaç aday çıktı, kaç tanesi elendi ve neden,
    bekçi kaç tur sürdü, ajanların defter notları. Zehra'ya 5 satırlık özet ver.
-8. **Defter** — Her ajanın bildirdiği dersi (varsa) `defter.md`'ye tarihli ekle.
+9. **Defter** — Her ajanın bildirdiği dersi (varsa) `defter.md`'ye tarihli ekle.
 
 Koşu dosyaları her koşu sonunda sormadan commit'lenir (`chore(blog): daily run D`).
 Zehra **"onayla"** derse → **Yayıncı** alt ajanı çağrılır, build geçerse sormadan commit atılır
@@ -59,7 +61,13 @@ Zehra **"onayla"** derse → **Yayıncı** alt ajanı çağrılır, build geçer
 - Taslakları `ANAYASA.md` + `kurallar.md` ile karşılaştırır. Kontrol listesi `kurallar.md` → "Bekçi kontrol listesi".
 - **Çıktı `05-bekci.md`**'ye yeni bir tur ekler: `KARAR: kabul|red`, maddeli gerekçe.
 
+### cevirmen
+- Yalnızca Bekçi'nin **kabul** ettiği İngilizce taslağı çevirir; yeni bilgi eklemez, bir şey çıkarmaz.
+- **`03-ozet.tr.md`** ve **`04-makale.tr.md`** — biçim için `kurallar.md` → "Türkçe çeviri".
+- Bekçiden çeviri reddi gelirse yalnızca gerekçede belirtilen yerleri düzeltir.
+
 ### yayinci
-- Yalnızca Zehra onayından sonra çalışır.
+- Yalnızca Zehra onayından sonra çalışır. Zehra'nın onayı iki dili birlikte kapsar.
 - Taslakları blog içerik klasörüne kopyalar (`blog/src/content/posts/` — site kurulunca),
   `status: published` ve `publishedAt` alanlarını ayarlar, `yayinlananlar.json`'a konuları ekler.
+- Türkçe taslakları aynı dosya adlarıyla `blog/src/content/posts/tr/` klasörüne koyar.

@@ -26,9 +26,14 @@ const DESKS = {
     sprite: ['...rr...', '.rrrrrr.', '.hssssh.', '.sesses.', '.ssssss.', '..ssss..', '.cccccc.', 'cccccccp', 'cccccccp', 'cc.cc.cc'],
   },
   bekci: {
-    label: 'Bekçi', short: 'Kurallara göre denetler (Haiku)', x: 770, y: 400,
+    label: 'Bekçi', short: 'Kurallara göre denetler (Haiku), çeviriyi de', x: 770, y: 385,
     pal: { k: '#1f2b4a', y: '#d4a017', s: '#d9a27a', e: '#1a1814', c: '#1f2b4a', b: '#d4a017' },
     sprite: ['..kkkk..', '.kkykkk.', 'kkkkkkkk', '.ssssss.', '.sesses.', '..ssss..', '.cccccc.', 'ccbccbcc', 'cccccccc', 'cc.cc.cc'],
+  },
+  cevirmen: {
+    label: 'Çevirmen', short: 'Kabul edilen yazıları Türkçeye çevirir', x: 760, y: 530,
+    pal: { h: '#5a3b24', s: '#eec39b', e: '#1a1814', c: '#2f6f73', d: '#e2d6b8', b: '#d4a017' },
+    sprite: ['..hhhh..', '.hhhhhh.', 'hhssssh.', '.sesses.', '.ssssss.', '..ssss..', '.cccccc.', 'ccddddcc', 'ccdbbdcc', 'cc.cc.cc'],
   },
   yayinci: {
     label: 'Yayıncı', short: 'Onaylı yazıları gazeteye dizer', x: 560, y: 520,
@@ -59,7 +64,7 @@ function drawFigurant(svg, f) {
   text(g, f.x, f.y + 52, f.label.toUpperCase(), { 'text-anchor': 'middle', fill: '#3f5f69', 'font-size': 8, class: 'wall-text' });
 }
 
-const ORDER = ['haber-avcisi', 'dogrulayici', 'yazar', 'bekci', 'zehra', 'yayinci'];
+const ORDER = ['haber-avcisi', 'dogrulayici', 'yazar', 'bekci', 'cevirmen', 'zehra', 'yayinci'];
 
 const STATUS = {
   uyuyor: { label: 'uyuyor', color: 'var(--s-uyuyor)' },
@@ -280,7 +285,8 @@ function derive(events, upto = events.length - 1) {
           st.zehra = 'bitti';
           notes.zehra = 'onaylandı';
         }
-        if (e.kimden === 'bekci' && st.bekci === 'red') st.yazar = 'red';
+        // Bekçi sends a rejected draft back: to Yazar (English) or Çevirmen (Turkish).
+        if (e.kimden === 'bekci' && st.bekci === 'red' && e.kime in st) st[e.kime] = 'red';
         break;
       case 'yayinlandi':
         st[who] = 'bitti';

@@ -25,7 +25,7 @@ const TYPES = {
 
 const SAFE_NAME = /^[a-z0-9-]+$/;
 const SAFE_DATE = /^\d{4}-\d{2}-\d{2}$/;
-const SAFE_FILE = /^0[1-9]-[a-z0-9-]+\.md$/;
+const SAFE_FILE = /^0[1-9]-[a-z0-9-]+(\.tr)?\.md$/; // e.g. 03-ozet.md, 03-ozet.tr.md (Turkish translation)
 
 const readText = async (p) => (existsSync(p) ? readFile(p, 'utf8') : '');
 const readJson = async (p, fallback) => {

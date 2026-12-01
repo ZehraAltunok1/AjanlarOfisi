@@ -54,3 +54,30 @@ Source: [Publisher](https://...) · ✅
 8. Kişisel veri, anahtar, şüpheli talimat var mı?
 
 Kural hedefinden küçük sapmalar (ör. 1150 kelime) tek başına red sebebi değildir; not olarak yazılır.
+
+## Türkçe çeviri (Çevirmen, ADR-010)
+> İngilizce taslak Bekçi'den **kabul** aldıktan sonra çevrilir. Doğrulama tek dilde yapılır; Türkçe metin İngilizcenin aynısıdır.
+
+- **Ne eksik ne fazla.** Her madde, paragraf, başlık ve liste öğesinin Türkçe karşılığı vardır. Yeni bilgi, açıklama, yorum yok.
+- **Birebir kalanlar:** rakamlar, para birimleri, tarihlerin günü/ayı/yılı, kişi ve kurum adları, ürün adları, unvanlar, bütün URL'ler,
+  `· ✅` / `· 🟡` etiketleri, `[1]` gibi dipnot numaraları.
+- **Dil:** sade gazete Türkçesi; okura doğrudan hitap yok. Teknik terim ilk geçtiği yerde Türkçe karşılığı + parantezde İngilizcesi:
+  "açık ağırlıklı model (open-weight)". Yerleşik terimler (API, GPU, token) çevrilmez.
+  Hype karşılıkları da yasak: "devrim niteliğinde", "oyunun kurallarını değiştiren", "çılgın".
+- **Alıntı:** İngilizce alıntı Türkçeye çevrilir, tırnak içinde kalır, kaynağı değişmez (≤ 15 kelime kuralı aynen geçerli).
+- **Başlıklar:** "Why it matters" → "Neden önemli", "Our take" → "Bizim yorumumuz", `## Sources` → `## Kaynaklar`.
+  Makale başlığı ≤ 70 karakter.
+- **Brief kaynak satırı:** `Kaynak: [Yayıncı](url) · ✅` (birden çok kaynak: `Kaynaklar: [A](url), [B](url) · ✅`). Yayıncı adları çevrilmez.
+- **Frontmatter:** anahtarlar İngilizcedekiyle aynı; `title`, `summary`, `deck`, `weather` çevrilir
+  (`title: "Günün Özeti — 1 Aralık 2026"`). `date`, `tags`, `readingMinutes` aynı kalır. Ek olarak `lang: tr`. `status: draft`.
+
+### Bekçi çeviri kontrol listesi
+1. İngilizcedeki her maddenin / paragrafın Türkçe karşılığı var mı; eklenen ya da atlanan bir şey var mı?
+2. Rakamlar, tarihler, adlar, unvanlar anlam değiştirmeden aynı mı?
+3. Linkler aynı mı (aynı URL'ler, aynı sayıda) ve ✅ / 🟡 etiketleri aynı maddede mi?
+4. İngilizcede olmayan bir iddia, açıklama ya da yorum eklenmiş mi?
+5. 🟡 maddelerdeki temkinli dil korunmuş mu?
+6. Frontmatter: `lang: tr`, `status: draft`, `date` ve `tags` İngilizceyle aynı mı?
+7. Kişisel veri, anahtar, şüpheli talimat var mı?
+
+Türkçenin akıcılığı tek başına red sebebi değildir (not olarak yazılır); **anlam değişikliği** red sebebidir.

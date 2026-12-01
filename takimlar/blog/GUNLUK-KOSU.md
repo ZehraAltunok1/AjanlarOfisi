@@ -32,18 +32,25 @@ Sıra (her teslimden sonra `olaylar.jsonl`'a `teslim` satırı yaz, `kimden`/`ki
 4. **bekci** → `model: "haiku"` parametresiyle çağır → `05-bekci.md`.
    - `red` → Yazar'ı (mümkünse aynı ajana SendMessage ile) bekçinin gerekçeleriyle tekrar çağır, sonra Bekçi 2. tur.
    - **En fazla 2 red turu.** 2. turda da red → `durum: "takildi"`, `olaylar.jsonl`'a `takildi`, raporla ve dur.
+5. **cevirmen** → yalnızca İngilizce **kabul** aldıktan sonra → `03-ozet.tr.md` + `04-makale.tr.md`.
+   Teslim satırı: `kimden: bekci` → `kime: cevirmen`.
+6. **bekci** çeviri turu → `model: "haiku"`; isteme "Bu bir **çeviri turu**: `kurallar.md` → Bekçi çeviri kontrol listesi;
+   ölçüt İngilizce taslak" yaz → `05-bekci.md`'ye `## Translation round <n>`.
+   - `red` → Çevirmen'i (SendMessage) gerekçeyle tekrar çağır, sonra Bekçi. **En fazla 2 red turu**; sonra `takildi`, raporla ve dur
+     (İngilizce taslaklar onaya hazır kalır; raporda "Türkçe takıldı" diye belirt).
 
 ## 3. Kapanış
-1. `03` ve `04`'ü kendin oku: `status: draft` mı, kaynak satırları var mı, bariz bir sorun var mı (varsa raporda belirt; metni değiştirme).
-2. `06-rapor.md` yaz (bkz. önceki koşular: tablo — tarama / doğrulama / yazım / denetim; elenenler; gözlemler; "Zehra'ya" bölümü).
+1. `03`, `04` ve Türkçe `.tr.md` karşılıklarını kendin oku: `status: draft` mı, kaynak satırları var mı, linkler iki dilde aynı mı,
+   bariz bir sorun var mı (varsa raporda belirt; metni değiştirme).
+2. `06-rapor.md` yaz (bkz. önceki koşular: tablo — tarama / doğrulama / yazım / denetim / çeviri; elenenler; gözlemler; "Zehra'ya" bölümü).
 3. Ajanların "Ders:" önerilerini `defter.md` → `## Dersler` başlığının hemen altına ekle (ajan başına en fazla 1, biçim `- D · <ajan> · <ders>`).
    Kural önerilerini `## Kural önerileri` altına.
 4. `olaylar.jsonl`'a `onay-bekliyor` satırı; `durum.json` → `{"sonKosu":"D","durum":"onay-bekliyor","bekciTur":<n>,"ozet":"03-ozet.md","makale":"04-makale.md"}`.
 5. Commit (pre-commit güvenlik taraması çalışır; `--no-verify` yasak):
    `chore(blog): daily run D (awaiting approval)` + `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 6. **Push yapma. Yayınlama.** Yayın yalnızca Zehra "onayla" deyince (Yayıncı ajanı, `takim.md`).
-7. Son mesaj (Türkçe, kısa): kaç aday / ✅ / 🟡 / ⛔, bekçi kaç tur, manşet başlığı, brief maddeleri (birer satır),
-   dikkat gerektiren noktalar, "Onaylamak için bu oturuma 'onayla' yaz."
+7. Son mesaj (Türkçe, kısa): kaç aday / ✅ / 🟡 / ⛔, bekçi kaç tur (İngilizce + çeviri), manşet başlığı (İngilizce ve Türkçe), brief maddeleri (birer satır),
+   dikkat gerektiren noktalar, "Onaylamak için bu oturuma 'onayla' yaz (iki dil birlikte yayınlanır)."
 
 ## Asla
 - Push, yayın, e-posta, sosyal medya, form doldurma.

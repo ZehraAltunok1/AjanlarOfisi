@@ -13,7 +13,7 @@ Olay kaydı: aynı klasörde `olaylar.jsonl` — her satır bir JSON nesnesi:
 | Alan | Zorunlu | Değerler |
 |---|---|---|
 | `t` | ✅ | ISO 8601, Europe/Istanbul |
-| `ajan` | ✅ | `yayin-yonetmeni`, `haber-avcisi`, `dogrulayici`, `yazar`, `bekci`, `yayinci` |
+| `ajan` | ✅ | `yayin-yonetmeni`, `haber-avcisi`, `dogrulayici`, `yazar`, `bekci`, `cevirmen`, `yayinci` |
 | `olay` | ✅ | `basladi`, `bitti`, `teslim`, `kabul`, `red`, `takildi`, `onay-bekliyor`, `yayinlandi` |
 | `cikti` | — | üretilen dosyanın adı |
 | `kimden` / `kime` | — | `teslim` olaylarında |
@@ -26,7 +26,8 @@ Koşu dosyaları (sırayla):
 | `02-dogrulanmis.md` | dogrulayici |
 | `03-ozet.md` | yazar (Günün Özeti taslağı) |
 | `04-makale.md` | yazar (makale taslağı) |
-| `05-bekci.md` | bekci (karar + gerekçe; her tur eklenir) |
+| `05-bekci.md` | bekci (karar + gerekçe; her tur eklenir — İngilizce turları, sonra çeviri turları) |
+| `03-ozet.tr.md`, `04-makale.tr.md` | cevirmen (Türkçe çeviri, İngilizce kabulden sonra) |
 | `06-rapor.md` | yayin-yonetmeni (günün raporu) |
 
 `takimlar/<takim>/durum.json` — son koşunun özeti (ofis ekranı bunu da okur):
