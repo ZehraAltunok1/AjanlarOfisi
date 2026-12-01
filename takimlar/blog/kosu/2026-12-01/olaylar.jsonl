@@ -1,0 +1,18 @@
+{"t":"2026-12-01T21:21:41+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"elle başlatıldı (zamanlanmış görev çalışmadı)"}
+{"t":"2026-12-01T21:21:41+03:00","ajan":"haber-avcisi","olay":"basladi","kimden":"yayin-yonetmeni","not":"kaynaklar.md taranacak, en fazla 30 sayfa"}
+{"t":"2026-12-01T21:25:32+03:00","ajan":"haber-avcisi","olay":"bitti","cikti":"01-haberler.md","not":"14 aday, 30 sayfa okundu"}
+{"t":"2026-12-01T21:25:59+03:00","ajan":"haber-avcisi","olay":"teslim","cikti":"01-haberler.md","kimden":"haber-avcisi","kime":"dogrulayici","not":"14 aday"}
+{"t":"2026-12-01T21:25:59+03:00","ajan":"dogrulayici","olay":"basladi","kimden":"yayin-yonetmeni"}
+{"t":"2026-12-01T21:29:13+03:00","ajan":"dogrulayici","olay":"bitti","cikti":"02-dogrulanmis.md","not":"10 ✅ / 4 🟡 / 1 ⛔"}
+{"t":"2026-12-01T21:29:35+03:00","ajan":"dogrulayici","olay":"teslim","cikti":"02-dogrulanmis.md","kimden":"dogrulayici","kime":"yazar","not":"10 ✅ / 4 🟡 / 1 ⛔"}
+{"t":"2026-12-01T21:29:35+03:00","ajan":"yazar","olay":"basladi","kimden":"yayin-yonetmeni"}
+{"t":"2026-12-01T21:31:26+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md, 04-makale.md","not":"7 madde, ~920 kelime"}
+{"t":"2026-12-01T21:32:01+03:00","ajan":"yazar","olay":"teslim","cikti":"03-ozet.md, 04-makale.md","kimden":"yazar","kime":"bekci","not":"7 madde, ~920 kelime"}
+{"t":"2026-12-01T21:32:01+03:00","ajan":"bekci","olay":"basladi","kimden":"yayin-yonetmeni","not":"tur 1"}
+{"t":"2026-12-01T21:32:55+03:00","ajan":"bekci","olay":"red","cikti":"05-bekci.md","kimden":"bekci","kime":"yayin-yonetmeni","not":"tur 1: GitHub rakami (1,89M, 1,9M+ yazilmis) ve makalede kaynaksiz CEO unvani; 2 duzeltme"}
+{"t":"2026-12-01T21:33:32+03:00","ajan":"yazar","olay":"basladi","kimden":"yayin-yonetmeni","not":"bekçi tur 1 düzeltmeleri"}
+{"t":"2026-12-01T21:33:45+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md, 04-makale.md","not":"bekçi tur 1 düzeltmeleri"}
+{"t":"2026-12-01T21:34:05+03:00","ajan":"yazar","olay":"teslim","cikti":"03-ozet.md, 04-makale.md","kimden":"yazar","kime":"bekci","not":"tur 1 düzeltmeleri"}
+{"t":"2026-12-01T21:34:05+03:00","ajan":"bekci","olay":"basladi","kimden":"yayin-yonetmeni","not":"tur 2"}
+{"t":"2026-12-01T21:34:42+03:00","ajan":"bekci","olay":"red","cikti":"05-bekci.md","kimden":"bekci","kime":"yayin-yonetmeni","not":"tur 2: 04 deck satirinda hala 'Anthropic's CEO' unvani; tek satir duzeltme; diger maddeler kabul"}
+{"t":"2026-12-01T21:35:15+03:00","ajan":"yayin-yonetmeni","olay":"takildi","cikti":"06-rapor.md","kime":"zehra","not":"bekçi 2. tur red: makale deck satırında doğrulanmamış CEO unvanı; Zehra karar verecek"}

@@ -47,3 +47,13 @@
 
 ## ADR-005: Barındırma Vercel — sonra (2026-11-24)
 - **Karar:** Blog Vercel'de yayınlanacak, ama ilk aşamada yerelde çalışılır. Site teknolojisi: Astro (öneri, tasarım aşamasında kesinleşir).
+
+## ADR-009: Koşu açılışta + saat damgası düzeltmesi (2026-12-01) — ADR-008'i günceller
+- **Bağlam:** 27 Kasım–1 Aralık arası hiçbir koşu olmadı. Uygulama günlüklerine göre: 27, 28, 30 Kasım'da uygulama hiç açılmadı;
+  29 Kasım'da açıldı ama Code sekmesi yüklenmediği için zamanlayıcı devreye girmedi; 1 Aralık'ta kaçan koşu 13:10'da tetiklendi
+  ama Claude girişi eskidiği için (`session_stale_relogin`) oturum açılamadı. Zehra sabit saate uyamıyor.
+- **Karar:** Görev cron'u `0 7 * * *` (~07:10). O saatte uygulama kapalı olacağı için kaçan koşu, uygulamanın (Code sekmesinin)
+  o gün ilk açıldığı anda çalışır. Günde tek koşu `GUNLUK-KOSU.md` ön kontrolüyle garanti. Sitedeki "12:00 baskısı" kimliği aynen kalır.
+- **Ek düzeltme:** Git Bash'te `TZ=Europe/Istanbul` tanınmıyor (zoneinfo yok) ve UTC veriyordu; kayıtlar 3 saat geriydi.
+  Artık `date +%Y-%m-%dT%H:%M:%S%:z` (Windows saat dilimi = Türkiye). 2026-11-24 kayıtları olduğu gibi bırakıldı.
+- **Sonuç:** Zehra'nın yapması gereken: Code sekmesini açmak, giriş uyarısı çıkarsa yeniden girmek.

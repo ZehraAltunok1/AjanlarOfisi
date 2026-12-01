@@ -16,6 +16,7 @@ Sonra tarayıcıda: http://127.0.0.1:4400
 |---|---|
 | Masalar | Her ajanın karakteri, durum lambası (uyuyor / çalışıyor / bitti / red / onay bekliyor / takıldı), konuşma balonu (son not) |
 | Patron odası | Zehra'nın masası — taslaklar onay beklerken mavi yanar |
+| Figüran | Enes Ercan — Patron odasında Zehra'nın yanında durur; koşuda görevi yok (`FIGURANTS`, `app.js`) |
 | Durum panosu | Koşu tarihi, takım durumu, olay ve dosya sayısı |
 | Baskı makinesi | Sayı yayınlanınca çıktısı görünür |
 | ▶ Tekrar oynat | Günün olaylarını sırayla canlandırır |

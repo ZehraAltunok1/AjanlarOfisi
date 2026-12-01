@@ -41,6 +41,24 @@ const DESKS = {
     sprite: ['..hhhh..', '.hhhhhh.', 'hhsssshh', 'hsesseshh'.slice(0, 8), 'hssmmssh', 'h.ssss.h', 'hcccccch', 'cccccccc', 'cccccccc', 'cc.cc.cc'],
   },
 };
+// Extras: people who stand in the office but have no job in the run (no events, not clickable).
+const FIGURANTS = [
+  {
+    id: 'enes-ercan', label: 'Enes Ercan', note: 'figüran · Zehra\'nın yanında', x: 736, y: 186,
+    pal: { h: '#1e1610', s: '#e9bd93', e: '#1a1814', c: '#2f5d8a', l: '#2b2b33', f: '#1a1814' },
+    sprite: ['..hhhh..', '.hhhhhh.', '.hssssh.', '.sesses.', '.ssssss.', '..ssss..', '.cccccc.', 'cccccccc', 's.cccc.s', '..llll..', '..l..l..', '.ff..ff.'],
+  },
+];
+
+function drawFigurant(svg, f) {
+  const g = el('g', { class: 'figurant', id: `fig-${f.id}` }, svg);
+  const t = el('title', {}, g);
+  t.textContent = `${f.label} — ${f.note}`;
+  el('ellipse', { cx: f.x, cy: f.y + 37, rx: 14, ry: 3, fill: '#1a1814', opacity: 0.18 }, g);
+  sprite(g, f.sprite, f.pal, f.x - 12, f.y);
+  text(g, f.x, f.y + 52, f.label.toUpperCase(), { 'text-anchor': 'middle', fill: '#3f5f69', 'font-size': 8, class: 'wall-text' });
+}
+
 const ORDER = ['haber-avcisi', 'dogrulayici', 'yazar', 'bekci', 'zehra', 'yayinci'];
 
 const STATUS = {
@@ -217,6 +235,7 @@ function buildScene() {
   drawRoom(svg);
   drawFlow(svg);
   for (const id of Object.keys(DESKS)) drawDesk(svg, id);
+  for (const f of FIGURANTS) drawFigurant(svg, f);
   el('g', { id: 'flyers' }, svg);
   tickClock();
   setInterval(tickClock, 30_000);

@@ -1,10 +1,10 @@
 # Günlük koşu talimatı (Genel Yayın Yönetmeni)
 
-> Bu dosya her gün 12:00'de zamanlanmış görevle başlayan oturumun **tek talimatıdır**.
+> Bu dosya zamanlanmış görevle (her gün, uygulama/Code sekmesi ilk açıldığında) başlayan oturumun **tek talimatıdır**.
 > Elle başlatılan "günlük koşuyu başlat" da aynı adımları izler. Değişiklik → commit (CLAUDE.md §4).
 
 Repo kökü: `C:\Users\ZEHRA\Desktop\AjanlarOfisi` (aşağıdaki tüm yollar buna göre).
-Kabuk: Git Bash. Saat damgası: `TZ=Europe/Istanbul date +%Y-%m-%dT%H:%M:%S+03:00`. Tarih: `TZ=Europe/Istanbul date +%F` → `D`.
+Kabuk: Git Bash. Saat damgası: `date +%Y-%m-%dT%H:%M:%S%:z` (Windows saat dilimi Türkiye; Git Bash `TZ=Europe/Istanbul`'u tanımıyor, UTC verir — kullanma). Tarih: `date +%F` → `D`.
 Koşu klasörü: `takimlar/blog/kosu/D/`. Olay kaydı: oradaki `olaylar.jsonl` (biçim: `sirket/KAYIT-FORMATI.md`).
 
 ## 0. Ön kontrol
@@ -14,7 +14,7 @@ Koşu klasörü: `takimlar/blog/kosu/D/`. Olay kaydı: oradaki `olaylar.jsonl` (
 3. `git status` temiz değilse dur ve durumu raporla (başkasının yarım işini ezme).
 
 ## 1. Hazırlık
-- Klasörü oluştur, `olaylar.jsonl`'a `{"ajan":"yayin-yonetmeni","olay":"basladi","not":"12:00 zamanlanmış koşu"}` ekle.
+- Klasörü oluştur, `olaylar.jsonl`'a `{"ajan":"yayin-yonetmeni","olay":"basladi","not":"zamanlanmış koşu (açılışta)"}` ekle.
 - `durum.json` → `{"sonKosu":"D","durum":"calisiyor","bekciTur":0}`.
 
 ## 2. Alt ajanlar
