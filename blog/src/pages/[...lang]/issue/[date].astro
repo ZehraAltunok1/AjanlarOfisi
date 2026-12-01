@@ -1,0 +1,41 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Masthead from '../../../components/Masthead.astro';
+import FrontPage from '../../../components/FrontPage.astro';
+import Footer from '../../../components/Footer.astro';
+import { formatLongDate, getEditions, padNo, type Edition } from '../../../lib/editions';
+import { langParam, langs, localize, useT, type Lang } from '../../../i18n/ui';
+
+export async function getStaticPaths() {
+  const perLang = await Promise.all(langs.map(async (lang) => ({ lang, editions: await getEditions(lang) })));
+  return perLang.flatMap(({ lang, editions }) =>
+    editions.map((edition) => {
+      // Link only to languages that actually printed this date.
+      const alternates: Partial<Record<Lang, string>> = {};
+      for (const other of perLang)
+        if (other.editions.some((e) => e.dateKey === edition.dateKey))
+          alternates[other.lang] = localize(other.lang, `/issue/${edition.dateKey}`);
+      return { params: { lang: langParam(lang), date: edition.dateKey }, props: { edition, alternates } };
+    }),
+  );
+}
+
+interface Props {
+  edition: Edition;
+  alternates: Partial<Record<Lang, string>>;
+}
+const { edition, alternates } = Astro.props;
+const lang = edition.lang;
+const t = useT(lang);
+---
+
+<Base
+  title={`${t('dateline.no')} ${padNo(edition.number)} — ${formatLongDate(edition.date, lang)}`}
+  description={edition.brief?.data.summary}
+  lang={lang}
+  alternates={alternates}
+>
+  <Masthead edition={edition} lang={lang} alternates={alternates} />
+  <FrontPage edition={edition} />
+  <Footer lang={lang} />
+</Base>

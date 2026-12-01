@@ -1,5 +1,5 @@
 ---
-import { t } from '../i18n/ui';
+import { useT } from '../i18n/ui';
 import { excerpt, padNo, postUrl, type Edition } from '../lib/editions';
 import Engraving from './Engraving.astro';
 
@@ -7,7 +7,8 @@ interface Props {
   edition: Edition;
 }
 const { edition } = Astro.props;
-const { article, brief, items } = edition;
+const { article, brief, items, lang } = edition;
+const t = useT(lang);
 const paras = article?.body ? excerpt(article.body, 260) : [];
 const half = Math.ceil(paras.length / 2);
 const firstCol = paras.slice(0, half);
@@ -19,7 +20,7 @@ const verifiedCount = items.filter((i) => i.verified === 'primary').length;
   {
     article && (
       <section class="lead" aria-labelledby="lead-title">
-        <div class="sc kicker">Deep dive · {article.data.tags[0] ?? 'technology'}</div>
+        <div class="sc kicker">{t('kicker.deep')} · {article.data.tags[0] ?? t('kicker.defaultTag')}</div>
         <h1 id="lead-title" class="headline">
           <a href={postUrl(article)}>{article.data.title}</a>
         </h1>
@@ -46,7 +47,7 @@ const verifiedCount = items.filter((i) => i.verified === 'primary').length;
             </div>
           </div>
           <div class="col col-2">
-            <Engraving tag={article.data.tags[0]} caption={`Fig. 1 — ${article.data.title}`} />
+            <Engraving tag={article.data.tags[0]} caption={`${t('lead.fig')} — ${article.data.title}`} />
             <div class="justify">
               {secondCol.map((p) => (
                 <p set:html={p} />
@@ -103,12 +104,10 @@ const verifiedCount = items.filter((i) => i.verified === 'primary').length;
   </div>
 
   <div class="run sc">
-    <span>{edition.specimen ? 'Specimen run' : `Run #${padNo(edition.number)}`}</span>
-    <span>{edition.sourceCount} sources cited</span>
-    <span>
-      {verifiedCount}/{items.length} items verified at source
-    </span>
-    <span>✓ primary · ◐ secondary</span>
+    <span>{edition.specimen ? t('run.specimen') : t('run.no', { n: padNo(edition.number) })}</span>
+    <span>{t('run.cited', { n: edition.sourceCount })}</span>
+    <span>{t('run.verified', { v: verifiedCount, n: items.length })}</span>
+    <span>{t('run.legend')}</span>
   </div>
 </main>
 

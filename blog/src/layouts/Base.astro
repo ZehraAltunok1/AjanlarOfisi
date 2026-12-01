@@ -1,18 +1,23 @@
 ---
 import '../styles/global.css';
-import { t } from '../i18n/ui';
+import { defaultLang, useT, type Lang } from '../i18n/ui';
 
 interface Props {
   title?: string;
   description?: string;
+  lang?: Lang;
+  /** This page in each language that has it (for hreflang and the language switch). */
+  alternates?: Partial<Record<Lang, string>>;
 }
-const { title, description = t('site.description') } = Astro.props;
+const { title, lang = defaultLang, alternates = {} } = Astro.props;
+const t = useT(lang);
+const description = Astro.props.description ?? t('site.description');
 const fullTitle = title ? `${title} — ${t('site.name')}` : `${t('site.name')} — ${t('site.motto')}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -20,7 +25,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate" type="application/rss+xml" title={t('site.name')} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={t('site.name')} href={lang === defaultLang ? '/rss.xml' : `/${lang}/rss.xml`} />
+    {
+      Object.entries(alternates).map(([l, href]) => (
+        <link rel="alternate" hreflang={l} href={new URL(href, Astro.site)} />
+      ))
+    }
+    <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_GB'} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -40,7 +51,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{t('skip')}</a>
     <div class="page">
       <slot />
     </div>

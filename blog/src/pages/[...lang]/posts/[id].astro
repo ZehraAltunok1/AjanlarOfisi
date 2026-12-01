@@ -1,37 +1,59 @@
 ---
 import { render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import Masthead from '../../components/Masthead.astro';
-import Footer from '../../components/Footer.astro';
-import { countSources, formatLongDate, getEditionFor, getPublishedPosts, padNo, type Post } from '../../lib/editions';
-import { t } from '../../i18n/ui';
+import Base from '../../../layouts/Base.astro';
+import Masthead from '../../../components/Masthead.astro';
+import Footer from '../../../components/Footer.astro';
+import {
+  countSources,
+  formatLongDate,
+  getEditionFor,
+  getPublishedPosts,
+  getTranslation,
+  padNo,
+  postSlug,
+  postUrl,
+  type Post,
+} from '../../../lib/editions';
+import { langParam, langs, localize, useT, type Lang } from '../../../i18n/ui';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
-  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+  return Promise.all(
+    posts.map(async (post) => {
+      const alternates: Partial<Record<Lang, string>> = {};
+      for (const l of langs) {
+        const other = await getTranslation(post, l);
+        if (other) alternates[l] = postUrl(other);
+      }
+      return { params: { lang: langParam(post.data.lang), id: postSlug(post) }, props: { post, alternates } };
+    }),
+  );
 }
 
 interface Props {
   post: Post;
+  alternates: Partial<Record<Lang, string>>;
 }
-const { post } = Astro.props;
+const { post, alternates } = Astro.props;
+const lang = post.data.lang;
+const t = useT(lang);
 const { Content } = await render(post);
 const edition = await getEditionFor(post);
 const sources = countSources(post.body);
 const isBrief = post.data.type === 'brief';
 ---
 
-<Base title={post.data.title} description={post.data.summary}>
-  <Masthead compact edition={edition} />
+<Base title={post.data.title} description={post.data.summary} lang={lang} alternates={alternates}>
+  <Masthead compact edition={edition} lang={lang} alternates={alternates} />
   <main id="main">
     <article class:list={['story', { brief: isBrief }]}>
       <header>
         <div class="sc kicker">
-          {isBrief ? 'Daily brief' : 'Deep dive'}
+          {isBrief ? t('kicker.brief') : t('kicker.deep')}
           {post.data.tags.map((tag) => (
             <>
               {' · '}
-              <a href={`/topics/${tag}`}>{tag}</a>
+              <a href={localize(lang, `/topics/${tag}`)}>{tag}</a>
             </>
           ))}
         </div>
@@ -41,6 +63,11 @@ const isBrief = post.data.type === 'brief';
           <span>{t('article.by')}</span>
           {post.data.readingMinutes && <span>{t('lead.minRead', { n: post.data.readingMinutes })}</span>}
           <span>{t('lead.sources', { n: sources })} ✓</span>
+          {lang !== 'en' && alternates.en && (
+            <a href={alternates.en} hreflang="en">
+              {t('article.translated')}
+            </a>
+          )}
         </div>
       </header>
       <div class:list={['body', 'justify', { dropcap: !isBrief }]}>
@@ -51,19 +78,19 @@ const isBrief = post.data.type === 'brief';
         {
           edition && (
             <p class="sc">
-              <a href={`/issue/${edition.dateKey}`}>
-                {t('article.issue', { n: padNo(edition.number), date: formatLongDate(edition.date) })}
+              <a href={localize(lang, `/issue/${edition.dateKey}`)}>
+                {t('article.issue', { n: padNo(edition.number), date: formatLongDate(edition.date, lang) })}
               </a>
             </p>
           )
         }
         <p class="sc">
-          <a href="/">← {t('article.back')}</a>
+          <a href={localize(lang, '/')}>← {t('article.back')}</a>
         </p>
       </footer>
     </article>
   </main>
-  <Footer />
+  <Footer lang={lang} />
 </Base>
 
 <style>
@@ -105,6 +132,9 @@ const isBrief = post.data.type === 'brief';
     margin-top: 0.8rem;
     color: var(--ink-faint);
     font-size: 0.64rem;
+  }
+  .byline a {
+    color: inherit;
   }
   .body {
     font-size: 1.12rem;

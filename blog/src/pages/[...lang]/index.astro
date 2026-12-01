@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import Masthead from '../../components/Masthead.astro';
+import FrontPage from '../../components/FrontPage.astro';
+import Footer from '../../components/Footer.astro';
+import { getEditions } from '../../lib/editions';
+import { allLangs, langPaths, useT, type Lang } from '../../i18n/ui';
+
+export const getStaticPaths = langPaths;
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const [latest] = await getEditions(lang);
+const alternates = allLangs('/');
+---
+
+<Base lang={lang} alternates={alternates}>
+  <Masthead edition={latest} lang={lang} alternates={alternates} />
+  {
+    latest ? (
+      <FrontPage edition={latest} />
+    ) : (
+      <main id="main" class="empty">
+        <h1>{t('empty.title')}</h1>
+        <p>{t('empty.body')}</p>
+      </main>
+    )
+  }
+  <Footer lang={lang} />
+</Base>
+
+<style>
+  .empty {
+    text-align: center;
+    padding: 4rem 0;
+  }
+  .empty h1 {
+    font-family: var(--font-head);
+    text-transform: uppercase;
+  }
+</style>

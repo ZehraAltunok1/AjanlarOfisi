@@ -1,13 +1,20 @@
 ---
-import { t } from '../i18n/ui';
+import { defaultLang, languages, localize, useT, type Lang } from '../i18n/ui';
 import { formatLongDate, padNo, volumeOf, type Edition } from '../lib/editions';
 import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
   edition?: Edition;
   compact?: boolean;
+  lang?: Lang;
+  /** This page in each language that has it; the switch links to the other language's version. */
+  alternates?: Partial<Record<Lang, string>>;
 }
-const { edition, compact = false } = Astro.props;
+const { edition, compact = false, lang = defaultLang, alternates = {} } = Astro.props;
+const t = useT(lang);
+const otherLang = (Object.keys(languages) as Lang[]).find((l) => l !== lang)!;
+const switchHref = alternates[otherLang] ?? localize(otherLang, '/');
+const home = localize(lang, '/');
 const weather = edition?.brief?.data.weather ?? t('ear.defaultWeather');
 ---
 
@@ -19,7 +26,7 @@ const weather = edition?.brief?.data.weather ?? t('ear.defaultWeather');
           <div class="sc ear-label">{t('ear.weather')}</div>
           <div class="ear-text">{weather}</div>
         </div>
-        <a class="title" href="/" aria-label={`${t('site.name')} — ${t('nav.front')}`}>
+        <a class="title" href={home} aria-label={`${t('site.name')} — ${t('nav.front')}`}>
           <span class="mast">{t('site.name')}</span>
           <span class="motto">“{t('site.motto')}”</span>
         </a>
@@ -32,7 +39,7 @@ const weather = edition?.brief?.data.weather ?? t('ear.defaultWeather');
   }
   {
     compact && (
-      <a class="title" href="/" aria-label={`${t('site.name')} — ${t('nav.front')}`}>
+      <a class="title" href={home} aria-label={`${t('site.name')} — ${t('nav.front')}`}>
         <span class="mast">{t('site.name')}</span>
       </a>
     )
@@ -43,19 +50,22 @@ const weather = edition?.brief?.data.weather ?? t('ear.defaultWeather');
       {edition ? `${t('dateline.vol')} ${volumeOf(edition.date)} · ${t('dateline.no')} ${padNo(edition.number)}` : `${t('dateline.vol')} I`}
     </span>
     <span class="date">
-      {edition ? `${t('dateline.city')}, ${formatLongDate(edition.date)}` : t('dateline.city')}
+      {edition ? `${t('dateline.city')}, ${formatLongDate(edition.date, lang)}` : t('dateline.city')}
       {edition?.specimen && <em> · {t('dateline.specimen')}</em>}
     </span>
     <span class="right">
       <span class="price">{t('dateline.price')}</span>
-      <ThemeToggle />
+      <a class="lang" href={switchHref} hreflang={otherLang} lang={otherLang} aria-label={t('lang.switchLabel')}>
+        {t('lang.switch')}
+      </a>
+      <ThemeToggle lang={lang} />
     </span>
   </div>
-  <nav class="nav sc" aria-label="Sections">
-    <a href="/">{t('nav.front')}</a>
-    <a href="/archive">{t('nav.archive')}</a>
-    <a href="/topics">{t('nav.topics')}</a>
-    <a href="/rss.xml">{t('nav.rss')}</a>
+  <nav class="nav sc" aria-label={t('nav.label')}>
+    <a href={home}>{t('nav.front')}</a>
+    <a href={localize(lang, '/archive')}>{t('nav.archive')}</a>
+    <a href={localize(lang, '/topics')}>{t('nav.topics')}</a>
+    <a href={localize(lang, '/rss.xml')}>{t('nav.rss')}</a>
   </nav>
 </header>
 
@@ -128,6 +138,16 @@ const weather = edition?.brief?.data.weather ?? t('ear.defaultWeather');
     display: inline-flex;
     gap: 0.9rem;
     align-items: center;
+  }
+  .lang {
+    font-size: 0.68rem;
+    border: 1px solid var(--rule);
+    padding: 0.15rem 0.5rem;
+    text-decoration: none;
+  }
+  .lang:hover {
+    background: var(--ink);
+    color: var(--paper);
   }
   .nav {
     border-bottom: 1px solid var(--rule);

@@ -1,20 +1,28 @@
 ---
-import Base from '../layouts/Base.astro';
-import Masthead from '../components/Masthead.astro';
-import Footer from '../components/Footer.astro';
-import { formatLongDate, getEditions, padNo, type Edition } from '../lib/editions';
-import { t } from '../i18n/ui';
+import Base from '../../layouts/Base.astro';
+import Masthead from '../../components/Masthead.astro';
+import Footer from '../../components/Footer.astro';
+import { formatLongDate, getEditions, padNo, type Edition } from '../../lib/editions';
+import { allLangs, langPaths, localize, locales, useT, type Lang } from '../../i18n/ui';
 
-const editions = await getEditions();
+export const getStaticPaths = langPaths;
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const alternates = allLangs('/archive');
+const editions = await getEditions(lang);
 const byMonth = new Map<string, Edition[]>();
 for (const e of editions) {
-  const m = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(e.date);
+  const m = new Intl.DateTimeFormat(locales[lang], { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(e.date);
   byMonth.set(m, [...(byMonth.get(m) ?? []), e]);
 }
 ---
 
-<Base title={t('archive.title')}>
-  <Masthead compact />
+<Base title={t('archive.title')} lang={lang} alternates={alternates}>
+  <Masthead compact lang={lang} alternates={alternates} />
   <main id="main" class="listing">
     <h1>{t('archive.title')}</h1>
     <p class="deck">{t('archive.deck')}</p>
@@ -26,9 +34,9 @@ for (const e of editions) {
           <ol>
             {list.map((e) => (
               <li>
-                <a href={`/issue/${e.dateKey}`}>
-                  <span class="no sc">No. {padNo(e.number)}</span>
-                  <span class="when">{formatLongDate(e.date)}</span>
+                <a href={localize(lang, `/issue/${e.dateKey}`)}>
+                  <span class="no sc">{t('dateline.no')} {padNo(e.number)}</span>
+                  <span class="when">{formatLongDate(e.date, lang)}</span>
                   <span class="lead">{e.article?.data.title ?? e.brief?.data.title}</span>
                 </a>
               </li>
@@ -38,7 +46,7 @@ for (const e of editions) {
       ))
     }
   </main>
-  <Footer />
+  <Footer lang={lang} />
 </Base>
 
 <style>

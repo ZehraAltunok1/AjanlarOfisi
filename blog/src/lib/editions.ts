@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { defaultLang, localize, locales, type Lang } from '../i18n/ui';
 
 export type Post = CollectionEntry<'posts'>;
 
@@ -10,6 +11,7 @@ export interface BriefItem {
 }
 
 export interface Edition {
+  lang: Lang;
   dateKey: string; // YYYY-MM-DD
   date: Date;
   number: number; // 0 for the specimen edition
@@ -26,8 +28,8 @@ const FIRST_YEAR = 2026;
 
 export const dateKey = (d: Date): string => d.toISOString().slice(0, 10);
 
-export function formatLongDate(d: Date): string {
-  return new Intl.DateTimeFormat('en-GB', {
+export function formatLongDate(d: Date, lang: Lang = defaultLang): string {
+  return new Intl.DateTimeFormat(locales[lang], {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
@@ -36,8 +38,8 @@ export function formatLongDate(d: Date): string {
   }).format(d);
 }
 
-export function formatShortDate(d: Date): string {
-  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(d);
+export function formatShortDate(d: Date, lang: Lang = defaultLang): string {
+  return new Intl.DateTimeFormat(locales[lang], { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(d);
 }
 
 export function toRoman(n: number): string {
@@ -54,7 +56,10 @@ export const volumeOf = (d: Date): string => toRoman(Math.max(1, d.getUTCFullYea
 
 export const padNo = (n: number): string => String(n).padStart(3, '0');
 
-export const postUrl = (p: Post): string => `/posts/${p.id}`;
+/** File name without the language folder: 'tr/2026-12-01-brief' → '2026-12-01-brief'. */
+export const postSlug = (p: Post): string => p.id.replace(/^[a-z]{2}\//, '');
+
+export const postUrl = (p: Post): string => localize(p.data.lang, `/posts/${postSlug(p)}`);
 
 function escapeHtml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -72,14 +77,16 @@ export function inlineMd(s: string): string {
 }
 
 const LINK_RE = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+/** The source line of a brief item, in either language ("Sources:" / "Kaynaklar:"). */
+const SOURCE_LINE = /^(Sources?|Kaynaklar|Kaynak):/i;
 
 export function parseBrief(body: string): BriefItem[] {
   const parts = body.split(/^## +/m).slice(1);
   return parts.map((part) => {
     const [first = '', ...rest] = part.split(/\r?\n/);
-    const sourceLine = rest.find((l) => /^Sources?:/i.test(l.trim())) ?? '';
+    const sourceLine = rest.find((l) => SOURCE_LINE.test(l.trim())) ?? '';
     const text = rest
-      .filter((l) => l.trim() && !/^Sources?:/i.test(l.trim()))
+      .filter((l) => l.trim() && !SOURCE_LINE.test(l.trim()))
       .join(' ')
       .trim();
     const sources = [...sourceLine.matchAll(LINK_RE)].map((m) => ({ name: m[1] ?? '', url: m[2] ?? '' }));
@@ -115,32 +122,46 @@ export function countSources(...bodies: (string | undefined)[]): number {
   return urls.size;
 }
 
-export async function getPublishedPosts(): Promise<Post[]> {
-  const all = await getCollection('posts', ({ data }) => data.status === 'published');
+/** Published posts in one language (or all languages), newest first. */
+export async function getPublishedPosts(lang?: Lang): Promise<Post[]> {
+  const all = await getCollection(
+    'posts',
+    ({ data }) => data.status === 'published' && (lang === undefined || data.lang === lang),
+  );
   return all.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
-/** All editions, newest first. Numbering skips the specimen (No. 000). */
-export async function getEditions(): Promise<Edition[]> {
-  const posts = await getPublishedPosts();
+/**
+ * All editions in one language, newest first. Numbering comes from the dates of every
+ * published post (any language), so No. 002 is No. 002 in English and Turkish alike;
+ * the specimen is No. 000.
+ */
+export async function getEditions(lang: Lang = defaultLang): Promise<Edition[]> {
+  const everything = await getPublishedPosts();
+  const specimenByDate = new Map<string, boolean>();
+  for (const p of everything) {
+    const k = dateKey(p.data.date);
+    specimenByDate.set(k, (specimenByDate.get(k) ?? true) && p.data.specimen);
+  }
+  const numbers = new Map<string, number>();
+  let counter = 0;
+  for (const k of [...specimenByDate.keys()].sort()) numbers.set(k, specimenByDate.get(k) ? 0 : ++counter);
+
   const byDate = new Map<string, Post[]>();
-  for (const p of posts) {
+  for (const p of everything.filter((p) => p.data.lang === lang)) {
     const k = dateKey(p.data.date);
     byDate.set(k, [...(byDate.get(k) ?? []), p]);
   }
-  const keys = [...byDate.keys()].sort();
-  let counter = 0;
-  const editions = keys.map((k) => {
+  return [...byDate.keys()].sort().reverse().map((k) => {
     const group = byDate.get(k) ?? [];
     const brief = group.find((p) => p.data.type === 'brief');
     const article = group.find((p) => p.data.type === 'article');
-    const specimen = group.every((p) => p.data.specimen);
-    const number = specimen ? 0 : ++counter;
     return {
+      lang,
       dateKey: k,
       date: (brief ?? article)!.data.date,
-      number,
-      specimen,
+      number: numbers.get(k) ?? 0,
+      specimen: specimenByDate.get(k) ?? false,
       brief,
       article,
       items: brief?.body ? parseBrief(brief.body) : [],
@@ -148,10 +169,16 @@ export async function getEditions(): Promise<Edition[]> {
       articleSourceCount: countSources(article?.body),
     } satisfies Edition;
   });
-  return editions.reverse();
 }
 
 export async function getEditionFor(post: Post): Promise<Edition | undefined> {
-  const editions = await getEditions();
+  const editions = await getEditions(post.data.lang);
   return editions.find((e) => e.dateKey === dateKey(post.data.date));
+}
+
+/** The same post in another language, if it has been published. */
+export async function getTranslation(post: Post, lang: Lang): Promise<Post | undefined> {
+  if (post.data.lang === lang) return post;
+  const posts = await getPublishedPosts(lang);
+  return posts.find((p) => postSlug(p) === postSlug(post));
 }

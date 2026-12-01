@@ -16,6 +16,8 @@ const posts = defineCollection({
     weather: z.string().max(80).optional(),
     specimen: z.boolean().default(false),
     publishedAt: z.coerce.date().optional(),
+    // English originals live in posts/, Turkish translations in posts/tr/ with the same file name.
+    lang: z.enum(['en', 'tr']).default('en'),
   }),
 });
 

@@ -1,5 +1,10 @@
 ---
-import { t } from '../i18n/ui';
+import { defaultLang, useT, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+const t = useT(Astro.props.lang ?? defaultLang);
 ---
 
 <button class="toggle sc" type="button" data-day={t('theme.day')} data-night={t('theme.night')} aria-pressed="false">
