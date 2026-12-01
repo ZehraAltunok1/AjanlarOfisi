@@ -85,5 +85,99 @@
       "policy",
       "export-controls"
     ]
+  },
+  {
+    "date": "2026-12-01",
+    "title": "Anthropic delays its next model and asks for laws to pace AI",
+    "slug": "2026-12-01-brief",
+    "tags": [
+      "ai",
+      "policy",
+      "security",
+      "cryptography",
+      "open-models"
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "title": "OpenAI proposes \"evolving limits\" on superintelligence",
+    "slug": "2026-12-01-brief",
+    "tags": [
+      "ai",
+      "policy",
+      "security",
+      "cryptography",
+      "open-models"
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "title": "An AI-found quantum attack on module lattices gets a cautious reading",
+    "slug": "2026-12-01-brief",
+    "tags": [
+      "ai",
+      "policy",
+      "security",
+      "cryptography",
+      "open-models"
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "title": "Canada and the UK respond to cyberattacks, with AI-enabled tools suspected",
+    "slug": "2026-12-01-brief",
+    "tags": [
+      "ai",
+      "policy",
+      "security",
+      "cryptography",
+      "open-models"
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "title": "Amazon releases Ergo, an open-weight model for coding and agents",
+    "slug": "2026-12-01-brief",
+    "tags": [
+      "ai",
+      "policy",
+      "security",
+      "cryptography",
+      "open-models"
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "title": "Google DeepMind releases CellGemma to predict how cells respond to treatments",
+    "slug": "2026-12-01-brief",
+    "tags": [
+      "ai",
+      "policy",
+      "security",
+      "cryptography",
+      "open-models"
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "title": "GitHub: private vulnerability reports up 8.4x, with 40,440 untriaged",
+    "slug": "2026-12-01-brief",
+    "tags": [
+      "ai",
+      "policy",
+      "security",
+      "cryptography",
+      "open-models"
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "title": "Anthropic and OpenAI Both Propose Slowing the Frontier",
+    "slug": "2026-12-01-anthropic-and-openai-both-propose-slowing-the-frontier",
+    "tags": [
+      "ai",
+      "policy",
+      "safety"
+    ]
   }
 ]

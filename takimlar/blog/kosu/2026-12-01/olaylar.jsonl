@@ -23,3 +23,6 @@
 {"t":"2026-12-01T21:38:25+03:00","ajan":"bekci","olay":"basladi","kimden":"yayin-yonetmeni","not":"tur 3 (Zehra istisnası)"}
 {"t":"2026-12-01T21:39:21+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","kimden":"bekci","kime":"yayin-yonetmeni","not":"tur 3: kontrol listesi gecti (deck duzeltildi); notlar red degil"}
 {"t":"2026-12-01T21:39:31+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"03-ozet.md, 04-makale.md","kime":"zehra","not":"bekçi tur 3 kabul (Zehra istisnası)"}
+{"t":"2026-12-01T21:54:46+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"zehra","kime":"yayinci","not":"Zehra onayladı"}
+{"t":"2026-12-01T21:54:46+03:00","ajan":"yayinci","olay":"basladi","kimden":"yayin-yonetmeni"}
+{"t":"2026-12-01T21:55:15+03:00","ajan":"yayinci","olay":"yayinlandi","cikti":"blog/src/content/posts/2026-12-01-brief.md, blog/src/content/posts/2026-12-01-anthropic-and-openai-both-propose-slowing-the-frontier.md","not":"build 23 sayfa, 0 hata; yayinlananlar.json +8"}
