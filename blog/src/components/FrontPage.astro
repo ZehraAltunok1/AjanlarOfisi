@@ -42,7 +42,7 @@ const verifiedCount = items.filter((i) => i.verified === 'primary').length;
             <div class="sc meta">
               {article.data.readingMinutes && t('lead.minRead', { n: article.data.readingMinutes })}
               {' · '}
-              {t('lead.sources', { n: edition.sourceCount })} ✓
+              {t('lead.sources', { n: edition.articleSourceCount })} ✓
             </div>
           </div>
           <div class="col col-2">

@@ -18,6 +18,8 @@ export interface Edition {
   article?: Post;
   items: BriefItem[];
   sourceCount: number;
+  /** Unique links in the Deep Dive alone (shown next to the lead article). */
+  articleSourceCount: number;
 }
 
 const FIRST_YEAR = 2026;
@@ -143,6 +145,7 @@ export async function getEditions(): Promise<Edition[]> {
       article,
       items: brief?.body ? parseBrief(brief.body) : [],
       sourceCount: countSources(brief?.body, article?.body),
+      articleSourceCount: countSources(article?.body),
     } satisfies Edition;
   });
   return editions.reverse();
