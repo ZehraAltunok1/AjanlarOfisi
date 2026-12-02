@@ -16,8 +16,10 @@
 - 2026-11-24 · bekci · Tur 1 redlerinin hepsi "02 dışı iddia" maddesindendi; en çok değer katan kontrol bu.
 
 ## Kural önerileri
-- 2026-12-01 · cevirmen · Makale başlığı sınırı Türkçe çeviri için 75 karaktere esnesin (ya da Yazar İngilizce başlıkta ≤ 60 karakteri hedeflesin).
-- 2026-12-01 · yayin-yonetmeni · Yazar bir red düzeltmesinde aynı ifadeyi dosyanın tamamında (frontmatter: title/deck/summary dahil) aramalı; Bekçi tur 2'de yalnızca bu yüzden red verdi.
-- 2026-12-01 · haber-avcisi · kaynaklar.md güncellensin: github.blog → blog.github.com; Nature bütçe dışı; x.com okunamıyor.
-- 2026-11-24 · yayin-yonetmeni · Bir brief maddesi hem ✅ hem 🟡 alt iddia içeriyorsa rozet ne olsun? Öneri: ana iddia ✅ ise ✅, 🟡 kısımlar "according to" diliyle (bugünkü uygulama).
-- 2026-11-24 · haber-avcisi · kaynaklar.md'ye engelli siteler için not düşülsün; TechCrunch öne alınsın.
+_(Açık öneri yok.)_
+
+## Karara bağlanan öneriler
+- 2026-12-02 · Zehra onayladı → `kurallar.md` "Düzeltme turları": düzeltilen ifade bütün dosyada (frontmatter dahil) aranır. (öneri: yayin-yonetmeni, 2026-12-01)
+- 2026-12-02 · Zehra onayladı → `kaynaklar.md` yeniden sıralandı: TechCrunch + birincil bloglar önde, blog.github.com, okunamayan siteler listesi (Verge, Reuters, AP, Wired, Ars, BleepingComputer, Nature, x.com). (öneriler: haber-avcisi, 2026-11-24 ve 2026-12-01)
+- 2026-12-02 · Zehra onayladı → `kurallar.md` "Karma madde": rozeti ana iddia belirler, 🟡 kısımlar "according to" diliyle. (öneri: yayin-yonetmeni, 2026-11-24)
+- 2026-12-02 · Zehra onayladı → `kurallar.md` "Türkçe çeviri": Türkçe makale başlığı ≤ 75 karakter. (öneri: cevirmen, 2026-12-01)

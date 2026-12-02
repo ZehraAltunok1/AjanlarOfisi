@@ -28,6 +28,8 @@ Source: [Publisher](https://...) · ✅
 - 5–7 madde, önem sırasıyla. Her maddede en az 1 kaynak linki.
 - `Source:` satırı **tek satırdır** ve sonunda doğrulama etiketi olur: `· ✅` (birincil) veya `· 🟡` (ikincil).
   Site bu satırı okuyup ✓ / ◐ rozetini basar. Birden fazla kaynak: `Source: [A](url), [B](url) · ✅`.
+- **Karma madde** (2026-12-02): bir maddede hem ✅ hem 🟡 iddia varsa rozeti **ana iddia** belirler. Ana iddia ✅ ise `· ✅`;
+  🟡 kısımlar metinde "reportedly / according to <yayıncı>" diliyle yazılır.
 
 ### Deep Dive (`04-makale.md`)
 - Aynı frontmatter (`weather` hariç), `type: article`, ayrıca `readingMinutes` ve `deck`
@@ -37,6 +39,10 @@ Source: [Publisher](https://...) · ✅
 - 700–1100 kelime. Yapı: giriş (ne oldu) → arka plan → nasıl çalışıyor / ne değişiyor →
   kimleri etkiliyor → açık sorular → kaynaklar listesi.
 - En az 3 kaynak, en az 1'i birincil.
+
+## Düzeltme turları (2026-12-02)
+- Bekçi bir ifade için red verdiyse, Yazar (ve Çevirmen) o ifadeyi **dosyanın tamamında** arar ve düzeltir:
+  gövde, ara başlıklar ve frontmatter (`title`, `deck`, `summary`, `weather`) dahil. Yalnızca gösterilen satırı düzeltmek yetmez.
 
 ## Kaynak seçimi
 - Birincil kaynak tercih edilir: resmî blog, sürüm notu, makale (arXiv vb.), şirket açıklaması.
@@ -66,7 +72,7 @@ Kural hedefinden küçük sapmalar (ör. 1150 kelime) tek başına red sebebi de
   Hype karşılıkları da yasak: "devrim niteliğinde", "oyunun kurallarını değiştiren", "çılgın".
 - **Alıntı:** İngilizce alıntı Türkçeye çevrilir, tırnak içinde kalır, kaynağı değişmez (≤ 15 kelime kuralı aynen geçerli).
 - **Başlıklar:** "Why it matters" → "Neden önemli", "Our take" → "Bizim yorumumuz", `## Sources` → `## Kaynaklar`.
-  Makale başlığı ≤ 70 karakter.
+  Makale başlığı Türkçede ≤ 75 karakter (İngilizcede 70; Türkçe başlıklar ~%10–15 uzun çıkıyor — 2026-12-02).
 - **Brief kaynak satırı:** `Kaynak: [Yayıncı](url) · ✅` (birden çok kaynak: `Kaynaklar: [A](url), [B](url) · ✅`). Yayıncı adları çevrilmez.
 - **Frontmatter:** anahtarlar İngilizcedekiyle aynı; `title`, `summary`, `deck`, `weather` çevrilir
   (`title: "Günün Özeti — 1 Aralık 2026"`). `date`, `tags`, `readingMinutes` aynı kalır. Ek olarak `lang: tr`. `status: draft`.
