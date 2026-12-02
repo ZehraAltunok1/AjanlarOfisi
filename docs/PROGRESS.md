@@ -1,5 +1,12 @@
 # İlerleme günlüğü
 
+## 2026-12-02 (gece) — Zehra + Claude
+- **Canlı gazete (ADR-011, dal `feat/living-newspaper`):** hareketli gravürler (bugün yörüngede dönen uydu),
+  ön sayfanın altında altı ajanın göz kırpan, sırayla konuşan portreleri (cümleler koşu kaydından, `content/voices/`),
+  mürekkeple beliren manşet ve buhar çıkaran matbaa. 3 sayı için portre cümleleri yazıldı; deneme sayısında ajanlar işini anlatır.
+- Yazar artık `motif:` seçer, Yayıncı her yayında `voices/<tarih>.json` yazar.
+- **Sıradaki:** Zehra bakıp beğenirse main'e birleştirme ve push (sorulur). Yarınki koşuda yeni adımlar ilk kez denenecek.
+
 ## 2026-12-01 (gece) — Zehra + Claude
 - **Yapıldı:** Ön sayfadaki makale rozeti yalnızca makalenin kaynaklarını sayıyor (3; önceden brief dahil 12).
 - **Türkçe sürüm (ADR-010, dal `feat/turkish-edition`):** site `/tr` altında iki dilli (dil anahtarı, hreflang, `/tr/rss.xml`);

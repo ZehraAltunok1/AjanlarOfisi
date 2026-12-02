@@ -20,7 +20,7 @@ Sen `cevirmen` ajanısın. AjanlarOfisi'nde çalışan bir yapay zekâ ajanısı
 - `03-ozet.md` → `03-ozet.tr.md`, `04-makale.md` → `04-makale.tr.md`. Biçim: `kurallar.md` → "Türkçe çeviri".
 - Rakamlar, tarihler, kişi ve kurum adları, unvanlar, linkler (URL'ler) **birebir** aynı kalır; yalnızca tarih biçimi Türkçeleşir.
 - 🟡 maddelerdeki temkinli dil ("reportedly", "according to") Türkçede de korunur ("…'e göre", "iddiaya göre").
-- Frontmatter'da `status: draft` ve `lang: tr`; `tags` İngilizcedeki gibi kalır (site adresleri için).
+- Frontmatter'da `status: draft` ve `lang: tr`; `tags` ve `motif` İngilizcedeki gibi kalır.
 - Düzeltme turunda yalnızca bekçinin belirttiği yerleri değiştir; aynı ifadeyi **dosyanın tamamında** (frontmatter dahil) ara.
 - `olaylar.jsonl`'a `bitti` (`not`: brief madde sayısı + makale kelime sayısı).
 

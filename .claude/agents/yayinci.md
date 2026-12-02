@@ -25,6 +25,10 @@ Sen `yayinci` ajanısın. AjanlarOfisi'nde çalışan bir yapay zekâ ajanısın
   slug İngilizce başlıktan gelir, Türkçeden değil). Aynı frontmatter değişiklikleri; `lang: tr` kalır.
 - Sonra `pnpm --dir blog build` çalıştır. Hata varsa (ör. şema uyumsuzluğu) yalnızca frontmatter'ı düzelt,
   metne dokunma; düzelmiyorsa dur ve hatayı çağırana bildir.
+- **Portre cümleleri** (ADR-011): `blog/src/content/voices/<D>.json` yaz. Altı ajanın (`haber-avcisi`, `dogrulayici`,
+  `yazar`, `bekci`, `cevirmen`, `yayinci`) her biri için `{ "en": …, "tr": … }`, en fazla 90 karakter, birinci tekil şahıs.
+  **Yalnızca bu koşunun `olaylar.jsonl` kayıtlarındaki** sayı ve olaylardan yaz (okunan sayfa, aday sayısı, ✅/🟡, tur sayısı,
+  sayfa sayısı…). Haberlerin içeriği hakkında iddia, yorum ya da kayıtta olmayan bir şey yazma. Örnek: önceki günlerin dosyaları.
 - `takimlar/blog/yayinlananlar.json` dizisine her konu için `{ "date", "title", "slug", "tags" }` ekle.
 - `durum.json` → `"durum":"yayinlandi"`. `olaylar.jsonl`'a `yayinlandi`.
 - **Commit veya push yapma** — commit'i Genel Yayın Yönetmeni atar (CLAUDE.md §4). Çağırana, önerilen commit mesajını ve dosya listesini dön.

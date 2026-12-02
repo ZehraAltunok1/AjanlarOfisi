@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-01",
+  "lines": {
+    "haber-avcisi": { "en": "Read 30 pages, brought in 14 candidates.", "tr": "30 sayfa okudum, 14 aday getirdim." },
+    "dogrulayici": { "en": "10 checked at source, 4 secondary only, 1 struck out.", "tr": "10'u kaynağında doğrulandı, 4'ü yalnızca ikincil, 1'ini eledim." },
+    "yazar": { "en": "Seven briefs and a Deep Dive of about 920 words.", "tr": "Yedi kısa haber ve ~920 kelimelik bir derinlemesine yazı." },
+    "bekci": { "en": "Three rounds. The last fix was a single line.", "tr": "Üç tur sürdü. Son düzeltme tek bir satırdı." },
+    "cevirmen": { "en": "Translated this one later, from the archive.", "tr": "Bu sayıyı sonradan, arşivden çevirdim." },
+    "yayinci": { "en": "Set in type after the editor said yes. 23 pages, no errors.", "tr": "Editör onaylayınca dizdim. 23 sayfa, sıfır hata." }
+  }
+}

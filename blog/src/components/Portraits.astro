@@ -1,0 +1,276 @@
+---
+// "Living portraits" of the six agents (ADR-011). They blink, glance about and take turns
+// speaking one line each. Lines come from src/content/voices/<date>.json, which the Yayıncı
+// writes from the run log; editions without one show each agent's job instead.
+// All motion stops for readers who prefer reduced motion; every line stays in the text.
+import { getCollection } from 'astro:content';
+import { useT, type Lang, type UiKey } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  dateKey: string;
+}
+const { lang, dateKey } = Astro.props;
+const t = useT(lang);
+// Looked up from the list so editions without a voices file (e.g. the specimen) are not a warning.
+const voices = (await getCollection('voices')).find((v) => v.id === dateKey);
+
+// Sprites match the office view (ofis/public/app.js): 8 px rows, letters map to the palette.
+const CAST = [
+  {
+    id: 'haber-avcisi',
+    pal: { k: '#6b4a2b', s: '#e8b98c', e: '#1a1814', c: '#3f6e4a', b: '#2a1d12' },
+    sprite: ['..kkkk..', '.kkkkkk.', 'kbbbbbbk', '.ssssss.', '.sesses.', '..ssss..', '.cccccc.', 'cccccccc'],
+  },
+  {
+    id: 'dogrulayici',
+    pal: { h: '#151515', s: '#c98f64', g: '#1a1814', e: '#9fd3ff', c: '#7a5a9e' },
+    sprite: ['..hhhh..', '.hhhhhh.', '.hssssh.', 'ggeggegg', '.ssssss.', '..ssss..', '.cccccc.', 'cccccccc'],
+  },
+  {
+    id: 'yazar',
+    pal: { r: '#8e2f12', h: '#b5642e', s: '#f3d2b0', e: '#1a1814', c: '#e2d6b8', p: '#d4a017' },
+    sprite: ['...rr...', '.rrrrrr.', '.hssssh.', '.sesses.', '.ssssss.', '..ssss..', '.cccccc.', 'cccccccp'],
+  },
+  {
+    id: 'bekci',
+    pal: { k: '#1f2b4a', y: '#d4a017', s: '#d9a27a', e: '#1a1814', c: '#1f2b4a', b: '#d4a017' },
+    sprite: ['..kkkk..', '.kkykkk.', 'kkkkkkkk', '.ssssss.', '.sesses.', '..ssss..', '.cccccc.', 'ccbccbcc'],
+  },
+  {
+    id: 'cevirmen',
+    pal: { h: '#5a3b24', s: '#eec39b', e: '#1a1814', c: '#2f6f73', d: '#e2d6b8', b: '#d4a017' },
+    sprite: ['..hhhh..', '.hhhhhh.', 'hhssssh.', '.sesses.', '.ssssss.', '..ssss..', '.cccccc.', 'ccddddcc'],
+  },
+  {
+    id: 'yayinci',
+    pal: { w: '#f7f2e6', s: '#e7b48a', e: '#1a1814', h: '#4a3220', c: '#5c5c5c', a: '#f7f2e6' },
+    sprite: ['...ww...', '..wwww..', '.wwwwww.', '.hssssh.', '.sesses.', '..ssss..', '.caaaac.', 'ccaaaacc'],
+  },
+] as const;
+
+type AgentId = (typeof CAST)[number]['id'];
+const PX = 5; // one sprite pixel in portrait units
+const OX = 10; // sprite offset inside the 60 × 76 frame
+const OY = 17;
+
+function pixels(sprite: readonly string[], pal: Record<string, string>, eyes: boolean) {
+  const out: { x: number; y: number; fill: string }[] = [];
+  sprite.forEach((row, y) =>
+    [...row].forEach((ch, x) => {
+      if (ch === '.' || (ch === 'e') !== eyes) return;
+      const fill = pal[ch];
+      if (fill) out.push({ x: OX + x * PX, y: OY + y * PX, fill });
+    }),
+  );
+  return out;
+}
+
+const people = CAST.map((a, i) => ({
+  ...a,
+  name: t(`portrait.name.${a.id}` as UiKey),
+  line: voices ? voices.data.lines[a.id as AgentId][lang] : t(`portrait.role.${a.id}` as UiKey),
+  body: pixels(a.sprite, a.pal, false),
+  eyes: pixels(a.sprite, a.pal, true),
+  delay: `${(i * 1.7) % 6.1}s`,
+}));
+const clip = `oval-${Math.random().toString(36).slice(2, 7)}`;
+---
+
+<section class="gallery" aria-labelledby="gallery-title" data-gallery>
+  <h2 id="gallery-title" class="sc gallery-title">{t('portrait.title')}</h2>
+  <p class="gallery-deck">{voices ? t('portrait.deck') : t('portrait.deckRoles')}</p>
+  <ul class="wall">
+    {
+      people.map((p) => (
+        <li class="portrait" style={`--blink:${p.delay}`} tabindex="0">
+          <svg viewBox="0 0 60 76" aria-hidden="true">
+            <defs>
+              <clipPath id={`${clip}-${p.id}`}>
+                <ellipse cx="30" cy="38" rx="24" ry="31" />
+              </clipPath>
+            </defs>
+            <ellipse class="frame" cx="30" cy="38" rx="28" ry="35" />
+            <ellipse cx="30" cy="38" rx="24" ry="31" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="0.6" />
+            <g clip-path={`url(#${clip}-${p.id})`}>
+              <g class="sitter">
+                {p.body.map((r) => (
+                  <rect x={r.x} y={r.y} width={PX} height={PX} fill={r.fill} />
+                ))}
+                <g class="eyes">
+                  {p.eyes.map((r) => (
+                    <rect x={r.x} y={r.y} width={PX} height={PX} fill={r.fill} />
+                  ))}
+                </g>
+              </g>
+            </g>
+            <path class="crest" d="M24 3 Q30 -1 36 3 M27 2 L30 6 L33 2" />
+          </svg>
+          <div class="sc plate">{p.name}</div>
+          <q class="line">{p.line}</q>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<script>
+  // One portrait speaks at a time; hovering or focusing a portrait lets it speak at once.
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
+    if (still) return gallery.classList.add('still');
+    const sitters = [...gallery.querySelectorAll<HTMLElement>('.portrait')];
+    let i = 0;
+    let held = false;
+    const speak = (el: HTMLElement) => sitters.forEach((s) => s.classList.toggle('speaking', s === el));
+    speak(sitters[0]);
+    setInterval(() => {
+      if (held || document.hidden) return;
+      i = (i + 1) % sitters.length;
+      speak(sitters[i]);
+    }, 4200);
+    sitters.forEach((s, j) => {
+      const take = () => {
+        held = true;
+        i = j;
+        speak(s);
+      };
+      s.addEventListener('mouseenter', take);
+      s.addEventListener('focus', take);
+      s.addEventListener('mouseleave', () => (held = false));
+      s.addEventListener('blur', () => (held = false));
+    });
+  });
+</script>
+
+<style>
+  .gallery {
+    margin-top: 1.4rem;
+    border-top: 3px double var(--rule);
+    padding-top: 0.8rem;
+    text-align: center;
+  }
+  .gallery-title {
+    font-weight: 400;
+    font-size: 0.8rem;
+    margin: 0;
+  }
+  .gallery-deck {
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin: 0.15rem 0 0.9rem;
+  }
+  .wall {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1rem 1.1rem;
+  }
+  .portrait {
+    outline-offset: 4px;
+  }
+  .portrait svg {
+    display: block;
+    width: min(100%, 104px);
+    margin: 0 auto;
+    overflow: visible;
+    filter: sepia(0.35) saturate(0.85);
+    transition: transform 0.5s ease;
+  }
+  .frame {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.2;
+    stroke-dasharray: 0.6 1.4;
+  }
+  .crest {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 0.8;
+  }
+  .plate {
+    font-size: 0.66rem;
+    margin-top: 0.35rem;
+    border-top: 1px solid var(--rule-soft);
+    border-bottom: 1px solid var(--rule-soft);
+    padding: 0.1rem 0;
+  }
+  .line {
+    display: block;
+    margin-top: 0.4rem;
+    font-style: italic;
+    font-size: 0.86rem;
+    line-height: 1.35;
+    color: var(--ink-faint);
+    transition: color 0.6s ease;
+  }
+  .still .line,
+  .speaking .line {
+    color: var(--ink);
+  }
+  .eyes,
+  .sitter {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .eyes {
+      animation: blink 6.1s infinite;
+      animation-delay: var(--blink);
+    }
+    .sitter {
+      animation: breathe 5s ease-in-out infinite;
+      animation-delay: var(--blink);
+    }
+    .speaking svg {
+      transform: rotate(-3deg) translateY(-2px);
+    }
+    .speaking .line {
+      animation: ink-in 1.1s ease-out both;
+    }
+  }
+  @keyframes blink {
+    0%,
+    44%,
+    48%,
+    100% {
+      transform: translateX(0) scaleY(1);
+    }
+    46% {
+      transform: translateX(0) scaleY(0.1);
+    }
+    66%,
+    80% {
+      transform: translateX(2px) scaleY(1);
+    }
+    86% {
+      transform: translateX(-2px) scaleY(1);
+    }
+  }
+  @keyframes breathe {
+    50% {
+      transform: translateY(0.8px);
+    }
+  }
+  @keyframes ink-in {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @media (max-width: 960px) {
+    .wall {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 520px) {
+    .wall {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

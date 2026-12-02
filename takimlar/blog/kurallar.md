@@ -39,6 +39,9 @@ Source: [Publisher](https://...) · ✅
 - 700–1100 kelime. Yapı: giriş (ne oldu) → arka plan → nasıl çalışıyor / ne değişiyor →
   kimleri etkiliyor → açık sorular → kaynaklar listesi.
 - En az 3 kaynak, en az 1'i birincil.
+- **Gravür** (2026-12-02, ADR-011): frontmatter'a `motif:` ekle; makalenin yanında hareketli çizim olarak basılır.
+  Seçenekler: `orbit` (uzay, uydu), `chip` (donanım, yarı iletken), `lock` (güvenlik, gizlilik), `atom` (bilim),
+  `press` (yapay zekâ, medya, yazılım), `globe` (politika, dünya, diğer). Çevirmen aynısını korur.
 
 ## Düzeltme turları (2026-12-02)
 - Bekçi bir ifade için red verdiyse, Yazar (ve Çevirmen) o ifadeyi **dosyanın tamamında** arar ve düzeltir:
@@ -75,7 +78,7 @@ Kural hedefinden küçük sapmalar (ör. 1150 kelime) tek başına red sebebi de
   Makale başlığı Türkçede ≤ 75 karakter (İngilizcede 70; Türkçe başlıklar ~%10–15 uzun çıkıyor — 2026-12-02).
 - **Brief kaynak satırı:** `Kaynak: [Yayıncı](url) · ✅` (birden çok kaynak: `Kaynaklar: [A](url), [B](url) · ✅`). Yayıncı adları çevrilmez.
 - **Frontmatter:** anahtarlar İngilizcedekiyle aynı; `title`, `summary`, `deck`, `weather` çevrilir
-  (`title: "Günün Özeti — 1 Aralık 2026"`). `date`, `tags`, `readingMinutes` aynı kalır. Ek olarak `lang: tr`. `status: draft`.
+  (`title: "Günün Özeti — 1 Aralık 2026"`). `date`, `tags`, `readingMinutes`, `motif` aynı kalır. Ek olarak `lang: tr`. `status: draft`.
 
 ### Bekçi çeviri kontrol listesi
 1. İngilizcedeki her maddenin / paragrafın Türkçe karşılığı var mı; eklenen ya da atlanan bir şey var mı?

@@ -2,6 +2,7 @@
 import { useT } from '../i18n/ui';
 import { excerpt, padNo, postUrl, type Edition } from '../lib/editions';
 import Engraving from './Engraving.astro';
+import Portraits from './Portraits.astro';
 
 interface Props {
   edition: Edition;
@@ -21,7 +22,7 @@ const verifiedCount = items.filter((i) => i.verified === 'primary').length;
     article && (
       <section class="lead" aria-labelledby="lead-title">
         <div class="sc kicker">{t('kicker.deep')} · {article.data.tags[0] ?? t('kicker.defaultTag')}</div>
-        <h1 id="lead-title" class="headline">
+        <h1 id="lead-title" class="headline inking">
           <a href={postUrl(article)}>{article.data.title}</a>
         </h1>
         {article.data.deck && <p class="deck">{article.data.deck}</p>}
@@ -47,7 +48,10 @@ const verifiedCount = items.filter((i) => i.verified === 'primary').length;
             </div>
           </div>
           <div class="col col-2">
-            <Engraving tag={article.data.tags[0]} caption={`${t('lead.fig')} — ${article.data.title}`} />
+            <Engraving
+              tag={article.data.tags[0]}
+              motif={article.data.motif}
+              caption={`${t('lead.fig')} — ${article.data.title}`} />
             <div class="justify">
               {secondCol.map((p) => (
                 <p set:html={p} />
@@ -104,11 +108,25 @@ const verifiedCount = items.filter((i) => i.verified === 'primary').length;
   </div>
 
   <div class="run sc">
-    <span>{edition.specimen ? t('run.specimen') : t('run.no', { n: padNo(edition.number) })}</span>
+    <span class="press">
+      <svg viewBox="0 0 40 26" role="img" aria-label={t('press.label')}>
+        <g fill="none" stroke="currentColor" stroke-width="1.2">
+          <path class="steam" d="M9 9 q-2 -3 0 -5 q2 -2 0 -4" />
+          <path class="steam late" d="M14 9 q-2 -3 0 -5 q2 -2 0 -4" />
+          <rect x="4" y="10" width="14" height="12" />
+          <circle class="roller" cx="27" cy="16" r="6" />
+          <path class="roller" d="M27 10 V22 M21 16 H33" />
+          <path d="M2 24 H38" />
+        </g>
+      </svg>
+      {edition.specimen ? t('run.specimen') : t('run.no', { n: padNo(edition.number) })}
+    </span>
     <span>{t('run.cited', { n: edition.sourceCount })}</span>
     <span>{t('run.verified', { v: verifiedCount, n: items.length })}</span>
     <span>{t('run.legend')}</span>
   </div>
+
+  <Portraits lang={lang} dateKey={edition.dateKey} />
 </main>
 
 <style>
@@ -128,6 +146,67 @@ const verifiedCount = items.filter((i) => i.verified === 'primary').length;
     line-height: 1.04;
     letter-spacing: -0.005em;
     margin: 0.4rem 0 0;
+  }
+  /* The lead headline inks itself onto the page once, left to right (ADR-011). */
+  @media (prefers-reduced-motion: no-preference) {
+    .inking {
+      -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+      mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+      -webkit-mask-size: 300% 100%;
+      mask-size: 300% 100%;
+      animation: ink 2.4s cubic-bezier(0.3, 0.1, 0.3, 1) 0.2s both;
+    }
+    .steam {
+      animation: steam 2.6s ease-out infinite;
+    }
+    .steam.late {
+      animation-delay: 1.3s;
+    }
+    .roller {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: roll 3s linear infinite;
+    }
+  }
+  @keyframes ink {
+    from {
+      -webkit-mask-position: 100% 0;
+      mask-position: 100% 0;
+      filter: blur(1.5px);
+    }
+    to {
+      -webkit-mask-position: 0 0;
+      mask-position: 0 0;
+      filter: blur(0);
+    }
+  }
+  @keyframes steam {
+    0% {
+      transform: translateY(2px);
+      opacity: 0;
+    }
+    30% {
+      opacity: 0.9;
+    }
+    100% {
+      transform: translateY(-6px);
+      opacity: 0;
+    }
+  }
+  @keyframes roll {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .press {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .press svg {
+    width: 26px;
+    height: 17px;
+    overflow: visible;
   }
   .headline a {
     text-decoration: none;

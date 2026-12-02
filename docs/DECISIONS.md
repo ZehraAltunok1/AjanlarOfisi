@@ -58,6 +58,23 @@
   Artık `date +%Y-%m-%dT%H:%M:%S%:z` (Windows saat dilimi = Türkiye). 2026-11-24 kayıtları olduğu gibi bırakıldı.
 - **Sonuç:** Zehra'nın yapması gereken: Code sekmesini açmak, giriş uyarısı çıkarsa yeniden girmek.
 
+## ADR-011: Canlı gazete — gravürler, ajan portreleri, mürekkeplenen manşet (2026-12-02)
+- **Bağlam:** Zehra blogun "canlı portreli büyülü gazete" havası vermesini, daha ilgi çekici olmasını istedi.
+  Bir filmdeki gazetenin adını, görünüşünü ya da karakterlerini kopyalamıyoruz; Noonwire'ın kendi gravür ve
+  ajan karakterleriyle özgün bir "canlı gazete" yapıyoruz. Zehra üç yönün üçünü de seçti (A + B + C).
+- **Karar:**
+  - **A · Canlı gravür:** makalenin çizimi konusuna göre hareket eder (`motif:` frontmatter; yoksa ilk etiketten tahmin).
+    Yeni motif `orbit`. Yazar seçer, Çevirmen korur.
+  - **B · Ajan portreleri:** ön sayfanın altında altı ajan oval çerçevelerde (ofisteki piksel karakterler) göz kırpar,
+    etrafa bakar ve sırayla bir cümle söyler. Cümleler `blog/src/content/voices/<tarih>.json`'dan gelir; Yayıncı bunları
+    yalnızca o koşunun `olaylar.jsonl` kayıtlarından yazar (haber içeriği hakkında iddia yok). Dosyası olmayan sayılarda
+    ajanlar işlerini anlatır.
+  - **C · Mürekkeplenen manşet:** ana manşet sayfa açılınca soldan sağa mürekkeple belirir; baskı şeridinde küçük bir
+    matbaa döner ve buhar çıkarır.
+  - Erişilebilirlik: `prefers-reduced-motion` açıksa bütün hareket durur; bütün cümleler metin olarak sayfada.
+- **Sonuç:** Yeni bağımlılık yok (saf SVG + CSS, uydunun yörüngesi SVG animasyonu). Portre cümleleri Zehra'nın
+  "onayla"sından sonra yazılır ama yalnızca kayıttaki olayları aktarır; ileride Bekçi kontrolüne eklenebilir.
+
 ## ADR-010: Türkçe sürüm — Çevirmen ajanı (2026-12-01)
 - **Bağlam:** Zehra blogun Türkçe bir alternatifini istedi. Seçenekler: (a) Yazar iki dilde yazar, (b) ayrı bir Çevirmen
   ajanı kabul edilmiş İngilizceyi çevirir. Zehra (b)'yi ve eski 3 sayının da çevrilmesini seçti.

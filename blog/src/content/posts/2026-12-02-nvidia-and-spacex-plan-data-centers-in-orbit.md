@@ -8,6 +8,7 @@ tags: [chips, space, data-centers, nvidia]
 summary: "Nvidia and SpaceX unveiled Kyber Galaxy, a Vera Rubin system for orbital data centers. Here is what is announced and what is only estimated."
 deck: "Kyber Galaxy puts Nvidia's rack-scale design on SpaceX satellites, but the power, price and schedule are still unconfirmed"
 readingMinutes: 4
+motif: orbit
 ---
 On Dec 1, 2026, at its GTC conference in Washington, D.C., Nvidia launched Kyber Galaxy, a computing platform for data centers in orbit. It is built with SpaceX and based on Vera Rubin NVL72, Nvidia's rack-scale system. The announcement is short on operating details, and most of the numbers that make it concrete come from press coverage rather than from the companies. This article separates the two.
 
