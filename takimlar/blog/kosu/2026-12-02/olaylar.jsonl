@@ -1,0 +1,29 @@
+{"t":"2026-12-02T16:38:28+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"elle başlatıldı (Zehra)"}
+{"t":"2026-12-02T16:38:49+03:00","ajan":"haber-avcisi","olay":"basladi","not":"kaynaklar taranacak, max 30 sayfa"}
+{"t":"2026-12-02T16:41:40+03:00","ajan":"haber-avcisi","olay":"bitti","cikti":"01-haberler.md","not":"15 aday, 27 sayfa"}
+{"t":"2026-12-02T16:41:50+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"haber-avcisi","kime":"dogrulayici","not":"15 aday"}
+{"t":"2026-12-02T16:42:17+03:00","ajan":"dogrulayici","olay":"basladi","not":"15 aday kontrol edilecek"}
+{"t":"2026-12-02T16:45:42+03:00","ajan":"dogrulayici","olay":"bitti","cikti":"02-dogrulanmis.md","not":"6 ✅ / 9 🟡 / 0 ⛔ madde; 4 alt iddia elendi; 16 sayfa"}
+{"t":"2026-12-02T16:46:12+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"dogrulayici","kime":"yazar","not":"6 ✅ / 9 🟡; Deep Dive: Kyber Galaxy"}
+{"t":"2026-12-02T16:46:30+03:00","ajan":"yazar","olay":"basladi","not":"brief + Deep Dive (kayıt sonradan Yayın Yönetmeni tarafından tamamlandı)"}
+{"t":"2026-12-02T16:47:30+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md, 04-makale.md","not":"brief 7 madde; makale ~744 kelime"}
+{"t":"2026-12-02T16:47:56+03:00","ajan":"dogrulayici","olay":"basladi","not":"Deep Dive ek kaynak"}
+{"t":"2026-12-02T16:48:20+03:00","ajan":"dogrulayici","olay":"bitti","cikti":"02-dogrulanmis.md","not":"Deep Dive ek kaynak: SpaceQ + TFN bulundu"}
+{"t":"2026-12-02T16:48:56+03:00","ajan":"yazar","olay":"basladi","not":"kaynak düzeltmesi (SpaceQ, çeyrek çelişkisi)"}
+{"t":"2026-12-02T16:49:08+03:00","ajan":"yazar","olay":"bitti","cikti":"04-makale.md","not":"SpaceQ 3. kaynak; çeyrek ifadesi nötrlendi; makale ~830 kelime"}
+{"t":"2026-12-02T16:49:32+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"tur 1"}
+{"t":"2026-12-02T16:50:41+03:00","ajan":"bekci","olay":"basladi","not":"tur 1"}
+{"t":"2026-12-02T16:50:53+03:00","ajan":"bekci","olay":"red","not":"tur 1: 03 madde 3 başlığında 🟡 tarih unhedged; 04 'current/newest' kaynaksız (3 yer); 04 görüşler Our take dışında"}
+{"t":"2026-12-02T16:51:08+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"yazar","not":"tur 1 red: başlıkta 🟡, kaynaksız karşılaştırma, görüş cümleleri"}
+{"t":"2026-12-02T16:51:55+03:00","ajan":"yazar","olay":"basladi","not":"tur 1 düzeltmesi"}
+{"t":"2026-12-02T16:51:55+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md, 04-makale.md","not":"tur 1 düzeltmesi; makale ~830 kelime"}
+{"t":"2026-12-02T16:52:10+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"tur 2"}
+{"t":"2026-12-02T16:52:13+03:00","ajan":"bekci","olay":"basladi","not":"tur 2"}
+{"t":"2026-12-02T16:52:28+03:00","ajan":"bekci","olay":"kabul","not":"tur 2: tur 1 gerekçeleri düzeltildi, yeni ihlal yok"}
+{"t":"2026-12-02T16:52:41+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"cevirmen","not":"İngilizce tur 2 kabul → çeviri"}
+{"t":"2026-12-02T16:52:52+03:00","ajan":"cevirmen","olay":"basladi","not":"03-ozet.md ve 04-makale.md Türkçeye çevriliyor"}
+{"t":"2026-12-02T16:53:41+03:00","ajan":"cevirmen","olay":"bitti","cikti":"04-makale.tr.md","not":"7 madde brief, makale ~720 kelime"}
+{"t":"2026-12-02T16:53:58+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"cevirmen","kime":"bekci","not":"çeviri turu 1"}
+{"t":"2026-12-02T16:54:02+03:00","ajan":"bekci","olay":"basladi","not":"çeviri turu 1"}
+{"t":"2026-12-02T16:54:35+03:00","ajan":"bekci","olay":"kabul","not":"çeviri turu 1: anlam değişikliği yok, temkinli dil korunmuş"}
+{"t":"2026-12-02T16:55:17+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","not":"EN tur 2 kabul, TR çeviri turu 1 kabul"}
