@@ -27,3 +27,6 @@
 {"t":"2026-12-02T16:54:02+03:00","ajan":"bekci","olay":"basladi","not":"çeviri turu 1"}
 {"t":"2026-12-02T16:54:35+03:00","ajan":"bekci","olay":"kabul","not":"çeviri turu 1: anlam değişikliği yok, temkinli dil korunmuş"}
 {"t":"2026-12-02T16:55:17+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","not":"EN tur 2 kabul, TR çeviri turu 1 kabul"}
+{"t":"2026-12-02T19:39:55+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"zehra","kime":"yayinci","not":"Zehra: onayla (EN + TR)"}
+{"t":"2026-12-02T19:40:08+03:00","ajan":"yayinci","olay":"basladi","not":"Zehra onayı: EN + TR"}
+{"t":"2026-12-02T19:40:29+03:00","ajan":"yayinci","olay":"yayinlandi","not":"EN 2 + TR 2 dosya, build 61 sayfa"}

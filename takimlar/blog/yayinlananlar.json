@@ -179,5 +179,100 @@
       "policy",
       "safety"
     ]
+  },
+  {
+    "date": "2026-12-02",
+    "title": "Nvidia and SpaceX unveil Kyber Galaxy for orbital data centers",
+    "slug": "2026-12-02-brief",
+    "tags": [
+      "ai",
+      "chips",
+      "space",
+      "robotaxis",
+      "open-source"
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "title": "OpenAI widens its AWS partnership",
+    "slug": "2026-12-02-brief",
+    "tags": [
+      "ai",
+      "chips",
+      "space",
+      "robotaxis",
+      "open-source"
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "title": "Nvidia reinstates Jensen Huang; Senate hearing reportedly set for Dec 3",
+    "slug": "2026-12-02-brief",
+    "tags": [
+      "ai",
+      "chips",
+      "space",
+      "robotaxis",
+      "open-source"
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "title": "Claude arrives on Apple Watch",
+    "slug": "2026-12-02-brief",
+    "tags": [
+      "ai",
+      "chips",
+      "space",
+      "robotaxis",
+      "open-source"
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "title": "Motional goes fully driverless on Uber in Las Vegas",
+    "slug": "2026-12-02-brief",
+    "tags": [
+      "ai",
+      "chips",
+      "space",
+      "robotaxis",
+      "open-source"
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "title": "Astral releases ty 1.0, a Rust-based Python type checker",
+    "slug": "2026-12-02-brief",
+    "tags": [
+      "ai",
+      "chips",
+      "space",
+      "robotaxis",
+      "open-source"
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "title": "AT Protocol opens its \"spaces\" public beta",
+    "slug": "2026-12-02-brief",
+    "tags": [
+      "ai",
+      "chips",
+      "space",
+      "robotaxis",
+      "open-source"
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "title": "Nvidia and SpaceX Plan Data Centers in Orbit",
+    "slug": "2026-12-02-nvidia-and-spacex-plan-data-centers-in-orbit",
+    "tags": [
+      "chips",
+      "space",
+      "data-centers",
+      "nvidia"
+    ]
   }
 ]
