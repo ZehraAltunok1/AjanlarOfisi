@@ -291,6 +291,11 @@ function derive(events, upto = events.length - 1) {
       case 'yayinlandi':
         st[who] = 'bitti';
         st['yayin-yonetmeni'] = 'bitti';
+        // Publishing only happens after Zehra's approval, even if no explicit hand-off was logged.
+        if (st.zehra === 'bekliyor') {
+          st.zehra = 'bitti';
+          notes.zehra = 'onaylandı';
+        }
         break;
     }
   }
