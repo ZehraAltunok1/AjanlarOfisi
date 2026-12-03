@@ -274,5 +274,108 @@
       "data-centers",
       "nvidia"
     ]
+  },
+  {
+    "date": "2026-12-03",
+    "title": "US agencies and eight tech companies urge a fast move to post-quantum cryptography",
+    "slug": "2026-12-03-brief",
+    "tags": [
+      "security",
+      "cryptography",
+      "ai",
+      "chips",
+      "open-source",
+      "developer-tools"
+    ]
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Perplexity details how it fended off an autonomous AI attacker",
+    "slug": "2026-12-03-brief",
+    "tags": [
+      "security",
+      "cryptography",
+      "ai",
+      "chips",
+      "open-source",
+      "developer-tools"
+    ]
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Jensen Huang's House interview: no recall on Megaspeed details",
+    "slug": "2026-12-03-brief",
+    "tags": [
+      "security",
+      "cryptography",
+      "ai",
+      "chips",
+      "open-source",
+      "developer-tools"
+    ]
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Jeff Dean's Discovery Loop raises a $1.2 billion seed round",
+    "slug": "2026-12-03-brief",
+    "tags": [
+      "security",
+      "cryptography",
+      "ai",
+      "chips",
+      "open-source",
+      "developer-tools"
+    ]
+  },
+  {
+    "date": "2026-12-03",
+    "title": "GitHub Actions now blocks `pull_request_target` by default in affected public repos",
+    "slug": "2026-12-03-brief",
+    "tags": [
+      "security",
+      "cryptography",
+      "ai",
+      "chips",
+      "open-source",
+      "developer-tools"
+    ]
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Mastodon 5.0 turns lists into Custom Feeds and sets a default robots.txt against major AI crawlers",
+    "slug": "2026-12-03-brief",
+    "tags": [
+      "security",
+      "cryptography",
+      "ai",
+      "chips",
+      "open-source",
+      "developer-tools"
+    ]
+  },
+  {
+    "date": "2026-12-03",
+    "title": "OpenAI: business users' frontier-model requests up 3.5x in seven months",
+    "slug": "2026-12-03-brief",
+    "tags": [
+      "security",
+      "cryptography",
+      "ai",
+      "chips",
+      "open-source",
+      "developer-tools"
+    ]
+  },
+  {
+    "date": "2026-12-03",
+    "title": "AI Math Results Push a Faster Move to Post-Quantum Crypto",
+    "slug": "2026-12-03-ai-math-results-push-a-faster-move-to-post-quantum-crypto",
+    "tags": [
+      "security",
+      "cryptography",
+      "ai",
+      "post-quantum",
+      "open-source"
+    ]
   }
 ]

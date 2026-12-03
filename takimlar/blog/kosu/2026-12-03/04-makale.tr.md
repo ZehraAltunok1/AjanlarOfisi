@@ -4,7 +4,7 @@ type: article
 date: 2026-12-03
 status: draft
 tags: [security, cryptography, ai, post-quantum, open-source]
-summary: "ABD kurumları ve sekiz teknoloji şirketi, yapay zekâyla bulunan sonuçların bugün kullanılan bazı kriptografiyi etkilediğini söylüyor. Neyin söylendiğini, neyin söylenmediğini ve kimin harekete geçmesi gerektiğini ele alıyoruz."
+summary: "ABD kurumları ve sekiz teknoloji şirketine göre yapay zekâ bulguları bugünkü bazı kriptografiyi etkiliyor. Ne söylendi, ne söylenmedi, kim harekete geçmeli?"
 deck: "Yetkililer tehdidi ne acil ne de yaygın görüyor, ancak güncellemenin şimdi başlamasını istiyor"
 readingMinutes: 5
 motif: lock

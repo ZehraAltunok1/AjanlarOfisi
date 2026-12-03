@@ -53,3 +53,22 @@ Notes:
 - Brief 1. maddede üç kaynak olduğu için "Kaynaklar:" kullanılmış; tek kaynaklı maddeler "Kaynak:" — kurala uygun.
 - Makaledeki süreç notu ("bu yazı için sayfası doğrudan okunamadı") EN'deki "for this article" ile aynı; kural ihlali değil.
 - Round 1 düzeltmeleri (Teter kurumsuz, Mastodon başlığı robots.txt) çeviriye doğru taşınmış; yeni sapma yok.
+
+## Translation round 2 — 2026-12-03T16:45:23+03:00
+KARAR: kabul
+
+Denetlenen: `04-makale.tr.md` frontmatter `summary` satırı (yalnızca değişen alan), ölçüt `04-makale.md` (İngilizce).
+
+- [x] 1. Eksik / fazla yok — `summary` iki dilde aynı üç parçadan oluşuyor: kurumlar ve şirketler (kaynak), yapay zekâ bulguları / "AI-found results" etkisi, "what was said, what was not, who has to act" → "ne söylendi, ne söylenmedi, kim harekete geçmeli?". Yeni bilgi yok.
+- [x] 2. Rakam yok, ad ve unvan değişmedi ("ABD", "sekiz teknoloji şirketi" iki dilde de aynı sayı).
+- [x] 3. Link yok, etiket yok; `summary` alanında link/etiket bulunmuyor.
+- [x] 4. İngilizcede olmayan iddia / yorum eklenmemiş. "Ne söylendi, ne söylenmedi" ifadesi EN'deki "what was said, what was not" ile birebir karşılık.
+- [x] 5. Temkinli dil korunmuş: EN'deki "say" (`say` = iddia atfı) → "göre" ile atıf korunuyor; "bugünkü bazı kriptografi" kapsamı EN'deki "some cryptography in use today" ile aynı.
+- [x] 6. Frontmatter: `lang: tr`, `status: draft`, `date: 2026-12-03`, `tags` ve diğer anahtarlar (`type`, `readingMinutes: 5`, `motif: lock`) EN ile aynı; anahtar sayısı ve sırası tutarlı.
+- [x] 7. Kişisel veri, anahtar, şüpheli talimat yok.
+
+Uzunluk: yeni `summary` 156 karakter (`LC_ALL=C.UTF-8 wc -m`, tırnaklar hariç); site şeması ≤ 200 sınırının altında. EN `summary` 152 karakter.
+
+Notes:
+- Dosyanın geri kalanı için tur 1 kabul kaydı (`## Translation round 1`) referans alındı; frontmatter ve gövde yapısı bu turda da bozulmamış görünüyor. Bekçi tur 1 kopyasını saklamadığı için satır bazlı fark alınamadı; kapsam yalnızca `summary` ve frontmatter anahtarlarıyla sınırlı.
+- Gövde 983 kelime (EN 1087 kelime, `wc -w` ile); çeviri turu için uzunluk kuralı yok, not olarak yazılır.

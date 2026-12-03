@@ -25,3 +25,13 @@
 {"t":"2026-12-03T15:40:34+03:00","ajan":"bekci","olay":"kabul","not":"çeviri turu 1: anlam kayması yok, rakam/link/etiket/frontmatter tam; 4 not"}
 {"t":"2026-12-03T15:40:34+03:00","ajan":"bekci","olay":"bitti","cikti":"05-bekci.md","not":"çeviri turu 1 karar: kabul"}
 {"t":"2026-12-03T15:41:13+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"06-rapor.md","not":"EN tur 2 kabul, TR tur 1 kabul"}
+{"t":"2026-12-03T16:42:55+03:00","ajan":"yayinci","olay":"basladi","not":"Zehra onayı: EN + TR"}
+{"t":"2026-12-03T16:43:41+03:00","ajan":"yayinci","olay":"takildi","not":"build hatası: tr makale summary 244 karakter (şema ≤200); düzeltilmedi, Yönetmen'e bildirildi"}
+{"t":"2026-12-03T16:44:34+03:00","ajan":"cevirmen","olay":"basladi","not":"summary kısaltma"}
+{"t":"2026-12-03T16:44:46+03:00","ajan":"cevirmen","olay":"bitti","cikti":"04-makale.tr.md","not":"summary kısaltma (156 karakter)"}
+{"t":"2026-12-03T16:45:03+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"cevirmen","kime":"bekci","not":"çeviri turu 2 (summary kısaltma)"}
+{"t":"2026-12-03T16:45:23+03:00","ajan":"bekci","olay":"basladi","not":"Translation round 2: 04-makale.tr.md summary (156 karakter) vs 04-makale.md"}
+{"t":"2026-12-03T16:45:23+03:00","ajan":"bekci","olay":"kabul","not":"Translation round 2: summary anlam kaymasi yok, 156 karakter (<=160), frontmatter tutarli"}
+{"t":"2026-12-03T16:45:23+03:00","ajan":"bekci","olay":"bitti","cikti":"05-bekci.md","not":"Translation round 2 karar: kabul"}
+{"t":"2026-12-03T16:46:16+03:00","ajan":"yayinci","olay":"yayinlandi","not":"EN 2 + TR 2 dosya, build 71 sayfa"}
+{"t":"2026-12-03T16:46:16+03:00","ajan":"yayinci","olay":"bitti","cikti":"blog/src/content/posts/, voices/2026-12-03.json","not":"yayınlandı; commit Yönetmen'de"}
