@@ -5,6 +5,11 @@
 > Kural önerileri ayrı başlık altında; Zehra onaylarsa `kurallar.md`'ye taşınır.
 
 ## Dersler
+- 2026-12-03 · haber-avcisi · nsa.gov 403 veriyor; NSA/ONCD açıklamalarının birincil kopyası için cisa.gov/news-events/news, günün büyük güvenlik konusu için HN ön sayfası daha verimli.
+- 2026-12-03 · dogrulayici · TechCrunch'ın "admitted" gibi fiillerini birincil açıklamanın metniyle karşılaştır; bugün Huang maddesinde anlam farklı çıktı. sanders.senate.gov da 403.
+- 2026-12-03 · yazar · Arka plan / jargon açıklama cümleleri de iddiadır; açıklama yalnızca 02'deki ifadeyle yapılır.
+- 2026-12-03 · bekci · Başlık fiili (blocks, bans, ends) gövdedeki kaynak fiiliyle aynı kuvvette olmalı; kişiye kurum/unvan 02'deki ifadeyle birebir eklenir.
+- 2026-12-03 · cevirmen · Türkçe uzunlukları `LC_ALL=C.UTF-8 wc -m` ile ölç (aksi hâlde Git Bash bayt sayar); İngilizcede 160'a sığan summary Türkçede aşabiliyor.
 - 2026-12-02 · haber-avcisi · Anthropic/NVIDIA/Microsoft/CISA/Meta blog liste sayfaları bayat ya da başlıksız geliyor; TechCrunch ana sayfası + linklediği tekil yazılar + birkaç birincil blog (OpenAI, Astral, ATProto) bütçeyi daha iyi kullanıyor.
 - 2026-12-02 · dogrulayici · Yalnızca TechCrunch'a dayanan adayda önce şirketin kendi sürüm notunu ara: nvidianews.nvidia.com, investor.uber.com, support.claude.com/release-notes okunuyor; grayswan.ai yalnızca başlık veriyor, banking.senate.gov 403.
 - 2026-12-02 · yazar · "current / newest" gibi karşılaştırmalar da iddiadır; 02'de yoksa yazılmaz. Yorum cümleleri yalnızca "Our take" altında.
@@ -20,6 +25,8 @@
 - 2026-11-24 · bekci · Tur 1 redlerinin hepsi "02 dışı iddia" maddesindendi; en çok değer katan kontrol bu.
 
 ## Kural önerileri
+- 2026-12-03 · yazar · Doğrulayıcı, Deep Dive adayı için temel terimlerin kaynaklı kısa tanımlarını da versin (Yazar'ın jargon açıklaması 02 dışına çıkmasın).
+- 2026-12-03 · yayin-yonetmeni · `summary` ≤ 160 karakter sınırı makale ve Türkçe taslaklar için de açıkça yazılsın ve Bekçi çeviri kontrol listesine eklensin (bugün TR makale summary'si 226 karakter).
 - 2026-12-02 · yazar · Doğrulayıcı Deep Dive adayını seçerken en az 3 doğrulanmış kaynağı olan konuyu tercih etsin (bugün 3. kaynak için ek doğrulama turu gerekti).
 - 2026-12-02 · yayin-yonetmeni · Kaynak linkinin adresi (URL) elenen bir iddiayı içeriyorsa o link kullanılmasın, aynı bilgi başka kaynakla verilsin.
 

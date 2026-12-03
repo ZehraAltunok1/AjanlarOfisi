@@ -1,0 +1,27 @@
+{"t":"2026-12-03T15:23:25+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"zamanlanmış koşu (açılışta)"}
+{"t":"2026-12-03T15:23:42+03:00","ajan":"haber-avcisi","olay":"basladi","not":"kaynaklar.md sırasıyla tarama, en fazla 30 sayfa"}
+{"t":"2026-12-03T15:27:18+03:00","ajan":"haber-avcisi","olay":"bitti","cikti":"01-haberler.md","not":"15 aday, 29 sayfa; şüpheli talimat yok"}
+{"t":"2026-12-03T15:27:36+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"haber-avcisi","kime":"dogrulayici"}
+{"t":"2026-12-03T15:27:56+03:00","ajan":"dogrulayici","olay":"basladi","not":"15 aday birincil kaynakla kontrol edilecek"}
+{"t":"2026-12-03T15:31:45+03:00","ajan":"dogrulayici","olay":"bitti","cikti":"02-dogrulanmis.md","not":"10 ✅ / 5 🟡 / 0 madde ⛔ (8 alt iddia ⛔); Deep Dive: post-kuantum geçiş"}
+{"t":"2026-12-03T15:32:11+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"dogrulayici","kime":"yazar"}
+{"t":"2026-12-03T15:32:33+03:00","ajan":"yazar","olay":"basladi","not":"Daily Brief + Deep Dive taslağı (düzeltme listesiyle)"}
+{"t":"2026-12-03T15:33:59+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md, 04-makale.md","not":"Brief 7 madde (6✅ birincil + 1 OpenAI); makale ~960 kelime, 5 kaynak, motif: lock"}
+{"t":"2026-12-03T15:34:20+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci"}
+{"t":"2026-12-03T15:35:19+03:00","ajan":"bekci","olay":"basladi","not":"1. tur: 03-ozet.md + 04-makale.md denetimi"}
+{"t":"2026-12-03T15:35:32+03:00","ajan":"bekci","olay":"red","not":"1. tur: Huang paragrafında 'Nvidia General Counsel' (02'de yok); Mastodon başlığında 'blocks' abartı"}
+{"t":"2026-12-03T15:35:32+03:00","ajan":"bekci","olay":"bitti","cikti":"05-bekci.md","not":"1. tur karar: red (2 madde)"}
+{"t":"2026-12-03T15:35:50+03:00","ajan":"yazar","olay":"basladi","not":"düzeltme turu 1"}
+{"t":"2026-12-03T15:35:55+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md","not":"düzeltme turu 1: Teter kurumsuz, Mastodon başlığı robots.txt; makale değişmedi"}
+{"t":"2026-12-03T15:36:09+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"düzeltme turu 1 sonrası"}
+{"t":"2026-12-03T15:36:52+03:00","ajan":"bekci","olay":"basladi","not":"2. tur: 1. tur redlerinin düzeltmesi + yeni ihlal taraması"}
+{"t":"2026-12-03T15:36:52+03:00","ajan":"bekci","olay":"kabul","not":"2. tur: Huang kurumu ve Mastodon başlığı düzeltilmiş; yeni ihlal yok"}
+{"t":"2026-12-03T15:36:52+03:00","ajan":"bekci","olay":"bitti","cikti":"05-bekci.md","not":"2. tur karar: kabul"}
+{"t":"2026-12-03T15:37:18+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"cevirmen"}
+{"t":"2026-12-03T15:37:30+03:00","ajan":"cevirmen","olay":"basladi","not":"03-ozet.md + 04-makale.md Türkçeye çevrilecek"}
+{"t":"2026-12-03T15:39:15+03:00","ajan":"cevirmen","olay":"bitti","cikti":"03-ozet.tr.md, 04-makale.tr.md","not":"brief 7 madde; makale 865 kelime (EN 957)"}
+{"t":"2026-12-03T15:39:35+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"cevirmen","kime":"bekci","not":"çeviri turu 1"}
+{"t":"2026-12-03T15:40:34+03:00","ajan":"bekci","olay":"basladi","not":"çeviri turu 1: 03-ozet.tr.md + 04-makale.tr.md, ölçüt İngilizce 03/04"}
+{"t":"2026-12-03T15:40:34+03:00","ajan":"bekci","olay":"kabul","not":"çeviri turu 1: anlam kayması yok, rakam/link/etiket/frontmatter tam; 4 not"}
+{"t":"2026-12-03T15:40:34+03:00","ajan":"bekci","olay":"bitti","cikti":"05-bekci.md","not":"çeviri turu 1 karar: kabul"}
+{"t":"2026-12-03T15:41:13+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"06-rapor.md","not":"EN tur 2 kabul, TR tur 1 kabul"}
