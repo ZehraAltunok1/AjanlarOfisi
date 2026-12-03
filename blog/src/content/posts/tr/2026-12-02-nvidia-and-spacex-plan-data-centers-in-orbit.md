@@ -7,6 +7,7 @@ tags: [chips, space, data-centers, nvidia]
 summary: "Nvidia ve SpaceX, yörüngedeki veri merkezleri için Vera Rubin tabanlı Kyber Galaxy sistemini tanıttı. Neyin açıklandığını, neyin yalnızca tahmin olduğunu ayırıyoruz."
 deck: "Kyber Galaxy, Nvidia'nın raf ölçekli tasarımını SpaceX uydularına taşıyor, ancak güç, fiyat ve takvim henüz doğrulanmadı"
 readingMinutes: 4
+motif: orbit
 publishedAt: 2026-12-02T12:00:00+03:00
 lang: tr
 ---

@@ -1,23 +1,29 @@
 ---
-// Engraving-style illustration chosen by topic. Pure SVG, no external images.
+// Engraving-style illustration that moves gently, like a living plate (ADR-011).
+// The motif comes from the post's `motif` field, or is guessed from its first tag.
+// Pure SVG; all motion is switched off for readers who prefer reduced motion.
+import { motifForTag, type Motif } from '../lib/motifs';
+
 interface Props {
   tag?: string;
+  motif?: Motif;
   caption: string;
 }
-const { tag = '', caption } = Astro.props;
-const motif = /secur|privacy|crypto/i.test(tag)
-  ? 'lock'
-  : /chip|hardware|semi|device/i.test(tag)
-    ? 'chip'
-    : /science|quantum|physics|space|bio/i.test(tag)
-      ? 'atom'
-      : /ai|model|agent|noonwire/i.test(tag)
-        ? 'press'
-        : 'globe';
+const { tag, motif: chosen, caption } = Astro.props;
+const motif: Motif = chosen ?? motifForTag(tag);
 const id = `h${Math.random().toString(36).slice(2, 8)}`;
+const orbitPath = 'M40 78 a80 22 0 1 0 160 0 a80 22 0 1 0 -160 0';
+const stars = [
+  [22, 20],
+  [214, 30],
+  [200, 118],
+  [34, 112],
+  [176, 14],
+  [60, 24],
+];
 ---
 
-<figure class="engraving">
+<figure class="engraving" data-motif={motif}>
   <svg viewBox="0 0 240 140" role="img" aria-label={caption}>
     <defs>
       <pattern id={id} width="4" height="4" patternUnits="userSpaceOnUse">
@@ -30,10 +36,11 @@ const id = `h${Math.random().toString(36).slice(2, 8)}`;
         <g stroke="var(--ink)" fill="none">
           <rect x="70" y="30" width="100" height="80" fill={`url(#${id})`} />
           <rect x="88" y="46" width="64" height="48" fill="var(--paper-deep)" />
-          {[40, 55, 70, 85, 100].map((y) => (
+          <rect class="die" x="104" y="58" width="32" height="24" stroke-dasharray="3 2" />
+          {[40, 55, 70, 85, 100].map((y, i) => (
             <>
-              <line x1="56" y1={y} x2="70" y2={y} />
-              <line x1="170" y1={y} x2="184" y2={y} />
+              <line class="pin" style={`--d:${i * 0.35}s`} x1="56" y1={y} x2="70" y2={y} />
+              <line class="pin" style={`--d:${1.75 - i * 0.35}s`} x1="170" y1={y} x2="184" y2={y} />
             </>
           ))}
         </g>
@@ -42,7 +49,7 @@ const id = `h${Math.random().toString(36).slice(2, 8)}`;
     {
       motif === 'lock' && (
         <g stroke="var(--ink)" fill="none" stroke-width="2">
-          <path d="M95 64 V48 a25 25 0 0 1 50 0 V64" />
+          <path class="shackle" d="M95 64 V48 a25 25 0 0 1 50 0 V64" />
           <rect x="82" y="64" width="76" height="56" fill={`url(#${id})`} />
           <circle cx="120" cy="88" r="7" fill="var(--paper-deep)" />
           <line x1="120" y1="95" x2="120" y2="106" />
@@ -52,10 +59,12 @@ const id = `h${Math.random().toString(36).slice(2, 8)}`;
     {
       motif === 'atom' && (
         <g stroke="var(--ink)" fill="none" stroke-width="1.4">
-          <ellipse cx="120" cy="70" rx="64" ry="20" />
-          <ellipse cx="120" cy="70" rx="64" ry="20" transform="rotate(60 120 70)" />
-          <ellipse cx="120" cy="70" rx="64" ry="20" transform="rotate(-60 120 70)" />
-          <circle cx="120" cy="70" r="11" fill={`url(#${id})`} />
+          <g class="spin slow">
+            <ellipse cx="120" cy="70" rx="64" ry="20" />
+            <ellipse cx="120" cy="70" rx="64" ry="20" transform="rotate(60 120 70)" />
+            <ellipse cx="120" cy="70" rx="64" ry="20" transform="rotate(-60 120 70)" />
+          </g>
+          <circle class="pulse" cx="120" cy="70" r="11" fill={`url(#${id})`} />
         </g>
       )
     }
@@ -63,12 +72,19 @@ const id = `h${Math.random().toString(36).slice(2, 8)}`;
       motif === 'press' && (
         <g stroke="var(--ink)" fill="none" stroke-width="1.4">
           <rect x="60" y="34" width="120" height="16" fill={`url(#${id})`} />
-          <circle cx="90" cy="76" r="20" fill={`url(#${id})`} />
-          <circle cx="150" cy="76" r="20" fill={`url(#${id})`} />
-          <circle cx="90" cy="76" r="5" fill="var(--paper-deep)" />
-          <circle cx="150" cy="76" r="5" fill="var(--paper-deep)" />
+          <g class="spin">
+            <circle cx="90" cy="76" r="20" fill={`url(#${id})`} />
+            <path d="M90 56 V96 M70 76 H110" />
+            <circle cx="90" cy="76" r="5" fill="var(--paper-deep)" />
+          </g>
+          <g class="spin reverse">
+            <circle cx="150" cy="76" r="20" fill={`url(#${id})`} />
+            <path d="M150 56 V96 M130 76 H170" />
+            <circle cx="150" cy="76" r="5" fill="var(--paper-deep)" />
+          </g>
           <path d="M40 112 H200 M60 50 V60 M180 50 V60" />
           <path d="M70 100 L110 112 M130 112 L170 100" />
+          <rect class="sheet" x="96" y="104" width="48" height="6" fill="var(--paper)" />
         </g>
       )
     }
@@ -76,14 +92,41 @@ const id = `h${Math.random().toString(36).slice(2, 8)}`;
       motif === 'globe' && (
         <g stroke="var(--ink)" fill="none" stroke-width="1.4">
           <circle cx="120" cy="70" r="46" fill={`url(#${id})`} />
-          <ellipse cx="120" cy="70" rx="20" ry="46" />
+          <ellipse class="meridian" cx="120" cy="70" rx="20" ry="46" />
+          <ellipse class="meridian late" cx="120" cy="70" rx="20" ry="46" />
           <path d="M74 70 H166 M82 46 H158 M82 94 H158" />
+        </g>
+      )
+    }
+    {
+      motif === 'orbit' && (
+        <g stroke="var(--ink)" fill="none" stroke-width="1.4">
+          {stars.map(([x, y], i) => (
+            <circle class="star" style={`--d:${i * 0.6}s`} cx={x} cy={y} r="1.2" fill="var(--ink)" stroke="none" />
+          ))}
+          <path d={orbitPath} stroke-dasharray="2 3" stroke-width="1" />
+          <circle cx="120" cy="78" r="34" fill={`url(#${id})`} />
+          <ellipse class="meridian" cx="120" cy="78" rx="14" ry="34" />
+          <path d="M86 78 H154 M92 62 H148 M92 94 H148" />
+          <g class="satellite" stroke-width="1.1">
+            <rect x="-4" y="-3" width="8" height="6" fill="var(--paper-deep)" />
+            <rect x="-15" y="-2.5" width="9" height="5" fill={`url(#${id})`} />
+            <rect x="6" y="-2.5" width="9" height="5" fill={`url(#${id})`} />
+            <animateMotion dur="14s" repeatCount="indefinite" path={orbitPath} />
+          </g>
         </g>
       )
     }
   </svg>
   <figcaption>{caption}</figcaption>
 </figure>
+
+<script>
+  // SMIL motion (the orbiting satellite) is not covered by CSS media queries.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<SVGSVGElement>('.engraving svg').forEach((svg) => svg.pauseAnimations());
+  }
+</script>
 
 <style>
   .engraving {
@@ -100,5 +143,116 @@ const id = `h${Math.random().toString(36).slice(2, 8)}`;
     text-align: center;
     margin-top: 0.3rem;
     color: var(--ink-soft);
+  }
+  .spin,
+  .pulse,
+  .shackle,
+  .meridian,
+  .sheet {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .spin {
+      animation: spin 9s linear infinite;
+    }
+    .spin.slow {
+      animation-duration: 40s;
+    }
+    .spin.reverse {
+      animation-direction: reverse;
+    }
+    .pulse {
+      animation: pulse 3.2s ease-in-out infinite;
+    }
+    .pin {
+      animation: current 2.1s ease-in-out infinite;
+      animation-delay: var(--d);
+    }
+    .die {
+      animation: march 6s linear infinite;
+    }
+    .shackle {
+      transform-origin: 0% 100%;
+      animation: unlatch 7s ease-in-out infinite;
+    }
+    .meridian {
+      animation: turn 8s linear infinite;
+    }
+    .meridian.late {
+      animation-delay: -4s;
+    }
+    .sheet {
+      animation: feed 3s ease-in-out infinite;
+    }
+    .star {
+      animation: twinkle 3.6s ease-in-out infinite;
+      animation-delay: var(--d);
+    }
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes pulse {
+    50% {
+      transform: scale(1.18);
+    }
+  }
+  @keyframes current {
+    0%,
+    100% {
+      stroke-width: 1;
+    }
+    40% {
+      stroke-width: 3;
+    }
+  }
+  @keyframes march {
+    to {
+      stroke-dashoffset: -50;
+    }
+  }
+  @keyframes unlatch {
+    0%,
+    70%,
+    100% {
+      transform: translateY(0) rotate(0);
+    }
+    80%,
+    90% {
+      transform: translateY(-5px) rotate(-14deg);
+    }
+  }
+  @keyframes turn {
+    0%,
+    100% {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scaleX(0.05);
+      opacity: 0.4;
+    }
+  }
+  @keyframes feed {
+    0% {
+      transform: translateX(-30px);
+      opacity: 0;
+    }
+    30%,
+    70% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(30px);
+      opacity: 0;
+    }
+  }
+  @keyframes twinkle {
+    50% {
+      opacity: 0.15;
+    }
   }
 </style>

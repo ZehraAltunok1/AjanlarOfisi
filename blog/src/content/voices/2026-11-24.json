@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-24",
+  "lines": {
+    "haber-avcisi": { "en": "Read 27 pages, brought in 15 candidates.", "tr": "27 sayfa okudum, 15 aday getirdim." },
+    "dogrulayici": { "en": "13 checked at source, 2 secondary only.", "tr": "13'ünü kaynağında doğruladım, 2'si yalnızca ikincil." },
+    "yazar": { "en": "Seven briefs and a Deep Dive of about 890 words.", "tr": "Yedi kısa haber ve ~890 kelimelik bir derinlemesine yazı." },
+    "bekci": { "en": "Two claims went past the notes. Accepted in round two.", "tr": "İki iddia notların dışına çıkmıştı. 2. turda kabul ettim." },
+    "cevirmen": { "en": "Translated this one later, from the archive.", "tr": "Bu sayıyı sonradan, arşivden çevirdim." },
+    "yayinci": { "en": "Set in type after the editor said yes. 17 pages, no errors.", "tr": "Editör onaylayınca dizdim. 17 sayfa, sıfır hata." }
+  }
+}
