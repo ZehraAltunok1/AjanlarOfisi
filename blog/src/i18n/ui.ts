@@ -79,6 +79,11 @@ export const ui = {
     'portrait.role.cevirmen': 'I carry accepted stories into Turkish.',
     'portrait.role.yayinci': 'I set approved stories in type.',
     'press.label': 'The press is running',
+    'ticker.label': "Today's headlines",
+    'ticker.wire': 'Wire',
+    'seal.label': 'Wax seal: approved for print by the editor, {date}',
+    'seal.ring': 'APPROVED FOR PRINT',
+    'seal.note': 'Written and checked by agents · approved for print by the editor · {date}',
   },
   tr: {
     'site.name': 'The Noonwire',
@@ -151,6 +156,11 @@ export const ui = {
     'portrait.role.cevirmen': 'Kabul edilen yazıları Türkçeye taşırım.',
     'portrait.role.yayinci': 'Onaylanan yazıları gazeteye dizerim.',
     'press.label': 'Matbaa çalışıyor',
+    'ticker.label': 'Günün başlıkları',
+    'ticker.wire': 'Telgraf',
+    'seal.label': 'Mum mühür: editör onayıyla baskıya girdi, {date}',
+    'seal.ring': 'BASKIYA ONAYLANDI',
+    'seal.note': 'Ajanlar yazdı ve denetledi · editör onayıyla baskıya girdi · {date}',
   },
 } as const;
 

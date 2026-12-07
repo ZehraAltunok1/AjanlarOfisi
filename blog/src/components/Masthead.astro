@@ -28,7 +28,7 @@ const weather = edition?.brief?.data.weather ?? t('ear.defaultWeather');
         </div>
         <a class="title" href={home} aria-label={`${t('site.name')} — ${t('nav.front')}`}>
           <span class="mast">{t('site.name')}</span>
-          <span class="motto">“{t('site.motto')}”</span>
+          <span class="motto"><svg class="swash" viewBox="0 0 60 12" aria-hidden="true"><path d="M2 6 H40 M40 6 q6 -6 10 0 q-4 6 -10 0 M50 6 H58" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="2" cy="6" r="1.6" fill="currentColor"/></svg><span>“{t('site.motto')}”</span><svg class="swash flip" viewBox="0 0 60 12" aria-hidden="true"><path d="M2 6 H40 M40 6 q6 -6 10 0 q-4 6 -10 0 M50 6 H58" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="2" cy="6" r="1.6" fill="currentColor"/></svg></span>
         </a>
         <div class="ear">
           <div class="sc ear-label">{t('ear.edition')}</div>
@@ -81,6 +81,20 @@ const weather = edition?.brief?.data.weather ?? t('ear.defaultWeather');
     padding: 0.45rem 0.6rem;
     text-align: center;
   }
+  /* Gilt inner frame on the ears (ADR-012). */
+  .ear {
+    outline: 1px solid var(--gold);
+    outline-offset: -4px;
+  }
+  .swash {
+    width: 3.2rem;
+    height: auto;
+    color: var(--gold);
+    flex: none;
+  }
+  .swash.flip {
+    transform: scaleX(-1);
+  }
   .ear-label {
     font-size: 0.6rem;
   }
@@ -111,6 +125,9 @@ const weather = edition?.brief?.data.weather ?? t('ear.defaultWeather');
     margin-bottom: 0.4rem;
   }
   .motto {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
     font-style: italic;
     font-size: 0.95rem;
     margin-top: 0.15rem;
@@ -176,6 +193,9 @@ const weather = edition?.brief?.data.weather ?? t('ear.defaultWeather');
       text-align: center;
     }
     .price {
+      display: none;
+    }
+    .swash {
       display: none;
     }
   }

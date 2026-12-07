@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Atmosphere from '../components/Atmosphere.astro';
 import { defaultLang, useT, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -55,5 +56,21 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <div class="page">
       <slot />
     </div>
+    <Atmosphere />
+    <script>
+      // Turn <dfn title="…"> into an invisible-ink definition that appears on hover or focus (ADR-012).
+      document.querySelectorAll<HTMLElement>('dfn[title]').forEach((dfn, i) => {
+        const def = document.createElement('span');
+        def.className = 'def';
+        def.id = `def-${i}`;
+        def.setAttribute('role', 'tooltip');
+        def.textContent = dfn.title;
+        dfn.removeAttribute('title');
+        dfn.classList.add('inked');
+        dfn.tabIndex = 0;
+        dfn.setAttribute('aria-describedby', def.id);
+        dfn.append(def);
+      });
+    </script>
   </body>
 </html>

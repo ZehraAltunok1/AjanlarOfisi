@@ -1,0 +1,88 @@
+---
+// The editor's wax seal: every published edition was approved by a person (ADR-012).
+// It presses itself onto the page when the reader reaches it. No personal name is shown.
+import { formatShortDate } from '../lib/editions';
+import { useT, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  date: Date;
+}
+const { lang, date } = Astro.props;
+const t = useT(lang);
+const day = formatShortDate(date, lang);
+const arc = `arc-${Math.random().toString(36).slice(2, 7)}`;
+---
+
+<div class="seal-block" data-seal>
+  <svg class="seal" viewBox="0 0 128 128" role="img" aria-label={t('seal.label', { date: day })}>
+    <path
+      d="M64 6 C78 4 84 14 96 14 C108 16 112 28 118 38 C126 50 120 60 122 72 C124 86 112 92 106 104 C98 116 84 114 72 120 C58 126 50 116 38 114 C24 112 20 100 12 90 C4 78 10 66 6 54 C4 40 16 34 22 24 C30 12 46 14 54 8 Z"
+      fill="var(--wax)"></path>
+    <circle cx="64" cy="64" r="40" fill="none" stroke="var(--wax-hi)" stroke-width="3"></circle>
+    <circle cx="64" cy="64" r="34" fill="none" stroke="#5e110d" stroke-width="1.5"></circle>
+    <text x="64" y="78" text-anchor="middle" font-family="UnifrakturMaguntia, serif" font-size="40" fill="#f1c9a6" opacity="0.92">N</text>
+    <path id={arc} d="M27 64 a37 37 0 0 1 74 0" fill="none"></path>
+    <text font-family="Old Standard TT, serif" font-size="7" letter-spacing="0.6" fill="#f1c9a6">
+      <textPath href={`#${arc}`} startOffset="50%" text-anchor="middle">{t('seal.ring')}</textPath>
+    </text>
+    <ellipse cx="46" cy="40" rx="12" ry="6" fill="#fff" opacity="0.12" transform="rotate(-30 46 40)"></ellipse>
+  </svg>
+  <p class="seal-note">{t('seal.note', { date: day })}</p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-seal]').forEach((block) => {
+    if (!('IntersectionObserver' in window)) return block.classList.add('pressed');
+    block.classList.add('waiting');
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        block.classList.add('pressed');
+        io.disconnect();
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(block);
+  });
+</script>
+
+<style>
+  .seal-block {
+    text-align: center;
+    margin: 2rem 0 0.5rem;
+  }
+  .seal {
+    width: 112px;
+    height: 112px;
+    transform: rotate(-6deg);
+  }
+  .seal-note {
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin: 0.3rem 0 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .waiting .seal {
+      opacity: 0;
+    }
+    .pressed .seal {
+      animation: press 1.2s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+    }
+  }
+  @keyframes press {
+    0% {
+      transform: scale(1.8) rotate(-20deg);
+      opacity: 0;
+    }
+    60% {
+      transform: scale(0.94) rotate(4deg);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1) rotate(-6deg);
+      opacity: 1;
+    }
+  }
+</style>

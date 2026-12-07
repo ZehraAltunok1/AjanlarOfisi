@@ -3,6 +3,8 @@ import { useT } from '../i18n/ui';
 import { excerpt, padNo, postUrl, type Edition } from '../lib/editions';
 import Engraving from './Engraving.astro';
 import Portraits from './Portraits.astro';
+import Vignette from './Vignette.astro';
+import WaxSeal from './WaxSeal.astro';
 
 interface Props {
   edition: Edition;
@@ -19,11 +21,26 @@ const verifiedCount = items.filter((i) => i.verified === 'primary').length;
 
 <main id="main" class="front">
   {
+    items.length > 0 && (
+      <section class="ticker" aria-label={t('ticker.label')}>
+        <span class="sc ticker-label" aria-hidden="true">{t('ticker.wire')}</span>
+        <div class="ticker-window">
+          <ul class="ticker-track">
+            {items.map((item) => <li>{item.headline}</li>)}
+            {items.map((item) => (
+              <li aria-hidden="true">{item.headline}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+  {
     article && (
       <section class="lead" aria-labelledby="lead-title">
         <div class="sc kicker">{t('kicker.deep')} · {article.data.tags[0] ?? t('kicker.defaultTag')}</div>
         <h1 id="lead-title" class="headline inking">
-          <a href={postUrl(article)}>{article.data.title}</a>
+          <a class="foil" href={postUrl(article)}>{article.data.title}</a>
         </h1>
         {article.data.deck && <p class="deck">{article.data.deck}</p>}
         <div class="ornament" aria-hidden="true">✦ ✦ ✦</div>
@@ -77,8 +94,11 @@ const verifiedCount = items.filter((i) => i.verified === 'primary').length;
                 ❧
               </div>
             )}
-            <article class="item">
-              <h3>{item.headline}</h3>
+            <article class="item ink-in">
+              <h3>
+                <Vignette headline={item.headline} />
+                <span>{item.headline}</span>
+              </h3>
               <p class="justify">
                 <Fragment set:html={item.html} />{' '}
                 {item.sources.map((s, j) => (
@@ -126,6 +146,8 @@ const verifiedCount = items.filter((i) => i.verified === 'primary').length;
     <span>{t('run.legend')}</span>
   </div>
 
+  {!edition.specimen && <WaxSeal lang={lang} date={edition.date} />}
+
   <Portraits lang={lang} dateKey={edition.dateKey} />
 </main>
 
@@ -172,12 +194,10 @@ const verifiedCount = items.filter((i) => i.verified === 'primary').length;
     from {
       -webkit-mask-position: 100% 0;
       mask-position: 100% 0;
-      filter: blur(1.5px);
     }
     to {
       -webkit-mask-position: 0 0;
       mask-position: 0 0;
-      filter: blur(0);
     }
   }
   @keyframes steam {
@@ -196,6 +216,88 @@ const verifiedCount = items.filter((i) => i.verified === 'primary').length;
   @keyframes roll {
     to {
       transform: rotate(360deg);
+    }
+  }
+  /* Wire ticker: today's headlines drift past under the masthead (ADR-012). */
+  .ticker {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-head);
+    font-size: 0.85rem;
+  }
+  .ticker-label {
+    flex: none;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.25rem 0.6rem;
+    font-size: 0.66rem;
+    display: flex;
+    align-items: center;
+  }
+  .ticker-window {
+    overflow: hidden;
+    flex: 1;
+  }
+  .ticker-track {
+    list-style: none;
+    margin: 0;
+    padding: 0.25rem 0;
+    display: flex;
+    width: max-content;
+    white-space: nowrap;
+  }
+  .ticker-track li {
+    padding: 0 1.2rem;
+  }
+  .ticker-track li::before {
+    content: '✦';
+    color: var(--gold);
+    margin-right: 1.2rem;
+  }
+  /* The lead headline catches the light now and then, like gold leaf (ADR-012). */
+  .foil {
+    background: linear-gradient(100deg, var(--ink) 0%, var(--ink) 40%, var(--gold-hi) 48%, var(--gold) 52%, var(--ink) 60%, var(--ink) 100%);
+    background-size: 300% 100%;
+    background-position: 0 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .headline .foil:hover,
+  .headline .foil:focus-visible {
+    background: none;
+    color: var(--accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ticker-track {
+      animation: tick 70s linear infinite;
+    }
+    .ticker:hover .ticker-track,
+    .ticker:focus-within .ticker-track {
+      animation-play-state: paused;
+    }
+    .foil {
+      animation: foil 8s ease-in-out 2.6s infinite both;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-window {
+      overflow-x: auto;
+    }
+  }
+  @keyframes tick {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes foil {
+    0% {
+      background-position: 100% 0;
+    }
+    55%,
+    100% {
+      background-position: 0% 0;
     }
   }
   .press {
@@ -266,6 +368,9 @@ const verifiedCount = items.filter((i) => i.verified === 'primary').length;
     text-decoration: none;
   }
   .item h3 {
+    display: flex;
+    gap: 0.45rem;
+    align-items: flex-start;
     font-family: var(--font-head);
     font-weight: 700;
     font-size: 1.02rem;

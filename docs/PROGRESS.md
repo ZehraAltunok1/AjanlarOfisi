@@ -1,5 +1,13 @@
 # İlerleme günlüğü
 
+## 2026-12-07 (akşam) — Zehra + Claude
+- **7 Aralık sayısı** onaylandı, yayınlandı ve push edildi (87 sayfa, 0 hata).
+- **Büyülü baskı (ADR-012, dal `feat/wizard-print`):** araştırma raporu ve demo hazırlandı, Zehra demodaki hâliyle onayladı.
+  Mum ışığı, kâğıt dokusu, altın varak manşet, süslü ilk harf, telgraf şeridi, haber simgeleri, kaydırınca mürekkeple beliren paragraflar,
+  okuma mumu, onay mührü ve görünmez mürekkep terimleri (`<dfn>`) siteye eklendi; EN/TR, gece/gündüz ve mobilde kontrol edildi.
+- Yazar/Çevirmen/Bekçi kurallarına terim tanımları eklendi; ilk kez yarınki koşuda denenecek.
+- **Sıradaki:** Zehra bakıp beğenirse main'e birleştirme ve push (sorulur). Paket 2/3 ve diğer fikirler raporda bekliyor.
+
 ## 2026-12-02 (gece) — Zehra + Claude
 - **Canlı gazete (ADR-011, dal `feat/living-newspaper`):** hareketli gravürler (bugün yörüngede dönen uydu),
   ön sayfanın altında altı ajanın göz kırpan, sırayla konuşan portreleri (cümleler koşu kaydından, `content/voices/`),
