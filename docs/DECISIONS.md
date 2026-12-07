@@ -88,3 +88,19 @@
   - Etiketler (`tags`) iki dilde aynı İngilizce kısaltmalar (adresler için).
 - **Sonuç:** Günlük koşu biraz uzar (bir ajan + bir bekçi turu). Çeviri takılırsa İngilizce yine onaya hazır kalır.
   Arşiv çevirisi tek seferlik bir koşuyla `takimlar/blog/ceviri-arsiv/` altında yapıldı (eski koşu kayıtlarına dokunulmadı).
+
+## ADR-012: Büyülü baskı atmosferi — mum ışığı, varak, mühür, telgraf şeridi, görünmez mürekkep (2026-12-07)
+- **Bağlam:** Zehra Pinterest'teki "büyücü dünyası" estetiğini, daha çok görsel ve hareket istedi.
+  Araştırma `docs/BUYULU-GAZETE-ARASTIRMASI.md`, demo `docs/demo/buyulu-gazete.html`. Zehra demodaki hâliyle onayladı.
+  Bir film ya da kitabın adını, armasını, gazete düzenini kopyalamıyoruz; genel "dark academia" ve Viktorya baskı öğelerini kullanıyoruz.
+- **Karar:**
+  - Her sayfada: gece baskısında titreyen mum ışığı + loş köşeler, gündüz hafif sıcak vinyet; çok hafif kâğıt dokusu (`Atmosphere.astro`).
+  - Süslü ilk harf (kırmızı, altın çerçeveli), başlıkta altın kıvrımlar ve kulaklarda varak çerçeve.
+  - Ön sayfa: günün başlıklarıyla akan telgraf şeridi, manşette altın varak parıltısı, her habere başlığından seçilen küçük simge
+    (`lib/vignettes.ts`), sayının sonunda "editör onayıyla baskıya girdi" mum mührü (kişi adı yok).
+  - Paragraflar kaydırınca mürekkeple belirir (CSS scroll-driven animations; desteklemeyen tarayıcıda normal görünür).
+  - Derinlemesine yazıda okudukça kısalan mum; yazı sayfalarının sonunda da mühür.
+  - Görünmez mürekkep terimleri: yazıda `<dfn title="…">terim</dfn>`, sitede üzerine gelince/odaklanınca tanım belirir.
+    Yazar ekler, Çevirmen çevirir, Bekçi denetler (`kurallar.md` → "Görünmez mürekkep terimleri"). Yayınlanmış yazılara geri dönük eklenmedi.
+- **Sonuç:** Hepsi SVG + CSS, yeni bağımlılık yok. `prefers-reduced-motion`'da tüm hareket durur, içerik eksiksiz kalır;
+  süsler `aria-hidden`. Manşetteki eski mürekkep animasyonundan bulanıklık filtresi çıkarıldı (altın varakla birlikte metni görünmez yapıyordu).

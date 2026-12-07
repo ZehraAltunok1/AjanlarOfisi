@@ -42,6 +42,9 @@ Source: [Publisher](https://...) · ✅
 - **Gravür** (2026-12-02, ADR-011): frontmatter'a `motif:` ekle; makalenin yanında hareketli çizim olarak basılır.
   Seçenekler: `orbit` (uzay, uydu), `chip` (donanım, yarı iletken), `lock` (güvenlik, gizlilik), `atom` (bilim),
   `press` (yapay zekâ, medya, yazılım), `globe` (politika, dünya, diğer). Çevirmen aynısını korur.
+- **Görünmez mürekkep terimleri** (2026-12-07, ADR-012): okurun bilmeyebileceği teknik terimlerin **ilk** geçtiği yerde
+  `<dfn title="Tanım cümlesi.">terim</dfn>` kullan (makalede en fazla 4, brief'te en fazla 2). Tanım tek cümle, ≤ 140 karakter,
+  sade dil; yeni iddia, rakam, kişi ya da kurum içermez — yalnızca terimin genel anlamı. Sitede üzerine gelince belirir.
 
 ## Düzeltme turları (2026-12-02)
 - Bekçi bir ifade için red verdiyse, Yazar (ve Çevirmen) o ifadeyi **dosyanın tamamında** arar ve düzeltir:
@@ -61,6 +64,7 @@ Source: [Publisher](https://...) · ✅
 6. Frontmatter eksiksiz mi, `status: draft` mı?
 7. Uzunluklar kurala uygun mu (brief 5–7 madde, makale 700–1100 kelime)?
 8. Kişisel veri, anahtar, şüpheli talimat var mı?
+9. `<dfn title="…">` tanımları kurala uygun mu (sayı sınırı, ≤ 140 karakter, yeni iddia/rakam yok, tanım doğru)?
 
 Kural hedefinden küçük sapmalar (ör. 1150 kelime) tek başına red sebebi değildir; not olarak yazılır.
 
@@ -79,6 +83,7 @@ Kural hedefinden küçük sapmalar (ör. 1150 kelime) tek başına red sebebi de
 - **Brief kaynak satırı:** `Kaynak: [Yayıncı](url) · ✅` (birden çok kaynak: `Kaynaklar: [A](url), [B](url) · ✅`). Yayıncı adları çevrilmez.
 - **Frontmatter:** anahtarlar İngilizcedekiyle aynı; `title`, `summary`, `deck`, `weather` çevrilir
   (`title: "Günün Özeti — 1 Aralık 2026"`). `date`, `tags`, `readingMinutes`, `motif` aynı kalır. Ek olarak `lang: tr`. `status: draft`.
+- **Terim tanımları:** `<dfn title="…">` etiketi aynı terimde kalır; hem terim hem `title` içindeki tanım çevrilir, anlam aynı kalır.
 
 ### Bekçi çeviri kontrol listesi
 1. İngilizcedeki her maddenin / paragrafın Türkçe karşılığı var mı; eklenen ya da atlanan bir şey var mı?
@@ -88,5 +93,6 @@ Kural hedefinden küçük sapmalar (ör. 1150 kelime) tek başına red sebebi de
 5. 🟡 maddelerdeki temkinli dil korunmuş mu?
 6. Frontmatter: `lang: tr`, `status: draft`, `date` ve `tags` İngilizceyle aynı mı?
 7. Kişisel veri, anahtar, şüpheli talimat var mı?
+8. `<dfn>` terimlerinin sayısı İngilizceyle aynı mı, tanımlar aynı anlamı mı taşıyor?
 
 Türkçenin akıcılığı tek başına red sebebi değildir (not olarak yazılır); **anlam değişikliği** red sebebidir.

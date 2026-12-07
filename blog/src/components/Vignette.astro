@@ -1,0 +1,47 @@
+---
+// One small line-engraved icon for a Daily Brief item (ADR-012). Decorative only.
+import { vignetteFor, type Vignette } from '../lib/vignettes';
+
+interface Props {
+  headline: string;
+}
+const kind: Vignette = vignetteFor(Astro.props.headline);
+---
+
+<svg class="vignette" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" data-kind={kind}>
+  {kind === 'lock' && (<><rect x="6" y="12" width="16" height="12" /><path d="M9 12 V8 a5 5 0 0 1 10 0 V12" /><path d="M14 16 V20" /></>)}
+  {kind === 'chip' && (<><rect x="7" y="7" width="14" height="14" /><rect x="11" y="11" width="6" height="6" /><path d="M10 3 V7 M14 3 V7 M18 3 V7 M10 21 V25 M14 21 V25 M18 21 V25 M3 10 H7 M3 14 H7 M3 18 H7 M21 10 H25 M21 14 H25 M21 18 H25" /></>)}
+  {kind === 'scales' && <path d="M14 4 V24 M8 24 H20 M5 8 H23 M5 8 L2 16 H8 Z M23 8 L20 16 H26 Z" />}
+  {kind === 'music' && (<><path d="M10 20 V6 L22 4 V18" /><circle cx="7" cy="20" r="3" /><circle cx="19" cy="18" r="3" /></>)}
+  {kind === 'chart' && <path d="M3 22 Q10 4 14 14 T25 6 M3 25 H25" />}
+  {kind === 'screen' && <path d="M4 5 H24 V19 H4 Z M10 23 H18 M14 19 V23 M9 10 L12 13 L9 16 M14 16 H19" />}
+  {kind === 'orbit' && (<><circle cx="14" cy="14" r="5" /><ellipse cx="14" cy="14" rx="12" ry="4" transform="rotate(-20 14 14)" /></>)}
+  {kind === 'globe' && (<><circle cx="14" cy="14" r="10" /><ellipse cx="14" cy="14" rx="4" ry="10" /><path d="M4 14 H24" /></>)}
+</svg>
+
+<style>
+  .vignette {
+    width: 1.35rem;
+    height: 1.35rem;
+    flex: none;
+    color: var(--ink-soft);
+    overflow: visible;
+    transition: color 0.4s;
+  }
+  :global(.item:hover) .vignette {
+    color: var(--gold);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.item:hover) .vignette {
+      animation: wobble 0.9s ease-in-out;
+    }
+  }
+  @keyframes wobble {
+    30% {
+      transform: rotate(-12deg) scale(1.1);
+    }
+    60% {
+      transform: rotate(8deg);
+    }
+  }
+</style>
