@@ -1,0 +1,27 @@
+{"t":"2026-12-07T10:24:10+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"zamanlanmış koşu (açılışta)"}
+{"t":"2026-12-07T10:25:36+03:00","ajan":"yayin-yonetmeni","olay":"takildi","not":"alt ajan başlatılamadı: izin denetimi 6 kez yanıt vermedi (geçici hata); tarama yapılmadı"}
+{"t":"2026-12-07T10:30:47+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"elle yeniden başlatıldı (Zehra); sabahki koşu izin denetimi hatasıyla takılmıştı"}
+{"t":"2026-12-07T10:31:04+03:00","ajan":"haber-avcisi","olay":"basladi","not":"kaynaklar.md sırasıyla tarama; son ~72 saat (hafta sonu dahil)"}
+{"t":"2026-12-07T10:34:47+03:00","ajan":"haber-avcisi","olay":"bitti","cikti":"01-haberler.md","not":"11 aday, 29 sayfa"}
+{"t":"2026-12-07T10:35:10+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"haber-avcisi","kime":"dogrulayici","not":"11 aday"}
+{"t":"2026-12-07T10:35:29+03:00","ajan":"dogrulayici","olay":"basladi","not":"11 aday kontrol edilecek"}
+{"t":"2026-12-07T10:40:19+03:00","ajan":"dogrulayici","olay":"bitti","cikti":"02-dogrulanmis.md","not":"✅8 🟡3 ⛔0 (3 alt iddia elendi); Deep Dive: aday 2, 3 kaynak"}
+{"t":"2026-12-07T10:40:44+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"dogrulayici","kime":"yazar","not":"8 ✅ / 3 🟡; Deep Dive: Anthropic ön-eğitim kaybı (3 kaynak)"}
+{"t":"2026-12-07T10:41:28+03:00","ajan":"yazar","olay":"basladi","not":"02'den Daily Brief + Deep Dive (Anthropic ön-eğitim kaybı)"}
+{"t":"2026-12-07T15:40:45+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md, 04-makale.md","not":"brief 7 madde; makale 1062 kelime (kaynaklar hariç), 3 kaynak, motif press"}
+{"t":"2026-12-07T15:41:01+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"tur 1"}
+{"t":"2026-12-07T15:41:58+03:00","ajan":"bekci","olay":"basladi","not":"tur 1 denetimi (İngilizce taslak: 03-ozet.md, 04-makale.md; ölçüt 02-dogrulanmis.md)"}
+{"t":"2026-12-07T15:42:07+03:00","ajan":"bekci","olay":"red","cikti":"05-bekci.md","not":"tur 1: (1) brief YouTube başlığı 'removes' diyor, 02 'rolling out' diyor (03-ozet.md); (2) makale 'Who it affects' OpenAI önerisine 'labs would publish loss figures' ekliyor, 02'de yok (04-makale.md). Düzeltilince tur 2"}
+{"t":"2026-12-07T15:42:17+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"yazar","not":"tur 1 red: YouTube başlığı 'rolling out'u güçlendiriyor; makalede 'labs would publish loss figures' 02 dışı"}
+{"t":"2026-12-07T15:42:31+03:00","ajan":"yazar","olay":"basladi","not":"tur 1 düzeltmesi (YouTube başlığı, Who it affects)"}
+{"t":"2026-12-07T15:42:44+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md, 04-makale.md","not":"tur 1 düzeltmesi; makale 1069 kelime (kaynaklar hariç)"}
+{"t":"2026-12-07T15:42:58+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"tur 2"}
+{"t":"2026-12-07T15:43:06+03:00","ajan":"bekci","olay":"basladi","not":"tur 2 denetimi (İngilizce; ölçüt 02-dogrulanmis.md; denetlenen 03-ozet.md, 04-makale.md)"}
+{"t":"2026-12-07T15:43:22+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"tur 2: tur 1 gerekçeleri giderildi, yeni ihlal yok; brief summary 151, makale 1062 kelime civarı"}
+{"t":"2026-12-07T15:43:33+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"cevirmen","not":"İngilizce tur 2 kabul → çeviri"}
+{"t":"2026-12-07T15:43:51+03:00","ajan":"cevirmen","olay":"basladi","not":"03-ozet.md ve 04-makale.md Türkçeye çevrilecek (İngilizce tur 2 kabul)"}
+{"t":"2026-12-07T15:47:25+03:00","ajan":"cevirmen","olay":"bitti","cikti":"03-ozet.tr.md, 04-makale.tr.md","not":"brief 7 madde; makale 1000 kelime (kaynaklar hariç); summary 160/159, başlık 70, weather 71"}
+{"t":"2026-12-07T15:47:43+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"cevirmen","kime":"bekci","not":"çeviri turu 1"}
+{"t":"2026-12-07T15:47:52+03:00","ajan":"bekci","olay":"basladi","not":"çeviri tur 1 (ölçüt İngilizce 03/04; denetlenen 03-ozet.tr.md, 04-makale.tr.md)"}
+{"t":"2026-12-07T15:48:46+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"çeviri tur 1: anlam, rakam, URL, etiket, frontmatter ve uzunluklar EN ile uyumlu; yeni bilgi yok; notlar red değil"}
+{"t":"2026-12-07T15:49:24+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","not":"EN tur 2 kabul, TR çeviri turu 1 kabul"}

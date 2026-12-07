@@ -5,6 +5,11 @@
 > Kural önerileri ayrı başlık altında; Zehra onaylarsa `kurallar.md`'ye taşınır.
 
 ## Dersler
+- 2026-12-07 · haber-avcisi · math.ias.edu ve cybernews.com 403; blog.google/technology tarih göstermiyor, Google haberleri için deepmind.google/discover/blog daha verimli.
+- 2026-12-07 · dogrulayici · GitHub sürüm sayfası yıl göstermiyorsa api.github.com/repos/<org>/<repo>/releases/tags/<tag> → published_at. Şirket bülteninde rakam yoksa belediye/bakanlık duyurusuyla karşılaştır (TSMC "ek 100 milyar $" Temmuz'da da duyurulmuştu).
+- 2026-12-07 · yazar · 02 ile karşılaştırmayı dosyayı yazmadan önce yap ve tek yazımla kaydet; araç kesilince düzeltmeler yalnızca raporda kalıyor. Başlık fiilinin zamanı kaynağınkiyle aynı olmalı ("rolling out" → "moves to cut", "removes" değil).
+- 2026-12-07 · bekci · "02'de olmayan iddia" kontrolünü başlıklarda ve "Who it affects" gibi yorum bölümlerinde özellikle tara.
+- 2026-12-07 · cevirmen · Çok konulu brief summary'si Türkçede 160'ı rahatça aşıyor; summary'yi en başta çevirip ölç, "YZ" kısaltmasına baştan karar ver.
 - 2026-12-03 · haber-avcisi · nsa.gov 403 veriyor; NSA/ONCD açıklamalarının birincil kopyası için cisa.gov/news-events/news, günün büyük güvenlik konusu için HN ön sayfası daha verimli.
 - 2026-12-03 · dogrulayici · TechCrunch'ın "admitted" gibi fiillerini birincil açıklamanın metniyle karşılaştır; bugün Huang maddesinde anlam farklı çıktı. sanders.senate.gov da 403.
 - 2026-12-03 · yazar · Arka plan / jargon açıklama cümleleri de iddiadır; açıklama yalnızca 02'deki ifadeyle yapılır.
