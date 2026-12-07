@@ -25,3 +25,6 @@
 {"t":"2026-12-07T15:47:52+03:00","ajan":"bekci","olay":"basladi","not":"çeviri tur 1 (ölçüt İngilizce 03/04; denetlenen 03-ozet.tr.md, 04-makale.tr.md)"}
 {"t":"2026-12-07T15:48:46+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"çeviri tur 1: anlam, rakam, URL, etiket, frontmatter ve uzunluklar EN ile uyumlu; yeni bilgi yok; notlar red değil"}
 {"t":"2026-12-07T15:49:24+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","not":"EN tur 2 kabul, TR çeviri turu 1 kabul"}
+{"t":"2026-12-07T19:26:15+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"zehra","kime":"yayinci","not":"Zehra: onayla (EN + TR)"}
+{"t":"2026-12-07T19:26:50+03:00","ajan":"yayinci","olay":"basladi","not":"Zehra onayı (EN + TR); 05-bekci EN tur 2 kabul, çeviri tur 1 kabul"}
+{"t":"2026-12-07T19:27:47+03:00","ajan":"yayinci","olay":"yayinlandi","cikti":"blog/src/content/posts/2026-12-07-brief.md, blog/src/content/posts/2026-12-07-anthropic-pretraining-loss-alone-cant-pace-the-ai-frontier.md, tr/ karşılıkları, voices/2026-12-07.json","not":"EN + TR yerleştirildi; build 87 sayfa, 0 hata; yayinlananlar.json +8"}

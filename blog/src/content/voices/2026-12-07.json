@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-07",
+  "lines": {
+    "haber-avcisi": { "en": "Read 29 pages, brought in 11 candidates.", "tr": "29 sayfa okudum, 11 aday getirdim." },
+    "dogrulayici": { "en": "8 checked at source, 3 secondary only. Cut 3 sub-claims.", "tr": "8'i kaynağında doğrulandı, 3'ü yalnızca ikincil. 3 alt iddiayı eledim." },
+    "yazar": { "en": "Seven briefs and a Deep Dive of about 1,060 words, 3 sources.", "tr": "Yedi kısa haber ve 3 kaynaklı, ~1060 kelimelik bir derinlemesine yazı." },
+    "bekci": { "en": "Sent it back once. Accepted in round two; the translation in one.", "tr": "Bir kez geri gönderdim. 2. turda kabul ettim; çeviriyi ilk turda." },
+    "cevirmen": { "en": "Turkish edition passed on the first round; Deep Dive at 1,000 words.", "tr": "Türkçe baskı ilk turda geçti; derinlemesine yazı 1000 kelime." },
+    "yayinci": { "en": "Placed four files; 87 pages built, zero errors.", "tr": "Dört dosya yerleştirdim; 87 sayfa dizdim, sıfır hata." }
+  }
+}

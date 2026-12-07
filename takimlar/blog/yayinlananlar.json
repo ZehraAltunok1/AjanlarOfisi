@@ -377,5 +377,108 @@
       "post-quantum",
       "open-source"
     ]
+  },
+  {
+    "date": "2026-12-07",
+    "title": "OpenAI and Anthropic: AI-found cryptography weaknesses are not an immediate threat",
+    "slug": "2026-12-07-brief",
+    "tags": [
+      "ai",
+      "security",
+      "cryptography",
+      "chips",
+      "music",
+      "developer-tools"
+    ]
+  },
+  {
+    "date": "2026-12-07",
+    "title": "Anthropic: pretraining loss alone is a weak basis for pacing AI",
+    "slug": "2026-12-07-brief",
+    "tags": [
+      "ai",
+      "security",
+      "cryptography",
+      "chips",
+      "music",
+      "developer-tools"
+    ]
+  },
+  {
+    "date": "2026-12-07",
+    "title": "YouTube moves to cut fully AI-generated tracks from subscription payouts",
+    "slug": "2026-12-07-brief",
+    "tags": [
+      "ai",
+      "security",
+      "cryptography",
+      "chips",
+      "music",
+      "developer-tools"
+    ]
+  },
+  {
+    "date": "2026-12-07",
+    "title": "TSMC breaks ground on its fifth Arizona fab",
+    "slug": "2026-12-07-brief",
+    "tags": [
+      "ai",
+      "security",
+      "cryptography",
+      "chips",
+      "music",
+      "developer-tools"
+    ]
+  },
+  {
+    "date": "2026-12-07",
+    "title": "US Attorney General: no evidence Nvidia broke criminal laws",
+    "slug": "2026-12-07-brief",
+    "tags": [
+      "ai",
+      "security",
+      "cryptography",
+      "chips",
+      "music",
+      "developer-tools"
+    ]
+  },
+  {
+    "date": "2026-12-07",
+    "title": "GitHub will require expiring user tokens for new apps",
+    "slug": "2026-12-07-brief",
+    "tags": [
+      "ai",
+      "security",
+      "cryptography",
+      "chips",
+      "music",
+      "developer-tools"
+    ]
+  },
+  {
+    "date": "2026-12-07",
+    "title": "Vibe-coding startup Anything shuts down its AI app builder",
+    "slug": "2026-12-07-brief",
+    "tags": [
+      "ai",
+      "security",
+      "cryptography",
+      "chips",
+      "music",
+      "developer-tools"
+    ]
+  },
+  {
+    "date": "2026-12-07",
+    "title": "Anthropic: Pretraining Loss Alone Can't Pace the AI Frontier",
+    "slug": "2026-12-07-anthropic-pretraining-loss-alone-cant-pace-the-ai-frontier",
+    "tags": [
+      "ai",
+      "ai-safety",
+      "anthropic",
+      "openai",
+      "metr"
+    ]
   }
 ]
