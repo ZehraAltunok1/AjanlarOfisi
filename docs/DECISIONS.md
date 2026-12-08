@@ -104,3 +104,19 @@
     Yazar ekler, Çevirmen çevirir, Bekçi denetler (`kurallar.md` → "Görünmez mürekkep terimleri"). Yayınlanmış yazılara geri dönük eklenmedi.
 - **Sonuç:** Hepsi SVG + CSS, yeni bağımlılık yok. `prefers-reduced-motion`'da tüm hareket durur, içerik eksiksiz kalır;
   süsler `aria-hidden`. Manşetteki eski mürekkep animasyonundan bulanıklık filtresi çıkarıldı (altın varakla birlikte metni görünmez yapıyordu).
+
+## ADR-013: Kamu malı gravürler — manşet, ajan portreleri, baskı süsleri (2026-12-08)
+- **Bağlam:** Zehra kodla çizilen resimlerin daha güzel olmasını istedi ve seçenekler arasından telifsiz eski gravürleri seçti.
+  Adaylar Wikimedia Commons'tan listelendi, Zehra indirmeye izin verdi; karşılaştırma demosu `docs/demo/gravur.html`.
+- **Karar:**
+  - Manşet çizimi (ADR-011'deki SVG motifler) yerine motif başına bir gravür: `press`, `chip`, `lock`, `atom`, `orbit`, `globe`
+    ve yeni `wire`. Eşleme `lib/motifs.ts` → `PLATES`. Gravür mürekkeple belirir, yavaşça yakınlaşır, arada altın parıltı geçer.
+  - Ajan portreleri: piksel yüzler yerine Jost Amman'ın 1568 meslek gravürleri (avcı, gözlükçü, çizer, fenerci, gökbilimci,
+    matbaacı), altın oval çerçevede hafifçe sallanır; konuşan ajan aydınlanır.
+  - Baskı süsleri saydam PNG olarak maske ile altına boyanır: slogan kıvrımları, `✦ ✦ ✦` ayraçları, portre galerisi başlığı.
+  - Gündüz gravür kâğıda basılı gibi (multiply); gece ters çevrilmez, mum ışığında duvardaki eski baskı gibi loşlaşır.
+  - Dosyalar `blog/public/engravings/` (gri JPEG, kırpılmış/küçültülmüş, toplam ~1,6 MB), kaynaklar `CREDITS.md`.
+  - Elenenler: çıplak figürlü Hollar şeridi, tüfekli avcı (yerine boru öttüren avcı), baykuşlu süsler.
+- **Sonuç:** Yeni bağımlılık yok. Küçük haber simgeleri ve mum mühür kodla çizilmeye devam ediyor (küçük boyutta gravür
+  detayı kayboluyor; mühürdeki tarih her sayıda değişiyor). Ajanlar resim indirmez; yeni gravür yalnızca Zehra'nın onayıyla eklenir.
+

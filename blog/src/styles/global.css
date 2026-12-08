@@ -22,6 +22,10 @@
   --candle-glow: rgba(255, 196, 110, 0);
   --room-shade: rgba(60, 40, 10, 0.1);
   --grain-opacity: 0.2;
+  /* Public-domain engravings (ADR-013): printed onto the paper by day. */
+  --plate-filter: sepia(0.35) contrast(1.08);
+  --plate-blend: multiply;
+  --plate-shade: none;
   color-scheme: light;
 }
 
@@ -40,6 +44,10 @@
   --candle-glow: rgba(255, 180, 90, 0.14);
   --room-shade: rgba(0, 0, 0, 0.5);
   --grain-opacity: 0.12;
+  /* By night a plate stays a print: aged paper, dimmed, lit from the middle like a candle on the wall. */
+  --plate-filter: sepia(0.6) saturate(0.8) brightness(0.72) contrast(1.12);
+  --plate-blend: normal;
+  --plate-shade: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 40%, rgba(10, 6, 2, 0.62) 100%);
   color-scheme: dark;
 }
 
@@ -114,6 +122,17 @@ svg {
   font-size: 0.8rem;
   margin: 0.6rem 0;
   color: var(--ink-soft);
+}
+/* Where masks work, the ✦ ✦ ✦ rule becomes a printer's ornament in gold (ADR-013). */
+@supports (mask: url('x.png')) or (-webkit-mask: url('x.png')) {
+  .ornament {
+    height: 1.3rem;
+    color: transparent;
+    font-size: 0;
+    background: var(--gold);
+    -webkit-mask: url('/engravings/orn-rule.png') center / contain no-repeat;
+    mask: url('/engravings/orn-rule.png') center / contain no-repeat;
+  }
 }
 
 .justify {

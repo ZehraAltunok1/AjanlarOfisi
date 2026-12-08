@@ -1,5 +1,12 @@
 # İlerleme günlüğü
 
+## 2026-12-08 — Zehra + Claude
+- **Büyülü baskı** main'e birleştirildi ve push edildi.
+- **Gravürler (ADR-013, dal `feat/engravings`):** Zehra telifsiz eski gravürleri seçti. Wikimedia Commons'tan 18 kamu malı resim
+  indirildi (kaynaklar `blog/public/engravings/CREDITS.md`), demo `docs/demo/gravur.html`. Manşet çizimi gravüre, ajan portreleri
+  Jost Amman'ın 1568 meslek gravürlerine, slogan kıvrımları ve ayraçlar baskı süslerine dönüştü. Yeni motif `wire`.
+- **Sıradaki:** Zehra bakıp beğenirse main'e birleştirme ve push (sorulur).
+
 ## 2026-12-07 (akşam) — Zehra + Claude
 - **7 Aralık sayısı** onaylandı, yayınlandı ve push edildi (87 sayfa, 0 hata).
 - **Büyülü baskı (ADR-012, dal `feat/wizard-print`):** araştırma raporu ve demo hazırlandı, Zehra demodaki hâliyle onayladı.

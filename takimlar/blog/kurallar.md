@@ -39,9 +39,11 @@ Source: [Publisher](https://...) · ✅
 - 700–1100 kelime. Yapı: giriş (ne oldu) → arka plan → nasıl çalışıyor / ne değişiyor →
   kimleri etkiliyor → açık sorular → kaynaklar listesi.
 - En az 3 kaynak, en az 1'i birincil.
-- **Gravür** (2026-12-02, ADR-011): frontmatter'a `motif:` ekle; makalenin yanında hareketli çizim olarak basılır.
-  Seçenekler: `orbit` (uzay, uydu), `chip` (donanım, yarı iletken), `lock` (güvenlik, gizlilik), `atom` (bilim),
-  `press` (yapay zekâ, medya, yazılım), `globe` (politika, dünya, diğer). Çevirmen aynısını korur.
+- **Gravür** (2026-12-02, ADR-011; 2026-12-08, ADR-013): frontmatter'a `motif:` ekle; makalenin yanında kamu malı bir
+  1800'ler gravürü olarak basılır. Seçenekler: `orbit` (uzay, uydu), `chip` (donanım, yarı iletken, hesaplama),
+  `lock` (güvenlik, gizlilik), `atom` (bilim), `press` (yapay zekâ, medya, yazılım), `wire` (ağ, internet, telekom, bulut),
+  `globe` (politika, dünya, diğer). Çevirmen aynısını korur. Ajanlar yeni resim indirmez; yeni gravür yalnızca Zehra'nın
+  onayıyla, kamu malı/CC0 ise ve `blog/public/engravings/CREDITS.md`'ye yazılarak eklenir.
 - **Görünmez mürekkep terimleri** (2026-12-07, ADR-012): okurun bilmeyebileceği teknik terimlerin **ilk** geçtiği yerde
   `<dfn title="Tanım cümlesi.">terim</dfn>` kullan (makalede en fazla 4, brief'te en fazla 2). Tanım tek cümle, ≤ 140 karakter,
   sade dil; yeni iddia, rakam, kişi ya da kurum içermez — yalnızca terimin genel anlamı. Sitede üzerine gelince belirir.
