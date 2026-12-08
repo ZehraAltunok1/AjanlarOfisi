@@ -23,3 +23,5 @@
 {"t":"2026-12-08T12:45:46+03:00","ajan":"bekci","olay":"basladi","not":"çeviri turu 1 denetimi (03-ozet.tr.md, 04-makale.tr.md; ölçüt İngilizce 03/04)"}
 {"t":"2026-12-08T12:45:53+03:00","ajan":"bekci","olay":"kabul","not":"çeviri turu 1: içerik, sayı, link, etiket, frontmatter ve dfn eşleşiyor; anlam değişikliği yok; İngilizce TeamViewer paraphrase'i notta"}
 {"t":"2026-12-08T12:46:42+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"06-rapor.md","not":"EN tur 2 kabul, TR çeviri turu 1 kabul"}
+{"t":"2026-12-08T20:08:53+03:00","ajan":"yayinci","olay":"basladi","not":"onay alındı; iki dil yayına hazırlanıyor"}
+{"t":"2026-12-08T20:09:20+03:00","ajan":"yayinci","olay":"yayinlandi","not":"EN + TR; 108 sayfa, 0 hata"}

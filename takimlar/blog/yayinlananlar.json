@@ -480,5 +480,114 @@
       "openai",
       "metr"
     ]
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Tesla and SpaceX end talks on a possible combination",
+    "slug": "2026-12-08-brief",
+    "tags": [
+      "security",
+      "linux",
+      "ai",
+      "developer-tools",
+      "privacy",
+      "ev",
+      "business"
+    ]
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Two long-hidden Linux kernel flaws, both now fixed",
+    "slug": "2026-12-08-brief",
+    "tags": [
+      "security",
+      "linux",
+      "ai",
+      "developer-tools",
+      "privacy",
+      "ev",
+      "business"
+    ]
+  },
+  {
+    "date": "2026-12-08",
+    "title": "TeamViewer patches a critical remote code execution chain",
+    "slug": "2026-12-08-brief",
+    "tags": [
+      "security",
+      "linux",
+      "ai",
+      "developer-tools",
+      "privacy",
+      "ev",
+      "business"
+    ]
+  },
+  {
+    "date": "2026-12-08",
+    "title": "DoorDash breach data with about 273.9 million email addresses surfaces",
+    "slug": "2026-12-08-brief",
+    "tags": [
+      "security",
+      "linux",
+      "ai",
+      "developer-tools",
+      "privacy",
+      "ev",
+      "business"
+    ]
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Hex details how a researcher's AI agent broke into hex.pm",
+    "slug": "2026-12-08-brief",
+    "tags": [
+      "security",
+      "linux",
+      "ai",
+      "developer-tools",
+      "privacy",
+      "ev",
+      "business"
+    ]
+  },
+  {
+    "date": "2026-12-08",
+    "title": "GitHub launches Copilot Fusion, a multi-model agent mode",
+    "slug": "2026-12-08-brief",
+    "tags": [
+      "security",
+      "linux",
+      "ai",
+      "developer-tools",
+      "privacy",
+      "ev",
+      "business"
+    ]
+  },
+  {
+    "date": "2026-12-08",
+    "title": "LG Energy Solution restarts most battery plants after a possible cyber intrusion",
+    "slug": "2026-12-08-brief",
+    "tags": [
+      "security",
+      "linux",
+      "ai",
+      "developer-tools",
+      "privacy",
+      "ev",
+      "business"
+    ]
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Two Old Linux Kernel Bugs, Two Very Different Risks",
+    "slug": "2026-12-08-two-old-linux-kernel-bugs-two-very-different-risks",
+    "tags": [
+      "security",
+      "linux",
+      "open-source",
+      "networking"
+    ]
   }
 ]
