@@ -1,0 +1,88 @@
+---
+// Archive search (ADR-014). Pagefind builds the index after `astro build` (see package.json),
+// one per language from each page's <html lang>; only article bodies are indexed (data-pagefind-body).
+import Base from '../../layouts/Base.astro';
+import Masthead from '../../components/Masthead.astro';
+import Footer from '../../components/Footer.astro';
+import { allLangs, langPaths, localize, useT, type Lang } from '../../i18n/ui';
+
+export const getStaticPaths = langPaths;
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const alternates = allLangs('/search');
+---
+
+<Base title={t('search.title')} lang={lang} alternates={alternates}>
+  <Masthead compact lang={lang} alternates={alternates} />
+  <main id="main" class="search">
+    <h1>{t('search.title')}</h1>
+    <p class="deck">{t('search.deck')}</p>
+    <div class="ornament" aria-hidden="true">✦ ✦ ✦</div>
+    <div id="search" data-lang={lang}></div>
+    <noscript>
+      <p>{t('search.noscript')} <a href={localize(lang, '/archive')}>{t('nav.archive')} →</a></p>
+    </noscript>
+  </main>
+  <Footer lang={lang} />
+</Base>
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline>
+  (() => {
+    const el = document.getElementById('search');
+    if (!el || !window.PagefindUI) return;
+    // eslint-disable-next-line no-new
+    new window.PagefindUI({ element: el, showSubResults: true, showImages: false, resetStyles: false });
+    const input = el.querySelector('input');
+    const q = new URLSearchParams(location.search).get('q');
+    if (input && q) {
+      input.value = q;
+      input.dispatchEvent(new Event('input'));
+    }
+  })();
+</script>
+
+<style>
+  .search {
+    max-width: 760px;
+    margin: 2rem auto 0;
+  }
+  h1,
+  .deck {
+    text-align: center;
+  }
+  h1 {
+    font-family: var(--font-head);
+    text-transform: uppercase;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin: 0;
+  }
+  .deck {
+    font-style: italic;
+    color: var(--ink-soft);
+    margin: 0.3rem 0 0;
+  }
+  /* Pagefind's own UI, set in the paper's type and colours. */
+  #search {
+    --pagefind-ui-scale: 0.9;
+    --pagefind-ui-primary: var(--ink);
+    --pagefind-ui-text: var(--ink);
+    --pagefind-ui-background: var(--paper);
+    --pagefind-ui-border: var(--rule);
+    --pagefind-ui-tag: var(--paper-deep);
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 0;
+    --pagefind-ui-font: var(--font-body);
+    margin-top: 1rem;
+  }
+  #search :global(mark) {
+    background: color-mix(in srgb, var(--gold) 35%, transparent);
+    color: inherit;
+    padding: 0 0.1em;
+  }
+</style>

@@ -1,5 +1,11 @@
 # İlerleme günlüğü
 
+## 2026-12-08 (akşam) — Zehra + Claude
+- Gravürler main'e birleştirildi, push edildi. Uygulama araştırması `docs/UYGULAMA-ARASTIRMASI.md`.
+- **Uygulama temeli (ADR-014, dal `feat/pwa`):** ana ekrana eklenebilir uygulama (manifest + mühür ikonları), son 7 sayıyı çevrimdışı
+  okuma (service worker), Pagefind ile arşiv araması, "Takip et" sayfası. Derlenmiş sitede çevrimdışı okuma ve Türkçe arama denendi.
+- **Sıradaki:** Zehra Vercel hesabıyla depoyu bağlar (kök dizin `blog`), adres seçilir, `SITE_URL` ayarlanır. Sonra aşama 2: öğlen bildirimleri.
+
 ## 2026-12-08 — Zehra + Claude
 - **Büyülü baskı** main'e birleştirildi ve push edildi.
 - **Gravürler (ADR-013, dal `feat/engravings`):** Zehra telifsiz eski gravürleri seçti. Wikimedia Commons'tan 18 kamu malı resim
