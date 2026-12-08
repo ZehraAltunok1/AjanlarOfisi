@@ -1,67 +1,46 @@
-// AjanlarOfisi office screen. Reads /api/* (local server) and draws a pixel-art newsroom.
+// AjanlarOfisi office screen. Reads /api/* (local server) and draws the newsroom as a
+// pixel-art night hall: stone walls, floating candles, agents as little characters in chairs.
+import { seatImage, characterImage } from './sprites.js';
+import { createBackdrop } from './sahne.js';
+
 const NS = 'http://www.w3.org/2000/svg';
 const $ = (s) => document.querySelector(s);
 
 /* ---------- cast ---------- */
-// Sprite rows are 8 px wide; letters map to colours in each agent's palette.
 const DESKS = {
-  'yayin-yonetmeni': {
-    label: 'Yayın Yönetmeni', short: 'Günü yönetir, ajanları sırayla çağırır', x: 480, y: 205,
-    pal: { h: '#3a2a1e', s: '#f0c9a0', e: '#1a1814', c: '#2f3e5c', t: '#8e2f12' },
-    sprite: ['..hhhh..', '.hhhhhh.', '.hssssh.', '.sesses.', '.ssssss.', '..ssss..', '.cccccc.', 'ccctcccc', 'ccctcccc', 'cc.tt.cc'],
-  },
-  'haber-avcisi': {
-    label: 'Haber Avcısı', short: 'Kaynakları tarar, aday haber toplar', x: 130, y: 370,
-    pal: { k: '#6b4a2b', s: '#e8b98c', e: '#1a1814', c: '#3f6e4a', b: '#2a1d12' },
-    sprite: ['..kkkk..', '.kkkkkk.', 'kbbbbbbk', '.ssssss.', '.sesses.', '..ssss..', '.cccccc.', 'cccccccc', 'cccccccc', 'cc.cc.cc'],
-  },
-  dogrulayici: {
-    label: 'Doğrulayıcı', short: 'İddiaları birincil kaynaktan kontrol eder', x: 330, y: 370,
-    pal: { h: '#151515', s: '#c98f64', g: '#1a1814', e: '#9fd3ff', c: '#7a5a9e' },
-    sprite: ['..hhhh..', '.hhhhhh.', '.hssssh.', 'ggeggegg', '.ssssss.', '..ssss..', '.cccccc.', 'cccccccc', 'cccccccc', 'cc.cc.cc'],
-  },
-  yazar: {
-    label: 'Yazar', short: 'Daily Brief ve Deep Dive yazar', x: 530, y: 370,
-    pal: { r: '#8e2f12', h: '#b5642e', s: '#f3d2b0', e: '#1a1814', c: '#e2d6b8', p: '#d4a017' },
-    sprite: ['...rr...', '.rrrrrr.', '.hssssh.', '.sesses.', '.ssssss.', '..ssss..', '.cccccc.', 'cccccccp', 'cccccccp', 'cc.cc.cc'],
-  },
-  bekci: {
-    label: 'Bekçi', short: 'Kurallara göre denetler (Haiku), çeviriyi de', x: 770, y: 385,
-    pal: { k: '#1f2b4a', y: '#d4a017', s: '#d9a27a', e: '#1a1814', c: '#1f2b4a', b: '#d4a017' },
-    sprite: ['..kkkk..', '.kkykkk.', 'kkkkkkkk', '.ssssss.', '.sesses.', '..ssss..', '.cccccc.', 'ccbccbcc', 'cccccccc', 'cc.cc.cc'],
-  },
-  cevirmen: {
-    label: 'Çevirmen', short: 'Kabul edilen yazıları Türkçeye çevirir', x: 760, y: 530,
-    pal: { h: '#5a3b24', s: '#eec39b', e: '#1a1814', c: '#2f6f73', d: '#e2d6b8', b: '#d4a017' },
-    sprite: ['..hhhh..', '.hhhhhh.', 'hhssssh.', '.sesses.', '.ssssss.', '..ssss..', '.cccccc.', 'ccddddcc', 'ccdbbdcc', 'cc.cc.cc'],
-  },
-  yayinci: {
-    label: 'Yayıncı', short: 'Onaylı yazıları gazeteye dizer', x: 560, y: 520,
-    pal: { w: '#f7f2e6', s: '#e7b48a', e: '#1a1814', h: '#4a3220', c: '#5c5c5c', a: '#f7f2e6' },
-    sprite: ['...ww...', '..wwww..', '.wwwwww.', '.hssssh.', '.sesses.', '..ssss..', '.caaaac.', 'ccaaaacc', 'ccaaaacc', 'cc.cc.cc'],
-  },
-  zehra: {
-    label: 'Zehra · Patron', short: 'Yayın onayı burada verilir', x: 840, y: 225,
-    pal: { h: '#2b1a12', s: '#f1caa4', e: '#1a1814', c: '#b0477a', m: '#d97aa6' },
-    sprite: ['..hhhh..', '.hhhhhh.', 'hhsssshh', 'hsesseshh'.slice(0, 8), 'hssmmssh', 'h.ssss.h', 'hcccccch', 'cccccccc', 'cccccccc', 'cc.cc.cc'],
-  },
+  'yayin-yonetmeni': { label: 'Yayın Yönetmeni', short: 'Günü yönetir, ajanları sırayla çağırır', x: 480, y: 205 },
+  'haber-avcisi': { label: 'Haber Avcısı', short: 'Kaynakları tarar, aday haber toplar', x: 130, y: 370 },
+  dogrulayici: { label: 'Doğrulayıcı', short: 'İddiaları birincil kaynaktan kontrol eder', x: 330, y: 370 },
+  yazar: { label: 'Yazar', short: 'Daily Brief ve Deep Dive yazar', x: 530, y: 370 },
+  bekci: { label: 'Bekçi', short: 'Kurallara göre denetler (Haiku), çeviriyi de', x: 770, y: 385 },
+  cevirmen: { label: 'Çevirmen', short: 'Kabul edilen yazıları Türkçeye çevirir', x: 760, y: 530 },
+  yayinci: { label: 'Yayıncı', short: 'Onaylı yazıları gazeteye dizer', x: 560, y: 520 },
+  zehra: { label: 'Zehra · Patron', short: 'Yayın onayı burada verilir', x: 840, y: 225 },
+};
+// Who sits where in the night hall: [character, chair style] (see sprites.js).
+const CAST = {
+  'yayin-yonetmeni': ['dragon', 'owl'],
+  'haber-avcisi': ['cat', 'cat'],
+  dogrulayici: ['owl', 'wizard'],
+  yazar: ['wizard', 'wizard'],
+  bekci: ['witch', 'witch'],
+  cevirmen: ['frog', 'frog'],
+  yayinci: ['mouse', 'cat'],
+  zehra: ['boss', 'witch'],
 };
 // Extras: people who stand in the office but have no job in the run (no events, not clickable).
 const FIGURANTS = [
-  {
-    id: 'enes-ercan', label: 'Enes Ercan', note: 'figüran · Zehra\'nın yanında', x: 736, y: 186,
-    pal: { h: '#1e1610', s: '#e9bd93', e: '#1a1814', c: '#2f5d8a', l: '#2b2b33', f: '#1a1814' },
-    sprite: ['..hhhh..', '.hhhhhh.', '.hssssh.', '.sesses.', '.ssssss.', '..ssss..', '.cccccc.', 'cccccccc', 's.cccc.s', '..llll..', '..l..l..', '.ff..ff.'],
-  },
+  { id: 'enes-ercan', label: 'Enes Ercan', note: 'figüran · Zehra\'nın yanında', x: 736, y: 186, who: 'guest' },
 ];
 
 function drawFigurant(svg, f) {
   const g = el('g', { class: 'figurant', id: `fig-${f.id}` }, svg);
   const t = el('title', {}, g);
   t.textContent = `${f.label} — ${f.note}`;
-  el('ellipse', { cx: f.x, cy: f.y + 37, rx: 14, ry: 3, fill: '#1a1814', opacity: 0.18 }, g);
-  sprite(g, f.sprite, f.pal, f.x - 12, f.y);
-  text(g, f.x, f.y + 52, f.label.toUpperCase(), { 'text-anchor': 'middle', fill: '#3f5f69', 'font-size': 8, class: 'wall-text' });
+  el('ellipse', { cx: f.x, cy: f.y + 37, rx: 16, ry: 3, fill: '#000', opacity: 0.35 }, g);
+  const img = characterImage(f.who);
+  pix(g, img.src, f.x - img.w, f.y + 37 - img.h * 2, img.w * 2, img.h * 2);
+  text(g, f.x, f.y + 52, f.label.toUpperCase(), { 'text-anchor': 'middle', fill: '#cdbf9f', 'font-size': 8, class: 'wall-text' });
 }
 
 const ORDER = ['haber-avcisi', 'dogrulayici', 'yazar', 'bekci', 'cevirmen', 'zehra', 'yayinci'];
@@ -100,135 +79,144 @@ const text = (p, x, y, str, attrs = {}) => {
   return t;
 };
 
-function sprite(parent, rows, pal, x, y, px = 3) {
-  const g = el('g', { class: 'char' }, parent);
-  rows.forEach((row, ry) =>
-    [...row].forEach((ch, rx) => {
-      if (ch !== '.' && pal[ch]) rect(g, x + rx * px, y + ry * px, px, px, pal[ch]);
-    }),
-  );
-  return g;
-}
+// crisp pixel-art bitmap inside the SVG
+const pix = (p, href, x, y, w, h, extra = {}) => el('image', { href, x, y, width: w, height: h, class: 'pix', ...extra }, p);
 
 /* ---------- scene ---------- */
 function drawRoom(svg) {
-  const defs = el('defs', {}, svg);
-  const planks = el('pattern', { id: 'planks', width: 64, height: 16, patternUnits: 'userSpaceOnUse' }, defs);
-  rect(planks, 0, 0, 64, 16, '#c9a273');
-  rect(planks, 0, 15, 64, 1, '#a9824f');
-  rect(planks, 40, 0, 1, 16, '#a9824f');
-  const tiles = el('pattern', { id: 'carpet', width: 8, height: 8, patternUnits: 'userSpaceOnUse' }, defs);
-  rect(tiles, 0, 0, 8, 8, '#8c3b2a');
-  rect(tiles, 0, 0, 4, 4, '#963f2d');
-  rect(tiles, 4, 4, 4, 4, '#963f2d');
-
-  rect(svg, 0, 0, 960, 600, 'url(#planks)');
-  // back wall
-  rect(svg, 0, 0, 960, 112, '#efe3cb');
-  rect(svg, 0, 108, 960, 6, '#6b4a2b');
-  // windows
-  for (const wx of [30, 150]) {
-    rect(svg, wx, 18, 96, 64, '#6b4a2b');
-    rect(svg, wx + 4, 22, 88, 56, '#bfe3f2');
-    rect(svg, wx + 46, 22, 4, 56, '#6b4a2b');
-    rect(svg, wx + 4, 48, 88, 4, '#6b4a2b');
-    rect(svg, wx + 12, 60, 20, 6, '#ffffff', { opacity: 0.8 });
-  }
-  // masthead sign
-  rect(svg, 300, 16, 300, 50, '#1a1814');
-  text(svg, 450, 52, 'The Noonwire', { 'text-anchor': 'middle', fill: '#f3ecdd', 'font-size': 30, class: 'mast' });
-  text(svg, 450, 82, 'HABER ODASI', { 'text-anchor': 'middle', fill: '#6b4a2b', 'font-size': 11, class: 'wall-text' });
-  // clock
+  // Stone walls, windows, floor, carpet and the boss dais are painted by sahne.js on a canvas
+  // behind this SVG; here we only draw the props that carry data or need crisp text.
+  // hanging masthead plaque
+  for (const cx of [322, 578]) rect(svg, cx, 0, 2, 16, '#c98f2c');
+  rect(svg, 298, 14, 304, 54, '#1b1020');
+  rect(svg, 302, 18, 296, 46, '#241232', { stroke: '#c98f2c', 'stroke-width': 3 });
+  text(svg, 450, 52, 'The Noonwire', { 'text-anchor': 'middle', fill: '#f6e7c1', 'font-size': 30, class: 'mast' });
+  text(svg, 450, 86, 'HABER SALONU', { 'text-anchor': 'middle', fill: '#d9a441', 'font-size': 11, class: 'wall-text' });
+  // astronomical clock
   const clock = el('g', { id: 'clock' }, svg);
-  el('circle', { cx: 655, cy: 50, r: 26, fill: '#f7f2e6', stroke: '#1a1814', 'stroke-width': 4 }, clock);
-  el('line', { id: 'hand-h', x1: 655, y1: 50, x2: 655, y2: 36, stroke: '#1a1814', 'stroke-width': 4 }, clock);
-  el('line', { id: 'hand-m', x1: 655, y1: 50, x2: 655, y2: 30, stroke: '#8e2f12', 'stroke-width': 2 }, clock);
-  text(svg, 655, 96, '12:00 = YAYIN', { 'text-anchor': 'middle', fill: '#6b4a2b', 'font-size': 9, class: 'wall-text' });
-  // status board
-  rect(svg, 712, 14, 220, 76, '#2d3b2f');
-  rect(svg, 712, 14, 220, 76, 'none', { stroke: '#6b4a2b', 'stroke-width': 4 });
-  text(svg, 724, 36, 'DURUM PANOSU', { fill: '#d8e6d0', 'font-size': 10, class: 'wall-text' });
-  text(svg, 724, 58, '', { id: 'board-1', fill: '#ffffff', 'font-size': 11, class: 'wall-text' });
-  text(svg, 724, 78, '', { id: 'board-2', fill: '#d8e6d0', 'font-size': 9, class: 'wall-text' });
-
-  // carpet under the newsroom row
-  rect(svg, 60, 300, 580, 130, 'url(#carpet)', { opacity: 0.55 });
-  // patron glass office
-  rect(svg, 700, 128, 250, 170, '#dff0f5', { opacity: 0.55 });
-  rect(svg, 700, 128, 250, 170, 'none', { stroke: '#6f8f99', 'stroke-width': 4 });
-  rect(svg, 700, 240, 4, 40, '#c9a273'); // door gap
-  text(svg, 712, 146, 'PATRON', { fill: '#3f5f69', 'font-size': 10, class: 'wall-text' });
-  // printing press
-  const press = el('g', {}, svg);
-  rect(press, 340, 488, 120, 70, '#4a4a4a');
-  rect(press, 350, 498, 100, 14, '#2b2b2b');
-  el('circle', { cx: 375, cy: 535, r: 14, fill: '#6a6a6a', stroke: '#1a1814', 'stroke-width': 3 }, press);
-  el('circle', { cx: 425, cy: 535, r: 14, fill: '#6a6a6a', stroke: '#1a1814', 'stroke-width': 3 }, press);
-  rect(press, 330, 558, 140, 8, '#1a1814');
-  text(svg, 400, 584, 'BASKI MAKİNESİ', { 'text-anchor': 'middle', fill: '#3a2a1e', 'font-size': 9, class: 'wall-text' });
-  el('g', { id: 'press-out' }, svg);
-  // door
-  rect(svg, 880, 470, 56, 112, '#6b4a2b');
-  rect(svg, 886, 476, 44, 100, '#8a6236');
-  el('circle', { cx: 922, cy: 528, r: 3, fill: '#d4a017' }, svg);
-  // plants + water cooler
-  for (const [px, py] of [[40, 470], [640, 160], [930, 330]]) {
-    rect(svg, px - 10, py, 20, 18, '#8e4a2b');
-    rect(svg, px - 14, py - 16, 28, 18, '#3f7a3f');
-    rect(svg, px - 6, py - 26, 12, 12, '#4f9a4f');
+  el('circle', { cx: 655, cy: 50, r: 28, fill: '#1b1020' }, clock);
+  el('circle', { cx: 655, cy: 50, r: 25, fill: '#241232', stroke: '#c98f2c', 'stroke-width': 4 }, clock);
+  for (let i = 0; i < 12; i++) {
+    const a = (i * Math.PI) / 6;
+    rect(clock, 655 + Math.sin(a) * 19 - 1.5, 50 - Math.cos(a) * 19 - 1.5, 3, 3, i % 3 ? '#8a7be0' : '#f6d673');
   }
-  rect(svg, 30, 260, 26, 50, '#e6eef2', { stroke: '#6f8f99', 'stroke-width': 2 });
-  rect(svg, 34, 236, 18, 26, '#9fd3ff', { opacity: 0.8 });
+  el('line', { id: 'hand-h', x1: 655, y1: 50, x2: 655, y2: 37, stroke: '#f6e7c1', 'stroke-width': 4 }, clock);
+  el('line', { id: 'hand-m', x1: 655, y1: 50, x2: 655, y2: 31, stroke: '#f6d673', 'stroke-width': 2 }, clock);
+  rect(clock, 652, 47, 6, 6, '#c98f2c');
+  text(svg, 655, 96, '12:00 = YAYIN', { 'text-anchor': 'middle', fill: '#cdbf9f', 'font-size': 9, class: 'wall-text' });
+  // status board: slate in a carved frame
+  rect(svg, 708, 10, 228, 84, '#1b1020');
+  rect(svg, 712, 14, 220, 76, '#1d2a2a', { stroke: '#8a5a3b', 'stroke-width': 4 });
+  text(svg, 724, 36, 'DURUM PANOSU', { fill: '#d9a441', 'font-size': 10, class: 'wall-text' });
+  text(svg, 724, 58, '', { id: 'board-1', fill: '#f6e7c1', 'font-size': 11, class: 'wall-text' });
+  text(svg, 724, 78, '', { id: 'board-2', fill: '#cdbf9f', 'font-size': 9, class: 'wall-text' });
+
+  text(svg, 712, 146, 'PATRON KÜRSÜSÜ', { fill: '#d9a441', 'font-size': 10, class: 'wall-text' });
+  // printing press: dark iron with gold trim
+  const press = el('g', {}, svg);
+  rect(press, 336, 484, 128, 78, '#1b1020');
+  rect(press, 340, 488, 120, 70, '#3b3347');
+  rect(press, 340, 488, 120, 4, '#c98f2c');
+  rect(press, 350, 498, 100, 14, '#241f2e');
+  for (const cx of [375, 425]) {
+    el('circle', { cx, cy: 535, r: 15, fill: '#1b1020' }, press);
+    el('circle', { cx, cy: 535, r: 12, fill: '#5a5068', stroke: '#c98f2c', 'stroke-width': 2 }, press);
+    rect(press, cx - 2, 523, 4, 24, '#2b2536');
+  }
+  rect(press, 330, 558, 140, 8, '#1b1020');
+  text(svg, 400, 584, 'BASKI MAKİNESİ', { 'text-anchor': 'middle', fill: '#cdbf9f', 'font-size': 9, class: 'wall-text' });
+  el('g', { id: 'press-out' }, svg);
+  // arched door
+  const door = el('g', {}, svg);
+  el('path', { d: 'M876 584 V494 Q876 462 908 462 Q940 462 940 494 V584 Z', fill: '#1b1020' }, door);
+  el('path', { d: 'M882 584 V496 Q882 468 908 468 Q934 468 934 496 V584 Z', fill: '#5c3a24' }, door);
+  for (const y of [500, 540]) rect(door, 882, y, 52, 4, '#2b2536');
+  rect(door, 906, 468, 4, 116, '#3b2416');
+  el('circle', { cx: 924, cy: 530, r: 3, fill: '#f6d673' }, door);
+  // potted plants
+  for (const [px, py] of [[40, 470], [640, 160], [930, 330]]) {
+    rect(svg, px - 11, py - 1, 22, 20, '#1b1020');
+    rect(svg, px - 10, py, 20, 18, '#7c1d2e');
+    rect(svg, px - 10, py, 20, 3, '#a83246');
+    rect(svg, px - 14, py - 16, 28, 18, '#2f6e34');
+    rect(svg, px - 6, py - 26, 12, 12, '#5fae48');
+    rect(svg, px - 2, py - 30, 4, 4, '#f6d673');
+  }
+  // bubbling cauldron (where the water cooler used to be)
+  const pot = el('g', { class: 'cauldron' }, svg);
+  el('ellipse', { cx: 44, cy: 296, rx: 22, ry: 18, fill: '#1b1020' }, pot);
+  el('ellipse', { cx: 44, cy: 294, rx: 19, ry: 15, fill: '#2b2536' }, pot);
+  el('ellipse', { cx: 44, cy: 281, rx: 18, ry: 5, fill: '#5fae48' }, pot);
+  for (const [bx, d] of [[36, 0], [46, 0.6], [52, 1.2]]) el('rect', { x: bx, y: 272, width: 4, height: 4, fill: '#a5e88a', class: 'bubble-up', style: `animation-delay:${d}s` }, pot);
+  rect(pot, 26, 312, 6, 6, '#1b1020');
+  rect(pot, 56, 312, 6, 6, '#1b1020');
 }
 
 function drawFlow(svg) {
-  const g = el('g', { id: 'flow', opacity: 0.45 }, svg);
+  const g = el('g', { id: 'flow', opacity: 0.3 }, svg);
   const pts = ORDER.map((id) => DESKS[id]);
   for (let i = 0; i < pts.length - 1; i++) {
     const a = pts[i];
     const b = pts[i + 1];
-    el('line', { x1: a.x, y1: a.y + 48, x2: b.x, y2: b.y + 48, stroke: '#3a2a1e', 'stroke-width': 2, 'stroke-dasharray': '4 6' }, g);
+    el('line', { x1: a.x, y1: a.y + 48, x2: b.x, y2: b.y + 48, stroke: '#d9a441', 'stroke-width': 2, 'stroke-dasharray': '4 6' }, g);
   }
   const ed = DESKS['yayin-yonetmeni'];
   for (const id of ORDER) {
     const d = DESKS[id];
-    el('line', { x1: ed.x, y1: ed.y + 30, x2: d.x, y2: d.y - 60, stroke: '#3a2a1e', 'stroke-width': 1, 'stroke-dasharray': '2 8' }, g);
+    el('line', { x1: ed.x, y1: ed.y + 30, x2: d.x, y2: d.y - 60, stroke: '#d9a441', 'stroke-width': 1, 'stroke-dasharray': '2 8' }, g);
   }
 }
 
 function drawDesk(svg, id) {
   const d = DESKS[id];
   const { x, y } = d;
+  const [who, chair] = CAST[id];
   const g = el('g', { class: 'desk st-uyuyor', id: `desk-${id}`, tabindex: 0, role: 'button', 'aria-label': `${d.label} masası` }, svg);
   // transparent hit area so the whole desk zone is clickable
-  rect(g, x - 72, y - 92, 144, 158, 'transparent');
-  rect(g, x - 72, y - 92, 144, 158, 'none', { class: 'halo', stroke: '#8e2f12', 'stroke-width': 3, 'stroke-dasharray': '6 4' });
-  // chair
-  rect(g, x - 30, y - 46, 28, 40, '#3a2a1e');
-  // character
-  sprite(g, d.sprite, d.pal, x - 28, y - 62);
-  text(g, x - 4, y - 66, 'z Z', { class: 'zzz' });
-  // desk
-  rect(g, x - 58, y - 8, 116, 10, '#a8703f');
-  rect(g, x - 58, y + 2, 116, 26, '#8a5a34');
-  rect(g, x - 54, y + 28, 6, 14, '#5c3a20');
-  rect(g, x + 48, y + 28, 6, 14, '#5c3a20');
-  // monitor
-  rect(g, x + 8, y - 40, 40, 30, '#2b2b2b');
-  rect(g, x + 12, y - 36, 32, 22, '#7fd1b9', { class: 'screen' });
-  rect(g, x + 24, y - 10, 8, 4, '#2b2b2b');
-  // papers + lamp
-  rect(g, x - 48, y - 14, 18, 8, '#f7f2e6', { stroke: '#cfc4ad' });
-  el('circle', { cx: x - 20, cy: y - 12, r: 6, class: 'lamp', fill: STATUS.uyuyor.color, stroke: '#1a1814', 'stroke-width': 2 }, g);
+  rect(g, x - 72, y - 110, 144, 176, 'transparent');
+  rect(g, x - 72, y - 110, 144, 176, 'none', { class: 'halo', stroke: '#f6d673', 'stroke-width': 3, 'stroke-dasharray': '6 4' });
+  // chair + character (two frames: idle / busy), 2.5 SVG units per sprite pixel
+  const seat = el('g', { class: 'char seat' }, g);
+  pix(seat, seatImage(who, false, chair), x - 50, y - 108, 100, 165, { class: 'pix f0' });
+  pix(seat, seatImage(who, true, chair), x - 50, y - 108, 100, 165, { class: 'pix f1' });
+  text(g, x + 22, y - 64, 'z Z', { class: 'zzz' });
+  // low desk in front of the chair
+  rect(g, x - 59, y - 1, 118, 10, '#1b1020');
+  rect(g, x - 58, y, 116, 8, '#8a5a3b');
+  rect(g, x - 58, y, 116, 2, '#b07a4e');
+  rect(g, x - 59, y + 8, 118, 23, '#1b1020');
+  rect(g, x - 58, y + 8, 116, 22, '#5c3a24');
+  rect(g, x - 50, y + 13, 100, 12, '#4a2e1c');
+  rect(g, x - 4, y + 17, 8, 4, '#c98f2c');
+  rect(g, x - 54, y + 30, 6, 11, '#3b2416');
+  rect(g, x + 48, y + 30, 6, 11, '#3b2416');
+  // open spellbook on a stand (glows while the agent works)
+  rect(g, x + 37, y - 6, 4, 6, '#3b2416');
+  rect(g, x + 24, y - 25, 32, 20, '#1b1020');
+  rect(g, x + 26, y - 23, 13, 16, '#f2e3c0');
+  rect(g, x + 41, y - 23, 13, 16, '#f2e3c0');
+  rect(g, x + 39, y - 23, 2, 16, '#cbb58e');
+  rect(g, x + 26, y - 23, 28, 16, '#ffe08a', { class: 'screen', opacity: 0 });
+  for (const ly of [-19, -15, -11]) {
+    rect(g, x + 28, y + ly, 8, 2, '#9b8a6a');
+    rect(g, x + 43, y + ly, 8, 2, '#9b8a6a');
+  }
+  // status orb on a little gold stand
+  rect(g, x - 37, y - 2, 14, 3, '#c98f2c');
+  el('circle', { cx: x - 30, cy: y - 9, r: 7, class: 'lamp', fill: STATUS.uyuyor.color, stroke: '#1b1020', 'stroke-width': 2 }, g);
+  rect(g, x - 34, y - 13, 3, 3, '#ffffff', { opacity: 0.7 });
+  // candle
+  rect(g, x - 53, y - 16, 6, 16, '#f2e3c0', { stroke: '#1b1020', 'stroke-width': 1 });
+  rect(g, x - 51, y - 23, 3, 6, '#ffd166', { class: 'flame' });
   // name plate
   const plate = el('g', { class: 'plate' }, g);
-  rect(plate, x - 66, y + 44, 132, 18, '#f3ecdd', { stroke: '#1a1814', 'stroke-width': 2 });
-  text(plate, x, y + 57, d.label.toUpperCase(), { 'text-anchor': 'middle', fill: '#1a1814' });
+  rect(plate, x - 66, y + 44, 132, 18, '#241232', { stroke: '#c98f2c', 'stroke-width': 2 });
+  text(plate, x, y + 57, d.label.toUpperCase(), { 'text-anchor': 'middle', fill: '#f6e7c1' });
   // bubble
   const b = el('g', { class: 'bubble', id: `bubble-${id}`, visibility: 'hidden' }, g);
-  rect(b, x - 70, y - 118, 140, 24, '#ffffff', { stroke: '#1a1814', 'stroke-width': 2 });
-  rect(b, x - 6, y - 96, 8, 6, '#ffffff');
-  text(b, x, y - 102, '', { 'text-anchor': 'middle', fill: '#1a1814' });
+  rect(b, x - 70, y - 136, 140, 24, '#f6e7c1', { stroke: '#1b1020', 'stroke-width': 2 });
+  rect(b, x - 6, y - 114, 8, 6, '#f6e7c1');
+  text(b, x, y - 120, '', { 'text-anchor': 'middle', fill: '#1b1020' });
 
   const pick = () => select(id);
   g.addEventListener('click', pick);
@@ -237,6 +225,8 @@ function drawDesk(svg, id) {
 
 function buildScene() {
   const svg = $('#office');
+  // warm light pools under each desk on the backdrop canvas (SVG units / 3 = canvas pixels)
+  createBackdrop($('#hall'), { lights: Object.values(DESKS).map((d) => ({ x: Math.round(d.x / 3), y: Math.round((d.y + 10) / 3) })) });
   drawRoom(svg);
   drawFlow(svg);
   for (const id of Object.keys(DESKS)) drawDesk(svg, id);
@@ -309,7 +299,9 @@ function paint(upto) {
   for (const id of Object.keys(DESKS)) {
     const g = $(`#desk-${id}`);
     g.setAttribute('class', `desk st-${st[id]}${app.selected === id ? ' selected' : ''}`);
-    g.querySelector('.lamp').setAttribute('fill', STATUS[st[id]].color);
+    const lamp = g.querySelector('.lamp');
+    lamp.setAttribute('fill', STATUS[st[id]].color);
+    lamp.style.color = STATUS[st[id]].color; // drop-shadow glow uses currentColor
     const bubble = $(`#bubble-${id}`);
     const showNote = st[id] === 'calisiyor' || st[id] === 'red' || st[id] === 'bekliyor' || st[id] === 'takildi';
     const msg = st[id] === 'bekliyor' ? 'onayını bekliyorum!' : st[id] === 'red' && id === 'bekci' ? 'RED!' : notes[id] ?? '';
@@ -501,10 +493,11 @@ function fly(fromId, toId, ms) {
   const b = DESKS[toId];
   if (!a || !b) return;
   const g = el('g', { class: 'paper-fly' }, $('#flyers'));
-  rect(g, -9, -11, 18, 22, '#f7f2e6', { stroke: '#1a1814', 'stroke-width': 2 });
-  rect(g, -5, -6, 10, 2, '#1a1814');
-  rect(g, -5, -1, 10, 2, '#8a8a8a');
-  rect(g, -5, 4, 7, 2, '#8a8a8a');
+  rect(g, -10, -12, 20, 24, '#f2e3c0', { stroke: '#1b1020', 'stroke-width': 2 });
+  rect(g, -10, -12, 20, 4, '#cbb58e');
+  rect(g, -6, -4, 12, 2, '#9b8a6a');
+  rect(g, -6, 0, 9, 2, '#9b8a6a');
+  el('circle', { cx: 4, cy: 7, r: 4, fill: '#a83246', stroke: '#1b1020', 'stroke-width': 1 }, g);
   const t0 = performance.now();
   const dur = Math.max(400, ms * 0.9);
   const step = (now) => {

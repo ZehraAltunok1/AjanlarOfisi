@@ -3,7 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AjanlarOfisi — Ofis</title>
+    <title>AjanlarOfisi — Gece Salonu</title>
+    <meta name="theme-color" content="#140c22" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%238e2f12'/><rect x='4' y='3' width='8' height='6' fill='%23f3ecdd'/><rect x='3' y='10' width='10' height='3' fill='%23f3ecdd'/></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,7 +19,7 @@
       <div class="brand">
         <span class="logo" aria-hidden="true">▣</span>
         <span>AjanlarOfisi</span>
-        <span class="sub">· Noonwire haber odası</span>
+        <span class="sub">· Noonwire gece salonu</span>
       </div>
       <div class="controls">
         <label>Takım <select id="team"></select></label>
@@ -37,9 +38,12 @@
 
     <main class="layout">
       <section class="stage" aria-label="Ofis görünümü">
-        <svg id="office" viewBox="0 0 960 600" role="img" aria-labelledby="office-title">
-          <title id="office-title">Ajanların masalarını ve durumlarını gösteren ofis planı</title>
-        </svg>
+        <div class="hall">
+          <canvas id="hall" aria-hidden="true"></canvas>
+          <svg id="office" viewBox="0 0 960 600" role="img" aria-labelledby="office-title">
+            <title id="office-title">Ajanların masalarını ve durumlarını gösteren gece salonu</title>
+          </svg>
+        </div>
         <div class="legend">
           <span><i class="dot s-uyuyor"></i> uyuyor</span>
           <span><i class="dot s-calisiyor"></i> çalışıyor</span>
