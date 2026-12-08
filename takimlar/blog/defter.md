@@ -5,6 +5,11 @@
 > Kural önerileri ayrı başlık altında; Zehra onaylarsa `kurallar.md`'ye taşınır.
 
 ## Dersler
+- 2026-12-08 · haber-avcisi · Anthropic/OpenAI/CISA/GitHub changelog liste sayfaları 4 sayfa harcadı, yeni bir şey yoktu; TechCrunch + HN + Lobsters ile başlayıp birincil kaynakları oradan açmak bütçeyi daha iyi kullanıyor. nytco.com otomatik erişime kapalı.
+- 2026-12-08 · dogrulayici · Avcının "What" özetindeki yan ifadeleri ("operational resilience plans", "November breach") kaynakla tek tek karşılaştır. Sızıntı sayıları için HIBP breach sayfası birincil kaynak; blueorigin.com 429, help.doordash.com 403.
+- 2026-12-08 · yazar · Açıklama cümleleri (genel arka plan, `dfn` tanımları) baştan yalnızca 02'deki ifadeyle kurulmalı; sonradan karşılaştırmada 02 dışı taşmalar çıkıyor.
+- 2026-12-08 · bekci · 🟡 maddelerde başlık da gövdeyle aynı temkinde olmalı ("cyberattack" → "possible cyber intrusion").
+- 2026-12-08 · cevirmen · Kurum adlarını Türkçeleştirirken tanıtıcı ek ("Fransa'nın siber güvenlik ajansı ANSSI") yeni bilgi sayılır; kurum adı İngilizcedeki gibi kalır.
 - 2026-12-07 · haber-avcisi · math.ias.edu ve cybernews.com 403; blog.google/technology tarih göstermiyor, Google haberleri için deepmind.google/discover/blog daha verimli.
 - 2026-12-07 · dogrulayici · GitHub sürüm sayfası yıl göstermiyorsa api.github.com/repos/<org>/<repo>/releases/tags/<tag> → published_at. Şirket bülteninde rakam yoksa belediye/bakanlık duyurusuyla karşılaştır (TSMC "ek 100 milyar $" Temmuz'da da duyurulmuştu).
 - 2026-12-07 · yazar · 02 ile karşılaştırmayı dosyayı yazmadan önce yap ve tek yazımla kaydet; araç kesilince düzeltmeler yalnızca raporda kalıyor. Başlık fiilinin zamanı kaynağınkiyle aynı olmalı ("rolling out" → "moves to cut", "removes" değil).
@@ -30,6 +35,11 @@
 - 2026-11-24 · bekci · Tur 1 redlerinin hepsi "02 dışı iddia" maddesindendi; en çok değer katan kontrol bu.
 
 ## Kural önerileri
+- 2026-12-08 · haber-avcisi · `kaynaklar.md`'de Lobsters "Toplayıcılar"dan "1. Önce bunlar"a, HN'nin yanına taşınsın; birincil kaynağı olmayan TechCrunch adayları önem sırasında aşağı alınsın.
+- 2026-12-08 · dogrulayici · Doğrulayıcı yayıncı sınırını 02'nin başında açıkça hesaplasın; yalnızca tek yayıncıya dayanan 🟡 maddeleri listelesin.
+- 2026-12-08 · yazar · Yayıncı sınırı yalnızca o yayıncıya dayanan maddelerle değil, linkinin geçtiği bütün maddelerle sayılsın (kural metninde açık değil).
+- 2026-12-08 · bekci · "Düzeltme turları"na ekle: 🟡 maddelerde başlık da "reportedly / according to / possible" gibi temkinli dil taşır.
+- 2026-12-08 · cevirmen · TR brief summary için ≤160 karakter sınırı açıkça yazılsın (bugün ilk denemede 163) — 2026-12-03 önerisini destekliyor. Bekçi ayrıca: çeviride uzunluk ölçütü İngilizce taslağa uygulanır.
 - 2026-12-03 · yazar · Doğrulayıcı, Deep Dive adayı için temel terimlerin kaynaklı kısa tanımlarını da versin (Yazar'ın jargon açıklaması 02 dışına çıkmasın).
 - 2026-12-03 · yayin-yonetmeni · `summary` ≤ 160 karakter sınırı makale ve Türkçe taslaklar için de açıkça yazılsın ve Bekçi çeviri kontrol listesine eklensin (bugün TR makale summary'si 226 karakter).
 - 2026-12-02 · yazar · Doğrulayıcı Deep Dive adayını seçerken en az 3 doğrulanmış kaynağı olan konuyu tercih etsin (bugün 3. kaynak için ek doğrulama turu gerekti).

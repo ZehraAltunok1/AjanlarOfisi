@@ -1,0 +1,25 @@
+{"t":"2026-12-08T12:30:18+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"zamanlanmış koşu (açılışta)"}
+{"t":"2026-12-08T12:30:37+03:00","ajan":"haber-avcisi","olay":"basladi","not":"kaynaklar.md'den 30 sayfa bütçeyle tarama"}
+{"t":"2026-12-08T12:33:59+03:00","ajan":"haber-avcisi","olay":"bitti","cikti":"01-haberler.md","not":"15 aday, 29 sayfa"}
+{"t":"2026-12-08T12:34:20+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"haber-avcisi","kime":"dogrulayici","not":"15 aday, 29 sayfa"}
+{"t":"2026-12-08T12:34:40+03:00","ajan":"dogrulayici","olay":"basladi","not":"15 aday kontrol edilecek"}
+{"t":"2026-12-08T12:37:49+03:00","ajan":"dogrulayici","olay":"bitti","cikti":"02-dogrulanmis.md","not":"✅ 10 · 🟡 5 · ⛔ 0; Deep Dive: iki Linux çekirdek açığı (4 birincil kaynak)"}
+{"t":"2026-12-08T12:38:29+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"dogrulayici","kime":"yazar","not":"10 ✅ / 5 🟡; Deep Dive: iki eski Linux çekirdek açığı (4 kaynak)"}
+{"t":"2026-12-08T12:38:39+03:00","ajan":"yazar","olay":"basladi","not":"02'den Daily Brief + Deep Dive (iki Linux çekirdek açığı)"}
+{"t":"2026-12-08T12:40:15+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md, 04-makale.md","not":"brief 7 madde (TechCrunch 2); makale 878 kelime, 4 kaynak, motif lock"}
+{"t":"2026-12-08T12:40:36+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"tur 1"}
+{"t":"2026-12-08T12:41:53+03:00","ajan":"bekci","olay":"basladi","not":"tur 1 denetimi (kayıt geç açıldı: önce dosyalar okundu)"}
+{"t":"2026-12-08T12:41:53+03:00","ajan":"bekci","olay":"red","not":"tur 1: 03-ozet.md LG başlığında \"after a cyberattack\" 02 #8 (potential intrusion, 🟡) ile çelişiyor; hedge ile düzelt"}
+{"t":"2026-12-08T12:42:08+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"yazar","not":"tur 1 red: LG başlığı 'cyberattack' kesin yazıyor, 02 🟡 'possible intrusion'"}
+{"t":"2026-12-08T12:42:11+03:00","ajan":"yazar","olay":"basladi","not":"tur 1 düzeltmesi"}
+{"t":"2026-12-08T12:42:15+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md","not":"tur 1: LG başlığı 'after a possible cyber intrusion' oldu; başka değişiklik yok"}
+{"t":"2026-12-08T12:42:27+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"tur 2"}
+{"t":"2026-12-08T12:42:35+03:00","ajan":"bekci","olay":"basladi","not":"tur 2 denetimi"}
+{"t":"2026-12-08T12:42:35+03:00","ajan":"bekci","olay":"kabul","not":"tur 2: LG başlığı 02 #8 ile hizalandı; yeni ihlal yok"}
+{"t":"2026-12-08T12:42:47+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"cevirmen","not":"İngilizce tur 2 kabul → çeviri"}
+{"t":"2026-12-08T12:42:59+03:00","ajan":"cevirmen","olay":"basladi","not":"İngilizce tur 2 kabulü → 03-ozet.tr.md ve 04-makale.tr.md çevirisi"}
+{"t":"2026-12-08T12:44:15+03:00","ajan":"cevirmen","olay":"bitti","cikti":"03-ozet.tr.md, 04-makale.tr.md","not":"brief 7 madde; makale 830 kelime (EN 957), 3 dfn korundu"}
+{"t":"2026-12-08T12:44:36+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"cevirmen","kime":"bekci","not":"çeviri turu 1"}
+{"t":"2026-12-08T12:45:46+03:00","ajan":"bekci","olay":"basladi","not":"çeviri turu 1 denetimi (03-ozet.tr.md, 04-makale.tr.md; ölçüt İngilizce 03/04)"}
+{"t":"2026-12-08T12:45:53+03:00","ajan":"bekci","olay":"kabul","not":"çeviri turu 1: içerik, sayı, link, etiket, frontmatter ve dfn eşleşiyor; anlam değişikliği yok; İngilizce TeamViewer paraphrase'i notta"}
+{"t":"2026-12-08T12:46:42+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"06-rapor.md","not":"EN tur 2 kabul, TR çeviri turu 1 kabul"}
