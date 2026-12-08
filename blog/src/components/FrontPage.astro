@@ -2,7 +2,6 @@
 import { useT } from '../i18n/ui';
 import { excerpt, padNo, postUrl, type Edition } from '../lib/editions';
 import Engraving from './Engraving.astro';
-import NightHall from './NightHall.astro';
 import Portraits from './Portraits.astro';
 import Vignette from './Vignette.astro';
 import WaxSeal from './WaxSeal.astro';
@@ -150,7 +149,6 @@ const verifiedCount = items.filter((i) => i.verified === 'primary').length;
   {!edition.specimen && <WaxSeal lang={lang} date={edition.date} />}
 
   <Portraits lang={lang} dateKey={edition.dateKey} />
-  <NightHall lang={lang} />
 </main>
 
 <style>
