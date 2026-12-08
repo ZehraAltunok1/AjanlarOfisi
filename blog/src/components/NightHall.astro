@@ -1,0 +1,296 @@
+---
+// "The night desk": the six agents as pixel-art characters in their chairs around a long table,
+// in a candle-lit hall (same look as the office screen, ofis/public). Hovering or focusing a chair
+// makes it hop and shows who sits there and what they do. Drawn on canvases at runtime by
+// src/lib/pixel (sprites.js is shared with ofis/public/sprites.js — keep the two in sync).
+// Motion stops for readers who prefer reduced motion; on touch screens the names stay visible.
+import { useT, type Lang, type UiKey } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+
+// [agent id, character, chair] — matches CAST in ofis/public/app.js
+const SEATS = [
+  ['haber-avcisi', 'cat', 'cat'],
+  ['dogrulayici', 'owl', 'wizard'],
+  ['yazar', 'wizard', 'wizard'],
+  ['bekci', 'witch', 'witch'],
+  ['cevirmen', 'frog', 'frog'],
+  ['yayinci', 'mouse', 'cat'],
+] as const;
+---
+
+<section class="night" aria-labelledby="night-title" data-night-hall>
+  <h2 id="night-title" class="sc night-title">{t('hall.title')}</h2>
+  <p class="night-deck">{t('hall.deck')}</p>
+  <div class="band">
+    <canvas class="band-canvas" aria-hidden="true"></canvas>
+    <ul class="seats">
+      {
+        SEATS.map(([id, who, chair]) => (
+          <li class="seat" tabindex="0" data-who={who} data-chair={chair}>
+            <span class="art">
+              <canvas class="f0" width="40" height="66" aria-hidden="true" />
+              <canvas class="f1" width="40" height="66" aria-hidden="true" />
+            </span>
+            <span class="tag">
+              <span class="sc name">{t(`portrait.name.${id}` as UiKey)}</span>
+              <span class="role">{t(`portrait.role.${id}` as UiKey)}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { createHall } from '../lib/pixel/hall.js';
+  import { drawSeat } from '../lib/pixel/sprites.js';
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLElement>("[data-night-hall]").forEach((night) => {
+    const band = night.querySelector<HTMLElement>('.band')!;
+    night.querySelectorAll<HTMLElement>('.seat').forEach((seat) => {
+      const [f0, f1] = seat.querySelectorAll('canvas');
+      drawSeat(f0.getContext('2d'), seat.dataset.who, false, seat.dataset.chair);
+      drawSeat(f1.getContext('2d'), seat.dataset.who, true, seat.dataset.chair);
+    });
+    const hall = createHall(band.querySelector('canvas')!, {
+      onScale: (s: number) => band.style.setProperty('--px', `${s}px`),
+      unitH: 140,
+    });
+    let visible = false;
+    const sync = () => (visible && !document.hidden && !reduce.matches ? hall.start() : hall.running && hall.stop());
+    hall.resize();
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      sync();
+    }).observe(band);
+    document.addEventListener('visibilitychange', sync);
+    reduce.addEventListener('change', sync);
+    let rt = 0;
+    window.addEventListener('resize', () => {
+      clearTimeout(rt);
+      rt = window.setTimeout(() => hall.resize(), 150);
+    });
+  });
+</script>
+
+<style>
+  .night {
+    margin-top: 1.8rem;
+    border-top: 3px double var(--rule);
+    padding-top: 0.8rem;
+    text-align: center;
+  }
+  .night-title {
+    font-weight: 400;
+    font-size: 0.8rem;
+    margin: 0;
+  }
+  .night-deck {
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin: 0.15rem 0 1rem;
+  }
+  .band {
+    --px: 2px;
+    position: relative;
+    height: clamp(380px, 46vw, 460px);
+    overflow: hidden;
+    background: #140c22;
+    border: 3px solid var(--rule);
+    box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--rule-soft);
+  }
+  .band-canvas {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+  .seats {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    gap: calc(3 * var(--px));
+    margin: 0;
+    padding: 5.5rem 1rem 0.2rem;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .seats::-webkit-scrollbar {
+    display: none;
+  }
+  .seat {
+    position: relative;
+    flex: none;
+    scroll-snap-align: center;
+    outline: none;
+  }
+  .seat:first-child {
+    margin-left: auto;
+  }
+  .seat:last-child {
+    margin-right: auto;
+  }
+  .art {
+    position: relative;
+    display: block;
+    width: calc(40 * var(--px));
+    height: calc(66 * var(--px));
+    transform-origin: 50% 100%;
+  }
+  .art canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+  .f1 {
+    visibility: hidden;
+  }
+  .seat::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    width: 130%;
+    height: 34px;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgb(255 176 80 / 0.45), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .tag {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 0.35rem);
+    z-index: 1;
+    display: grid;
+    gap: 0.15rem;
+    width: max-content;
+    max-width: 13rem;
+    padding: 0.45rem 0.7rem 0.5rem;
+    background: #241232;
+    color: #f6e7c1;
+    box-shadow:
+      0 0 0 2px #1b1020,
+      0 0 0 4px #d9a441,
+      0 0 0 6px #1b1020;
+    transform: translate(-50%, 6px);
+    opacity: 0;
+    transition:
+      opacity 0.2s,
+      transform 0.2s;
+    pointer-events: none;
+    text-align: center;
+  }
+  .name {
+    font-size: 0.7rem;
+    color: #f6d673;
+  }
+  .role {
+    font-style: italic;
+    font-size: 0.82rem;
+    line-height: 1.3;
+  }
+  .seat:is(:hover, :focus-visible) .f0 {
+    visibility: hidden;
+  }
+  .seat:is(:hover, :focus-visible) .f1 {
+    visibility: visible;
+  }
+  .seat:is(:hover, :focus-visible) .tag {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  .seat:is(:hover, :focus-visible)::before {
+    opacity: 1;
+  }
+  .seat:focus-visible .art {
+    filter: drop-shadow(0 0 4px #f6d673);
+  }
+  /* the first and last tags would overflow the band: anchor them to the chair edge */
+  .seat:first-child .tag {
+    left: 0;
+    transform: translate(0, 6px);
+  }
+  .seat:first-child:is(:hover, :focus-visible) .tag {
+    transform: none;
+  }
+  .seat:last-child .tag {
+    left: auto;
+    right: 0;
+    transform: translate(0, 6px);
+  }
+  .seat:last-child:is(:hover, :focus-visible) .tag {
+    transform: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .seat:is(:hover, :focus-visible) .art {
+      animation:
+        hop 0.55s cubic-bezier(0.3, 0.7, 0.4, 1),
+        sway 1.6s ease-in-out 0.55s infinite;
+    }
+  }
+  @keyframes hop {
+    35% {
+      transform: translateY(calc(-7 * var(--px))) rotate(-3deg);
+    }
+    60% {
+      transform: translateY(0) rotate(2deg);
+    }
+    80% {
+      transform: translateY(calc(-2 * var(--px))) rotate(-1deg);
+    }
+  }
+  @keyframes sway {
+    25% {
+      transform: rotate(-1.6deg);
+    }
+    75% {
+      transform: rotate(1.6deg);
+    }
+  }
+  /* touch screens: no hover, so the names sit under the chairs */
+  @media (hover: none) {
+    .seats {
+      padding-top: 1rem;
+    }
+    .seat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .tag,
+    .seat:first-child .tag,
+    .seat:last-child .tag {
+      position: static;
+      margin-top: 0.4rem;
+      opacity: 1;
+      transform: none;
+      max-width: none;
+      width: max-content;
+      padding: 0.25rem 0.5rem;
+    }
+    .name {
+      font-size: 0.62rem;
+    }
+    .role {
+      display: none;
+    }
+  }
+</style>
