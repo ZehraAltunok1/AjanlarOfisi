@@ -120,3 +120,20 @@
 - **Sonuç:** Yeni bağımlılık yok. Küçük haber simgeleri ve mum mühür kodla çizilmeye devam ediyor (küçük boyutta gravür
   detayı kayboluyor; mühürdeki tarih her sayıda değişiyor). Ajanlar resim indirmez; yeni gravür yalnızca Zehra'nın onayıyla eklenir.
 
+## ADR-014: Yüklenebilir web uygulaması (PWA) temeli + yayına hazırlık (2026-12-08)
+- **Bağlam:** Zehra okurların haberleri bir uygulamada takip etmesini istedi. Araştırma `docs/UYGULAMA-ARASTIRMASI.md`;
+  Zehra "önce yayın + uygulama temeli" yolunu seçti (aşama 0 ve 1). Mağaza uygulaması ve bildirimler sonraya kaldı.
+- **Karar:**
+  - Dil başına web uygulaması manifesti (`/manifest.webmanifest`, `/tr/manifest.webmanifest`), mum mühürlü "N" ikonları (`public/icons/`).
+  - Service worker (`public/sw.js`): sayfalar önce ağdan, yoksa önbellekten; resim ve yazı tipleri önce önbellekten.
+    Son 7 sayı iki dilde ve gravürler `/offline-pages.json` listesiyle önceden kaydedilir; yeni sayı yayınlanınca liste değişir,
+    önbellek arka planda yenilenir. Kaydedilmemiş sayfada iki dilli "Hat kesik" sayfası. Yalnızca derlenmiş sitede çalışır.
+  - Arşiv araması: Pagefind (yeni geliştirme bağımlılığı, MIT; derlemeden sonra çalışır, sunucu gerekmez). Yalnızca yazı gövdeleri
+    dizinlenir, dil başına ayrı dizin. `/search` ve `/tr/search`.
+  - "Takip et" sayfası (`/follow`, `/tr/follow`): iPhone/Android/bilgisayar için ana ekrana ekleme rehberi, destekleyen tarayıcıda
+    "Uygulamayı yükle" düğmesi, RSS adresi, "öğlen bildirimleri yakında" notu.
+  - Hesap, izleme, çerez yok; tercihler okurun cihazında.
+  - Yayın: `blog/vercel.json` (Vercel'de kök dizin `blog`). Hesap açma ve depoyu bağlama Zehra'nın işi.
+- **Sonuç:** Ajan akışı değişmedi; her onaylı sayı push edilince site ve uygulama birlikte güncellenir.
+  Bildirimler (aşama 2) için sunucu seçimi ve KVKK metni ayrıca karara bağlanacak.
+

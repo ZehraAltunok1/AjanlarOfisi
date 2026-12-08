@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import Atmosphere from '../components/Atmosphere.astro';
-import { defaultLang, useT, type Lang } from '../i18n/ui';
+import { defaultLang, localize, useT, type Lang } from '../i18n/ui';
 
 interface Props {
   title?: string;
@@ -36,7 +36,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#f3ecdd" />
+    <meta name="theme-color" content="#f3ecdd" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16140f" media="(prefers-color-scheme: dark)" />
+    <!-- Installable app (ADR-014) -->
+    <link rel="manifest" href={localize(lang, '/manifest.webmanifest')} />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Noonwire" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -71,6 +78,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         dfn.setAttribute('aria-describedby', def.id);
         dfn.append(def);
       });
+
+      // Offline reading for the installed app (ADR-014). Only in the built site: the dev server changes too often.
+      if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+        window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => undefined));
+      }
     </script>
   </body>
 </html>

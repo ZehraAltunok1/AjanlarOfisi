@@ -1,0 +1,34 @@
+---
+// Shown by the service worker (public/sw.js) when the reader is offline and the page was not saved.
+// One page for both languages, since the worker cannot know which one the reader wanted.
+import Base from '../layouts/Base.astro';
+import Masthead from '../components/Masthead.astro';
+import { t } from '../i18n/ui';
+---
+
+<Base title={t('offline.title')}>
+  <Masthead compact />
+  <main id="main" class="off">
+    <h1>{t('offline.title')}</h1>
+    <div class="ornament" aria-hidden="true">✦ ✦ ✦</div>
+    <p>{t('offline.body')} <a href="/archive">{t('nav.archive')} →</a></p>
+    <p lang="tr">{t('offline.body', {}, 'tr')} <a href="/tr/archive">{t('nav.archive', {}, 'tr')} →</a></p>
+  </main>
+</Base>
+
+<style>
+  .off {
+    text-align: center;
+    max-width: 560px;
+    margin: 3rem auto 0;
+  }
+  h1 {
+    font-family: var(--font-head);
+    text-transform: uppercase;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    margin: 0;
+  }
+  p {
+    font-style: italic;
+  }
+</style>

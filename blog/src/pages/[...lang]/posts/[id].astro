@@ -48,7 +48,7 @@ const isBrief = post.data.type === 'brief';
 <Base title={post.data.title} description={post.data.summary} lang={lang} alternates={alternates}>
   <Masthead compact edition={edition} lang={lang} alternates={alternates} />
   <main id="main">
-    <article class:list={['story', { brief: isBrief }]}>
+    <article class:list={["story", { brief: isBrief }]} data-pagefind-body>
       <header>
         <div class="sc kicker">
           {isBrief ? t('kicker.brief') : t('kicker.deep')}
