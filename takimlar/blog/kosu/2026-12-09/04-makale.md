@@ -11,7 +11,7 @@ motif: lock
 ---
 HashiCorp has suspended HCP Terraform. In an update to its security bulletin HCSEC-2026-64, posted on December 9 at 16:13 UTC, the company said it had found unauthorized access in the environment behind <dfn title="HashiCorp's hosted Terraform service, formerly called Terraform Cloud.">HCP Terraform</dfn> and had suspended the service to contain it [1]. HashiCorp said it would share updates on restoring service [1].
 
-The suspension is the latest step in an incident that started in HashiCorp's build pipeline, and the picture is still moving: the bulletin has been updated three times in three days. Everything below describes the situation as of December 9, 16:13 UTC.
+The suspension is the latest step in an incident that started in HashiCorp's build pipeline, and the picture is still moving: the bulletin has been updated twice since it was first posted on December 7. Everything below describes the situation as of December 9, 16:13 UTC.
 
 ## How it started
 

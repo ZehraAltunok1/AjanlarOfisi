@@ -17,3 +17,6 @@
 {"t":"2026-12-09T22:27:03+03:00","ajan":"bekci","olay":"basladi","not":"Çeviri turu 1: 03-ozet.tr.md + 04-makale.tr.md; ölçüt İngilizce 03/04"}
 {"t":"2026-12-09T22:27:18+03:00","ajan":"bekci","olay":"kabul","not":"Çeviri turu 1: 8/8 kontrol maddesi geçti; brief + makale anlam aynı. Notlar (red değil): makalede 'updated three times' tutarsızlığı ve brief madde 5 başlığı İngilizceden devralındı"}
 {"t":"2026-12-09T22:27:55+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","not":"EN tur 1 kabul, TR çeviri turu 1 kabul"}
+{"t":"2026-12-09T22:33:43+03:00","ajan":"yayin-yonetmeni","olay":"onaylandi","not":"Zehra: 'Düzelt, sonra onayla' — makalede 'updated three times' cümlesi iki dilde 'iki kez güncellendi' olarak düzeltildi (Bekçi notu)"}
+{"t":"2026-12-09T22:33:43+03:00","ajan":"yayinci","olay":"basladi","not":"Zehra onayı; EN + TR yerleştiriliyor"}
+{"t":"2026-12-09T22:34:35+03:00","ajan":"yayinci","olay":"yayinlandi","not":"EN + TR, 4 dosya; build 120 sayfa, 0 hata"}

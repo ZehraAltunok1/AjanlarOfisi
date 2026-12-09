@@ -12,7 +12,7 @@ motif: lock
 ---
 HashiCorp, HCP Terraform'u askıya aldı. Şirket, HCSEC-2026-64 numaralı güvenlik bültenine 9 Aralık 16.13 UTC'de eklediği güncellemede, <dfn title="HashiCorp'un barındırılan Terraform hizmeti; eski adı Terraform Cloud.">HCP Terraform</dfn>'un arkasındaki ortamda yetkisiz erişim tespit ettiğini ve bunu sınırlamak için hizmeti askıya aldığını açıkladı [1]. HashiCorp, hizmetin yeniden açılmasıyla ilgili güncellemeler paylaşacağını söyledi [1].
 
-Askıya alma, HashiCorp'un yazılım derleme hattında başlayan bir olayın son adımı ve tablo hâlâ değişiyor: bülten üç günde üç kez güncellendi. Aşağıdaki her şey, 9 Aralık 16.13 UTC itibarıyla durumu anlatıyor.
+Askıya alma, HashiCorp'un yazılım derleme hattında başlayan bir olayın son adımı ve tablo hâlâ değişiyor: bülten, 7 Aralık'taki ilk yayından bu yana iki kez güncellendi. Aşağıdaki her şey, 9 Aralık 16.13 UTC itibarıyla durumu anlatıyor.
 
 ## Nasıl başladı
 

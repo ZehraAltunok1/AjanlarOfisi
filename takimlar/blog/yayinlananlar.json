@@ -589,5 +589,29 @@
       "open-source",
       "networking"
     ]
+  },
+  {
+    "date": "2026-12-09",
+    "title": "Daily Brief — 9 December 2026",
+    "slug": "2026-12-09-brief",
+    "tags": [
+      "ai",
+      "security",
+      "cloud",
+      "quantum",
+      "policy",
+      "business"
+    ]
+  },
+  {
+    "date": "2026-12-09",
+    "title": "HashiCorp's CI Breach Reaches HCP Terraform",
+    "slug": "2026-12-09-hashicorps-ci-breach-reaches-hcp-terraform",
+    "tags": [
+      "security",
+      "cloud",
+      "supply-chain",
+      "developer-tools"
+    ]
   }
 ]
