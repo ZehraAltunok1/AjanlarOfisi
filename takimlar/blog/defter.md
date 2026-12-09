@@ -5,6 +5,11 @@
 > Kural önerileri ayrı başlık altında; Zehra onaylarsa `kurallar.md`'ye taşınır.
 
 ## Dersler
+- 2026-12-09 · haber-avcisi · Birincil kaynak açılamayınca (bbc.com engelli) alan adı sınırlı arama (anthropic.com, claude.com) asıl changelog'u tek aramada buldu; sayfa harcamadan birincile ulaştırıyor.
+- 2026-12-09 · yazar · 02'de başlık yoksa kaynak listesinde URL'den başlık türetme; yayıncı, konu ve tarih yazmak yeterli.
+- 2026-12-09 · bekci · Kaynaklı rakamlar 02 ile eşlense bile makalenin kendi içindeki sayımlar ("updated N times" ile güncelleme numaraları) ayrıca kontrol edilmeli.
+- 2026-12-09 · cevirmen · Yayın/makale başlıkları özel addır, İngilizce kalır; yanına parantezle Türkçesini eklemek "ekleme" sayılır.
+- 2026-12-09 · dogrulayici · MSRC sayfası boş geliyor; api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability?$filter=cveNumber eq '<CVE>' exploited/publiclyDisclosed alanlarını veriyor. Yazar kurumunu arXiv HTML (arxiv.org/html/<id>v1) ilk sayfasından doğrula.
 - 2026-12-08 · haber-avcisi · Anthropic/OpenAI/CISA/GitHub changelog liste sayfaları 4 sayfa harcadı, yeni bir şey yoktu; TechCrunch + HN + Lobsters ile başlayıp birincil kaynakları oradan açmak bütçeyi daha iyi kullanıyor. nytco.com otomatik erişime kapalı.
 - 2026-12-08 · dogrulayici · Avcının "What" özetindeki yan ifadeleri ("operational resilience plans", "November breach") kaynakla tek tek karşılaştır. Sızıntı sayıları için HIBP breach sayfası birincil kaynak; blueorigin.com 429, help.doordash.com 403.
 - 2026-12-08 · yazar · Açıklama cümleleri (genel arka plan, `dfn` tanımları) baştan yalnızca 02'deki ifadeyle kurulmalı; sonradan karşılaştırmada 02 dışı taşmalar çıkıyor.

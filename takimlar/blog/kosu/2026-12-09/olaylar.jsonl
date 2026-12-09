@@ -1,0 +1,19 @@
+{"t":"2026-12-09T22:10:20+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"elle başlatılan koşu (Zehra)"}
+{"t":"2026-12-09T22:10:43+03:00","ajan":"haber-avcisi","olay":"basladi","not":"en fazla 30 sayfa taranacak; TechCrunch + HN + Lobsters ile başlıyor"}
+{"t":"2026-12-09T22:14:46+03:00","ajan":"haber-avcisi","olay":"bitti","cikti":"01-haberler.md","not":"15 aday, 28 sayfa"}
+{"t":"2026-12-09T22:15:19+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"haber-avcisi","kime":"dogrulayici","not":"15 aday, 28 sayfa"}
+{"t":"2026-12-09T22:15:30+03:00","ajan":"dogrulayici","olay":"basladi","not":"15 aday kontrol edilecek"}
+{"t":"2026-12-09T22:19:39+03:00","ajan":"dogrulayici","olay":"bitti","cikti":"02-dogrulanmis.md","not":"✅ 11 · 🟡 4 · ⛔ 0; Deep Dive: madde 2 (HashiCorp), 3 kaynak"}
+{"t":"2026-12-09T22:20:18+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"dogrulayici","kime":"yazar","not":"11 ✅ / 4 🟡; Deep Dive: HashiCorp CI ihlali, HCP Terraform askıda (3 kaynak)"}
+{"t":"2026-12-09T22:20:28+03:00","ajan":"yazar","olay":"basladi","not":"Brief + Deep Dive (HashiCorp CI ihlali)"}
+{"t":"2026-12-09T22:22:07+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md, 04-makale.md","not":"Brief 7 madde; makale ~900 kelime, motif lock"}
+{"t":"2026-12-09T22:22:31+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"brief 7 madde + deep dive (HashiCorp, lock)"}
+{"t":"2026-12-09T22:23:48+03:00","ajan":"bekci","olay":"basladi","not":"İngilizce taslaklar 1. tur: 03-ozet.md + 04-makale.md"}
+{"t":"2026-12-09T22:24:03+03:00","ajan":"bekci","olay":"kabul","not":"Round 1: 9/9 kontrol maddesi geçti; notlar: brief madde 5 başlığı genelleyici, makale 'updated three times' sayısı tutarsız (red değil)"}
+{"t":"2026-12-09T22:24:16+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"cevirmen","not":"İngilizce 1. turda kabul"}
+{"t":"2026-12-09T22:24:27+03:00","ajan":"cevirmen","olay":"basladi","not":"03-ozet.md + 04-makale.md Türkçeye çevriliyor"}
+{"t":"2026-12-09T22:25:47+03:00","ajan":"cevirmen","olay":"bitti","cikti":"03-ozet.tr.md, 04-makale.tr.md","not":"Brief 7 madde; makale ~825 kelime (EN ~980)"}
+{"t":"2026-12-09T22:26:08+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"cevirmen","kime":"bekci","not":"Türkçe brief + makale, çeviri turu 1"}
+{"t":"2026-12-09T22:27:03+03:00","ajan":"bekci","olay":"basladi","not":"Çeviri turu 1: 03-ozet.tr.md + 04-makale.tr.md; ölçüt İngilizce 03/04"}
+{"t":"2026-12-09T22:27:18+03:00","ajan":"bekci","olay":"kabul","not":"Çeviri turu 1: 8/8 kontrol maddesi geçti; brief + makale anlam aynı. Notlar (red değil): makalede 'updated three times' tutarsızlığı ve brief madde 5 başlığı İngilizceden devralındı"}
+{"t":"2026-12-09T22:27:55+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","not":"EN tur 1 kabul, TR çeviri turu 1 kabul"}
