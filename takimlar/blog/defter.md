@@ -5,6 +5,11 @@
 > Kural önerileri ayrı başlık altında; Zehra onaylarsa `kurallar.md`'ye taşınır.
 
 ## Dersler
+- 2026-12-10 · haber-avcisi · CISA haber sayfası 2 Aralık'tan beri boş; istismar edilen açıklar için doğrudan üretici PSIRT sayfaları (fortiguard.com, sec.cloudapps.cisco.com) birincil kaynak. PDF'e sayfa harcama (okunamıyor); hawley.senate.gov 403.
+- 2026-12-10 · dogrulayici · SEC 10-Q WebFetch'te ~85 bin karakterde kesiliyor; alıntıları efts.sec.gov tam ifade aramasıyla doğrula (önceki dosyada geçip geçmediğini de gösterir). GitHub changelog adresleri blog.github.com/changelog/... altında.
+- 2026-12-10 · yazar · 02'nin Notes bölümündeki kaynaksız bilgiyi makaleye taşıma; bir cümleye kaynak numarası koyarken o kaynağın o iddiayı taşıdığını kontrol et.
+- 2026-12-10 · bekci · Düzeltme turunda yalnızca değişen cümleye değil, kaldırılan atıftan sonra kaynak listesi ve deck'in hâlâ uyumlu olduğuna da bak.
+- 2026-12-10 · cevirmen · Kurumun kendi adı ile yayıncının verdiği ad farklıysa (Commercial / Business Court) ikisini de İngilizce bırak; tek Türkçe ad farkı siler.
 - 2026-12-09 · haber-avcisi · Birincil kaynak açılamayınca (bbc.com engelli) alan adı sınırlı arama (anthropic.com, claude.com) asıl changelog'u tek aramada buldu; sayfa harcamadan birincile ulaştırıyor.
 - 2026-12-09 · yazar · 02'de başlık yoksa kaynak listesinde URL'den başlık türetme; yayıncı, konu ve tarih yazmak yeterli.
 - 2026-12-09 · bekci · Kaynaklı rakamlar 02 ile eşlense bile makalenin kendi içindeki sayımlar ("updated N times" ile güncelleme numaraları) ayrıca kontrol edilmeli.

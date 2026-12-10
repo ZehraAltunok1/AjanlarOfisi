@@ -1,0 +1,25 @@
+{"t":"2026-12-10T07:06:30+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"zamanlanmış koşu (açılışta)"}
+{"t":"2026-12-10T07:06:51+03:00","ajan":"haber-avcisi","olay":"basladi","not":"TechCrunch + HN + Lobsters + birincil bloglar taranacak (≤30 sayfa)"}
+{"t":"2026-12-10T15:34:44+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"elle devralındı (Zehra): 07:06 zamanlanmış koşunun oturumu 24 sn sonra kapandı, haber-avcisi çıktı vermedi"}
+{"t":"2026-12-10T15:35:01+03:00","ajan":"haber-avcisi","olay":"basladi","not":"devralınan koşu: TechCrunch + HN + Lobsters + birincil bloglar (≤30 sayfa)"}
+{"t":"2026-12-10T15:39:23+03:00","ajan":"haber-avcisi","olay":"bitti","cikti":"01-haberler.md","not":"15 aday, 28 sayfa; ⚠️ şüpheli talimat: Cloudflare sayfa metaverisinde (uygulanmadı)"}
+{"t":"2026-12-10T15:40:03+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"haber-avcisi","kime":"dogrulayici","not":"15 aday, 28 sayfa"}
+{"t":"2026-12-10T15:40:16+03:00","ajan":"dogrulayici","olay":"basladi","not":"15 aday kontrol edilecek; Deep Dive: Cloudflare 1.1.1.1 Belçika"}
+{"t":"2026-12-10T15:46:20+03:00","ajan":"dogrulayici","olay":"bitti","cikti":"02-dogrulanmis.md","not":"✅ 10 · 🟡 4 · ⛔ 0 (2+3 birleşti); Deep Dive: Cloudflare 1.1.1.1 Belçika, 4 kaynak"}
+{"t":"2026-12-10T15:47:02+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"dogrulayici","kime":"yazar","not":"14 madde: 10 ✅ / 4 🟡; Deep Dive: Cloudflare 1.1.1.1 Belçika (4 kaynak)"}
+{"t":"2026-12-10T15:47:16+03:00","ajan":"yazar","olay":"basladi","not":"14 doğrulanmış madde; brief + Deep Dive (Cloudflare 1.1.1.1 Belçika)"}
+{"t":"2026-12-10T15:49:18+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md, 04-makale.md","not":"brief 7 madde; makale ~870 kelime (Cloudflare 1.1.1.1 Belçika), motif: wire"}
+{"t":"2026-12-10T15:49:47+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"brief 7 madde + deep dive (Cloudflare Belçika, wire)"}
+{"t":"2026-12-10T15:50:52+03:00","ajan":"bekci","olay":"basladi","not":"Round 1: 03-ozet.md + 04-makale.md (İngilizce taslak), ölçüt 02 + kurallar.md"}
+{"t":"2026-12-10T15:51:06+03:00","ajan":"bekci","olay":"red","not":"Round 1: 04-makale.md iki ifade: 'Cisco's OpenDNS left Belgium in 2025 and later returned' (kaynaksız, [2] desteklemiyor); 'resolver operators responded by cutting off users' (02'de yok, 'Who is affected' ile çelişiyor). 03 temiz."}
+{"t":"2026-12-10T15:51:22+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"yazar","not":"tur 1 red: makalede kaynaksız OpenDNS cümlesi + 02 dışı genelleme"}
+{"t":"2026-12-10T15:51:36+03:00","ajan":"yazar","olay":"bitti","cikti":"04-makale.md","not":"bekçi tur 1 düzeltmesi: OpenDNS cümlesi çıkarıldı, Belçika/Fransa genellemesi daraltıldı; ~856 kelime"}
+{"t":"2026-12-10T15:51:58+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"tur 1 düzeltmesi: OpenDNS cümlesi çıktı, genelleme Cloudflare+Quad9'a daraltıldı"}
+{"t":"2026-12-10T15:52:14+03:00","ajan":"bekci","olay":"kabul","not":"Round 2: 04-makale.md kabul; OpenDNS ve 'resolver operators responded' ifadeleri kaldırılmış, yeni cümleler [1]/[4] ile destekli, deck 02 ile uyumlu, 848 kelime, dfn 4/4"}
+{"t":"2026-12-10T15:52:25+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"cevirmen","not":"İngilizce 2. turda kabul"}
+{"t":"2026-12-10T15:52:54+03:00","ajan":"cevirmen","olay":"basladi","not":"03-ozet.md ve 04-makale.md Türkçeye çevriliyor"}
+{"t":"2026-12-10T15:54:17+03:00","ajan":"cevirmen","olay":"bitti","cikti":"03-ozet.tr.md, 04-makale.tr.md","not":"brief 7 madde; makale ~746 kelime (TR)"}
+{"t":"2026-12-10T15:54:36+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"cevirmen","kime":"bekci","not":"Türkçe brief + makale, çeviri turu 1"}
+{"t":"2026-12-10T15:55:43+03:00","ajan":"bekci","olay":"basladi","not":"Translation round 1: 03-ozet.tr.md + 04-makale.tr.md, olcut Ingilizce 03/04 + kurallar.md Bekci ceviri kontrol listesi"}
+{"t":"2026-12-10T15:55:43+03:00","ajan":"bekci","olay":"kabul","not":"Translation round 1: 03-ozet.tr.md ve 04-makale.tr.md kabul; anlam değişikliği yok, madde/link/etiket/dfn eşleşiyor. YZ kısaltması kurallarda yok, red sayılmadı"}
+{"t":"2026-12-10T15:56:15+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","not":"EN: brief tur 1, makale tur 2 kabul; TR çeviri turu 1 kabul"}
