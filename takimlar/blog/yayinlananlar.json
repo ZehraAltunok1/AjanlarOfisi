@@ -613,5 +613,30 @@
       "supply-chain",
       "developer-tools"
     ]
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Daily Brief — 10 December 2026",
+    "slug": "2026-12-10-brief",
+    "tags": [
+      "internet",
+      "chips",
+      "security",
+      "ai",
+      "policy",
+      "business"
+    ]
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Cloudflare Is Pulling 1.1.1.1 Out of Belgium",
+    "slug": "2026-12-10-cloudflare-is-pulling-1111-out-of-belgium",
+    "tags": [
+      "internet",
+      "dns",
+      "policy",
+      "copyright",
+      "europe"
+    ]
   }
 ]

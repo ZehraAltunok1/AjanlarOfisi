@@ -23,3 +23,6 @@
 {"t":"2026-12-10T15:55:43+03:00","ajan":"bekci","olay":"basladi","not":"Translation round 1: 03-ozet.tr.md + 04-makale.tr.md, olcut Ingilizce 03/04 + kurallar.md Bekci ceviri kontrol listesi"}
 {"t":"2026-12-10T15:55:43+03:00","ajan":"bekci","olay":"kabul","not":"Translation round 1: 03-ozet.tr.md ve 04-makale.tr.md kabul; anlam değişikliği yok, madde/link/etiket/dfn eşleşiyor. YZ kısaltması kurallarda yok, red sayılmadı"}
 {"t":"2026-12-10T15:56:15+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","not":"EN: brief tur 1, makale tur 2 kabul; TR çeviri turu 1 kabul"}
+{"t":"2026-12-10T17:08:01+03:00","ajan":"yayin-yonetmeni","olay":"onaylandi","not":"Kullanıcı onayladı; EN + TR yayına"}
+{"t":"2026-12-10T17:08:01+03:00","ajan":"yayinci","olay":"basladi","not":"EN + TR dört dosya yerleştiriliyor"}
+{"t":"2026-12-10T17:08:48+03:00","ajan":"yayinci","olay":"bitti","cikti":"posts/2026-12-10-brief.md, posts/2026-12-10-cloudflare-is-pulling-1111-out-of-belgium.md, tr/ kopyaları, voices/2026-12-10.json","not":"134 sayfa derlendi, 0 hata"}
