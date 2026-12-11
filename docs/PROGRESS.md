@@ -1,5 +1,11 @@
 # İlerleme günlüğü
 
+## 2026-12-11 — Zehra + Claude
+- 11 Aralık koşusu zamanlanmış görevle kendiliğinden tamamlandı (ön plan düzeltmesi işe yaradı); onay bekliyor.
+- **Medya tarafı araştırması** `docs/MEDYA-ARASTIRMASI.md`: kanal seçenekleri, yapay zekâ etiketi ve okur güveni, bülten platformları,
+  Medya takımı önerisi. **İçerik Üreticisi** pozisyonu taslak olarak `.claude/agents/icerik-uretici.md` (devreye alınmadı).
+- **Sıradaki:** Zehra kanalları seçer (§6); sonra `takimlar/medya/` kurulur, Bekçi'ye medya turu eklenir. Ön koşul: site yayına alınır.
+
 ## 2026-12-08 (akşam) — Zehra + Claude
 - Gravürler main'e birleştirildi, push edildi. Uygulama araştırması `docs/UYGULAMA-ARASTIRMASI.md`.
 - **Uygulama temeli (ADR-014, dal `feat/pwa`):** ana ekrana eklenebilir uygulama (manifest + mühür ikonları), son 7 sayıyı çevrimdışı
