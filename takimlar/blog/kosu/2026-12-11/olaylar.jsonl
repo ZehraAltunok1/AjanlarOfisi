@@ -16,3 +16,6 @@
 {"t":"2026-12-11T12:51:49+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"cevirmen","kime":"bekci","not":"çeviri turu 1"}
 {"t":"2026-12-11T12:52:28+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"çeviri turu 1: 03-ozet.tr.md ve 04-makale.tr.md kabul; red yok; URL/rakam/etiket/dfn/frontmatter eşleşiyor"}
 {"t":"2026-12-11T12:53:12+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"06-rapor.md","not":"EN tur 1 kabul, TR tur 1 kabul; Zehra onayı bekleniyor"}
+{"t":"2026-12-11T23:08:18+03:00","ajan":"yayin-yonetmeni","olay":"onaylandi","not":"Kullanıcı onayladı; EN + TR yayına"}
+{"t":"2026-12-11T23:08:18+03:00","ajan":"yayinci","olay":"basladi","not":"EN + TR dört dosya yerleştiriliyor"}
+{"t":"2026-12-11T23:09:05+03:00","ajan":"yayinci","olay":"bitti","cikti":"posts/2026-12-11-brief.md, posts/2026-12-11-anthropic-raises-a-risk-rating-and-delays-its-next-pretraining-run.md, tr/ kopyaları, voices/2026-12-11.json","not":"144 sayfa derlendi, 0 hata"}

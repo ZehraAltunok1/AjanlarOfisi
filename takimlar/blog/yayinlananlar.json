@@ -638,5 +638,27 @@
       "copyright",
       "europe"
     ]
+  },
+  {
+    "date": "2026-12-11",
+    "title": "Daily Brief — 11 December 2026",
+    "slug": "2026-12-11-brief",
+    "tags": [
+      "ai",
+      "safety",
+      "security",
+      "science",
+      "privacy"
+    ]
+  },
+  {
+    "date": "2026-12-11",
+    "title": "Anthropic Raises a Risk Rating and Delays Its Next Pretraining Run",
+    "slug": "2026-12-11-anthropic-raises-a-risk-rating-and-delays-its-next-pretraining-run",
+    "tags": [
+      "ai",
+      "safety",
+      "research"
+    ]
   }
 ]
