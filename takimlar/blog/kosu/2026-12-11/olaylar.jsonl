@@ -1,0 +1,18 @@
+{"t":"2026-12-11T12:37:44+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"zamanlanmış koşu (açılışta)"}
+{"t":"2026-12-11T12:38:06+03:00","ajan":"haber-avcisi","olay":"basladi","not":"kaynaklar taranacak (en fazla 30 sayfa)"}
+{"t":"2026-12-11T12:41:02+03:00","ajan":"haber-avcisi","olay":"bitti","cikti":"01-haberler.md","not":"15 aday, 23 sayfa; ⚠️ şüpheli talimat (GitLab ajan talimatları, haberin konusu)"}
+{"t":"2026-12-11T12:41:24+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"haber-avcisi","kime":"dogrulayici","not":"15 aday"}
+{"t":"2026-12-11T12:41:33+03:00","ajan":"dogrulayici","olay":"basladi","not":"15 aday kontrol edilecek"}
+{"t":"2026-12-11T12:44:49+03:00","ajan":"dogrulayici","olay":"bitti","cikti":"02-dogrulanmis.md","not":"✅13 🟡2 ⛔1; Deep Dive: Anthropic risk update; ⚠️ şüpheli talimat (GitLab, haberin konusu)"}
+{"t":"2026-12-11T12:44:55+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"dogrulayici","kime":"yazar","not":"13 ✅ / 2 🟡 / 1 ⛔"}
+{"t":"2026-12-11T12:45:18+03:00","ajan":"yazar","olay":"basladi","not":"Daily Brief + Deep Dive (Anthropic risk raporu) yazılacak"}
+{"t":"2026-12-11T12:47:03+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md, 04-makale.md","not":"brief 7 madde; makale ~934 kelime (kaynaklar dahil), motif press, 4 dfn"}
+{"t":"2026-12-11T12:47:09+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"brief 7 madde + makale"}
+{"t":"2026-12-11T12:48:37+03:00","ajan":"bekci","olay":"basladi","not":"1. tur: 03-ozet.md ve 04-makale.md denetlenecek"}
+{"t":"2026-12-11T12:48:49+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"1. tur: 03 ve 04 kabul; 2 küçük not, red yok"}
+{"t":"2026-12-11T12:49:08+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"cevirmen","not":"İngilizce tur 1 kabul"}
+{"t":"2026-12-11T12:49:18+03:00","ajan":"cevirmen","olay":"basladi","not":"03-ozet.md ve 04-makale.md Türkçeye çevrilecek"}
+{"t":"2026-12-11T12:51:39+03:00","ajan":"cevirmen","olay":"bitti","cikti":"03-ozet.tr.md, 04-makale.tr.md","not":"7 brief maddesi; makale 825 kelime (kaynakça hariç)"}
+{"t":"2026-12-11T12:51:49+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"cevirmen","kime":"bekci","not":"çeviri turu 1"}
+{"t":"2026-12-11T12:52:28+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"çeviri turu 1: 03-ozet.tr.md ve 04-makale.tr.md kabul; red yok; URL/rakam/etiket/dfn/frontmatter eşleşiyor"}
+{"t":"2026-12-11T12:53:12+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"06-rapor.md","not":"EN tur 1 kabul, TR tur 1 kabul; Zehra onayı bekleniyor"}

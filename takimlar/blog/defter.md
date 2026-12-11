@@ -5,6 +5,11 @@
 > Kural önerileri ayrı başlık altında; Zehra onaylarsa `kurallar.md`'ye taşınır.
 
 ## Dersler
+- 2026-12-11 · haber-avcisi · HN + Lobsters + TechCrunch ana sayfası bugün adayların neredeyse tamamını çıkardı; rakam doğrulaması için arama özeti yerine kurumun kendi sayfasını aç (FTC bülteni okunmadı).
+- 2026-12-11 · dogrulayici · Avcının karşılaştırma ifadelerini ("up from very low", "final update", "instead of RELION") birincil metindeki resmî etiketle tek tek karşılaştır; yeni CVE'lerin sayısını yayıncının listesinden ver.
+- 2026-12-11 · yazar · Kaynakta adı geçmeyen kişiler için zamir kullanma; 02 cinsiyet vermiyorsa "the researcher reports…" yaz.
+- 2026-12-11 · bekci · Derecelendirme değişikliklerini özetlerken önceki değerin birincil metindeki tam niteliğini (önlem amaçlı mı, değerlendirme mi) kontrol et.
+- 2026-12-11 · cevirmen · Türkçe başlığı en başta karakter sayısıyla tasarla; "Ön Eğitim Çalışmasını" 76 karakter verdi, "Ön Eğitimini" ile 71'e indi.
 - 2026-12-10 · haber-avcisi · CISA haber sayfası 2 Aralık'tan beri boş; istismar edilen açıklar için doğrudan üretici PSIRT sayfaları (fortiguard.com, sec.cloudapps.cisco.com) birincil kaynak. PDF'e sayfa harcama (okunamıyor); hawley.senate.gov 403.
 - 2026-12-10 · dogrulayici · SEC 10-Q WebFetch'te ~85 bin karakterde kesiliyor; alıntıları efts.sec.gov tam ifade aramasıyla doğrula (önceki dosyada geçip geçmediğini de gösterir). GitHub changelog adresleri blog.github.com/changelog/... altında.
 - 2026-12-10 · yazar · 02'nin Notes bölümündeki kaynaksız bilgiyi makaleye taşıma; bir cümleye kaynak numarası koyarken o kaynağın o iddiayı taşıdığını kontrol et.
