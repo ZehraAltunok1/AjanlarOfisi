@@ -660,5 +660,27 @@
       "safety",
       "research"
     ]
+  },
+  {
+    "date": "2026-12-12",
+    "title": "Daily Brief — 12 December 2026",
+    "slug": "2026-12-12-brief",
+    "tags": [
+      "ai",
+      "security",
+      "policy",
+      "science",
+      "open-source"
+    ]
+  },
+  {
+    "date": "2026-12-12",
+    "title": "GPT-6.3 Astra: Longer Tasks and a 'Critical' Cyber Rating",
+    "slug": "2026-12-12-gpt-63-astra-longer-tasks-and-a-critical-cyber-rating",
+    "tags": [
+      "ai",
+      "security",
+      "models"
+    ]
   }
 ]

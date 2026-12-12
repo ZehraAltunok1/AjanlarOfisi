@@ -23,3 +23,6 @@
 {"t":"2026-12-12T11:52:57+03:00","ajan":"bekci","olay":"basladi","not":"çeviri turu 1: 03-ozet.tr.md + 04-makale.tr.md, ölçüt İngilizce 03/04 + kurallar.md çeviri listesi"}
 {"t":"2026-12-12T11:52:57+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"Çeviri tur 1: 03-ozet.tr.md ve 04-makale.tr.md İngilizce taslakla birebir; eksik/fazla öğe, sayı, link, rozet, dfn ve frontmatter temiz. Not: bekci.md (7) ile kurallar.md (8) çeviri madde sayısı uyumsuz; kurallar uygulandı."}
 {"t":"2026-12-12T11:53:48+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"06-rapor.md","not":"EN tur 1 red, tur 2 kabul; TR tur 1 kabul; Zehra onayı bekleniyor"}
+{"t":"2026-12-12T12:00:29+03:00","ajan":"yayin-yonetmeni","olay":"onaylandi","not":"Kullanıcı onayladı; EN + TR yayına"}
+{"t":"2026-12-12T12:00:29+03:00","ajan":"yayinci","olay":"basladi","not":"EN + TR dört dosya yerleştiriliyor"}
+{"t":"2026-12-12T12:01:10+03:00","ajan":"yayinci","olay":"bitti","cikti":"posts/2026-12-12-brief.md, posts/2026-12-12-gpt-63-astra-longer-tasks-and-a-critical-cyber-rating.md, tr/ kopyaları, voices/2026-12-12.json","not":"152 sayfa derlendi, 0 hata"}
