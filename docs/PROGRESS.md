@@ -1,5 +1,12 @@
 # İlerleme günlüğü
 
+## 2026-12-12 — Zehra + Claude
+- **Medya takımı kuruldu (ADR-015):** `takimlar/medya/` (takım, kurallar, defter), `icerik-uretici` ajanı, Bekçi'ye medya turu,
+  ofiste yeni masa. Kanallar: Substack bülteni, LinkedIn, X + Bluesky dizisi; EN + TR.
+- İlk paket 11 Aralık sayısı için: `takimlar/medya/kosu/2026-12-11/01-paket(.tr).md`, Bekçi tur 1 kabul.
+- **Sıradaki:** Zehra Vercel'de siteyi yayına alır, Substack/LinkedIn/X/Bluesky hesaplarını açar (`docs/MEDYA-ARASTIRMASI.md` §7);
+  adres gelince `{SITE}` yer tutucuları değişir. 12 Aralık sayısı onay bekliyor.
+
 ## 2026-12-11 — Zehra + Claude
 - 11 Aralık koşusu zamanlanmış görevle kendiliğinden tamamlandı (ön plan düzeltmesi işe yaradı); onay bekliyor.
 - **Medya tarafı araştırması** `docs/MEDYA-ARASTIRMASI.md`: kanal seçenekleri, yapay zekâ etiketi ve okur güveni, bülten platformları,
