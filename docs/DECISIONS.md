@@ -137,3 +137,16 @@
 - **Sonuç:** Ajan akışı değişmedi; her onaylı sayı push edilince site ve uygulama birlikte güncellenir.
   Bildirimler (aşama 2) için sunucu seçimi ve KVKK metni ayrıca karara bağlanacak.
 
+
+## ADR-015: Medya takımı ve İçerik Üreticisi (2026-12-12)
+- **Bağlam:** Zehra Noonwire'ı bir içerik markasına dönüştürmek, şirkete İçerik Üreticisi pozisyonu açmak istedi.
+  Araştırma `docs/MEDYA-ARASTIRMASI.md`; Zehra önerilen yolu seçti.
+- **Karar:**
+  - Yeni takım `takimlar/medya/`, yeni ajan `icerik-uretici` (Sonnet). Yalnızca **yayınlanmış** sayıdan, yeni bilgi eklemeden
+    paylaşım paketi hazırlar; Bekçi "medya turu" ile denetler (en fazla 2 red). Ajanlar paylaşmaz; Zehra kopyalayıp paylaşır.
+  - Aşama 1 kanalları: e-posta bülteni (Substack, EN ve TR iki ayrı yayın), LinkedIn, X + Bluesky (ortak dizi). İki dil.
+  - Tek satırlık yapay zekâ beyanı her parçada; sahte sunucu/klon ses yok. Hesaplar Noonwire adıyla, Zehra'nın adı görünmez.
+  - Akış: Zehra "onayla" → Yayıncı → aynı oturumda medya koşusu → `paylasima-hazir`.
+  - Ön koşul: site yayına alınır (Vercel, ADR-014). Adres belli olana dek linkler `{SITE}` yer tutucusuyla yazılır.
+- **Sonuç:** Anayasa değişmedi. Görsel kartlar (aşama 2) ve video/ses (aşama 3) ayrıca karara bağlanacak;
+  ölçüm için Zehra haftalık takipçi/abone sayılarını paylaşırsa ajan rapor eder.

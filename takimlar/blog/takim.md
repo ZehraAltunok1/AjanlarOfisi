@@ -34,6 +34,7 @@ girişimler ve büyük şirket hamleleri, açık kaynak.
 Koşu dosyaları her koşu sonunda sormadan commit'lenir (`chore(blog): daily run D`).
 Zehra **"onayla"** derse → **Yayıncı** alt ajanı çağrılır, build geçerse sormadan commit atılır
 (`content(blog): publish daily brief D`). Push yalnızca Zehra'nın onayıyla.
+Yayın commit'inden hemen sonra, aynı oturumda **medya koşusu** başlar (`takimlar/medya/takim.md`, ADR-015): İçerik Üreticisi paylaşım paketini hazırlar, Bekçi medya turu yapar.
 
 ---
 

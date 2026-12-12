@@ -1,0 +1,7 @@
+{"t":"2026-12-12T11:56:24+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"ilk medya koşusu: 11 Aralık sayısı için paylaşım paketi"}
+{"t":"2026-12-12T11:56:45+03:00","ajan":"icerik-uretici","olay":"basladi","not":"11 Aralık sayısı için paylaşım paketi (EN+TR)"}
+{"t":"2026-12-12T11:57:30+03:00","ajan":"icerik-uretici","olay":"bitti","cikti":"01-paket.md, 01-paket.tr.md","not":"3 kanal (bülten, LinkedIn, dizi) x 2 dil; dizi 5 gönderi"}
+{"t":"2026-12-12T11:57:47+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"icerik-uretici","kime":"bekci","not":"paylaşım paketi EN + TR, medya turu 1"}
+{"t":"2026-12-12T11:58:33+03:00","ajan":"bekci","olay":"basladi","not":"medya turu 1: 01-paket.md + 01-paket.tr.md, 8 madde kontrolü"}
+{"t":"2026-12-12T11:58:41+03:00","ajan":"bekci","olay":"kabul","cikti":"02-bekci.md","not":"medya turu 1: 8 maddenin tamamı geçti; dizi sınırları ve linkler doğru"}
+{"t":"2026-12-12T11:58:56+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"01-paket.md","not":"medya turu 1 kabul; paket Zehra'nın paylaşımına hazır"}

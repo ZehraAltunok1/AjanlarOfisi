@@ -13,8 +13,8 @@ Olay kaydı: aynı klasörde `olaylar.jsonl` — her satır bir JSON nesnesi:
 | Alan | Zorunlu | Değerler |
 |---|---|---|
 | `t` | ✅ | ISO 8601, Europe/Istanbul |
-| `ajan` | ✅ | `yayin-yonetmeni`, `haber-avcisi`, `dogrulayici`, `yazar`, `bekci`, `cevirmen`, `yayinci` |
-| `olay` | ✅ | `basladi`, `bitti`, `teslim`, `kabul`, `red`, `takildi`, `onay-bekliyor`, `yayinlandi` |
+| `ajan` | ✅ | `yayin-yonetmeni`, `haber-avcisi`, `dogrulayici`, `yazar`, `bekci`, `cevirmen`, `yayinci`, `icerik-uretici` |
+| `olay` | ✅ | `basladi`, `bitti`, `teslim`, `kabul`, `red`, `takildi`, `onay-bekliyor`, `onaylandi`, `yayinlandi` |
 | `cikti` | — | üretilen dosyanın adı |
 | `kimden` / `kime` | — | `teslim` olaylarında |
 | `not` | — | kısa açıklama (≤ 120 karakter) |
@@ -34,3 +34,5 @@ Koşu dosyaları (sırayla):
 ```json
 {"sonKosu":"2026-11-24","durum":"onay-bekliyor","bekciTur":1,"ozet":"03-ozet.md","makale":"04-makale.md"}
 ```
+
+Medya takımı (`takimlar/medya/kosu/D/`): `01-paket.md` + `01-paket.tr.md` (icerik-uretici), `02-bekci.md` (bekci, medya turları).

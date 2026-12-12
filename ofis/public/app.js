@@ -15,6 +15,7 @@ const DESKS = {
   bekci: { label: 'Bekçi', short: 'Kurallara göre denetler (Haiku), çeviriyi de', x: 770, y: 385 },
   cevirmen: { label: 'Çevirmen', short: 'Kabul edilen yazıları Türkçeye çevirir', x: 760, y: 530 },
   yayinci: { label: 'Yayıncı', short: 'Onaylı yazıları gazeteye dizer', x: 560, y: 520 },
+  'icerik-uretici': { label: 'İçerik Üreticisi', short: 'Yayınlanan sayıdan bülten, LinkedIn ve dizi paketi hazırlar', x: 130, y: 530 },
   zehra: { label: 'Zehra · Patron', short: 'Yayın onayı burada verilir', x: 840, y: 225 },
 };
 // Who sits where in the night hall: [character, chair style] (see sprites.js).
@@ -26,6 +27,7 @@ const CAST = {
   bekci: ['witch', 'witch'],
   cevirmen: ['frog', 'frog'],
   yayinci: ['mouse', 'cat'],
+  'icerik-uretici': ['mouse', 'owl'],
   zehra: ['boss', 'witch'],
 };
 // Extras: people who stand in the office but have no job in the run (no events, not clickable).
@@ -43,7 +45,7 @@ function drawFigurant(svg, f) {
   text(g, f.x, f.y + 52, f.label.toUpperCase(), { 'text-anchor': 'middle', fill: '#cdbf9f', 'font-size': 8, class: 'wall-text' });
 }
 
-const ORDER = ['haber-avcisi', 'dogrulayici', 'yazar', 'bekci', 'cevirmen', 'zehra', 'yayinci'];
+const ORDER = ['haber-avcisi', 'dogrulayici', 'yazar', 'bekci', 'cevirmen', 'zehra', 'yayinci', 'icerik-uretici'];
 
 const STATUS = {
   uyuyor: { label: 'uyuyor', color: 'var(--s-uyuyor)' },
@@ -55,7 +57,7 @@ const STATUS = {
 };
 const EVENT_TR = {
   basladi: 'başladı', bitti: 'bitirdi', teslim: 'teslim', kabul: 'kabul', red: 'red',
-  takildi: 'takıldı', 'onay-bekliyor': 'onay bekliyor', yayinlandi: 'yayınlandı',
+  takildi: 'takıldı', 'onay-bekliyor': 'onay bekliyor', onaylandi: 'onaylandı', yayinlandi: 'yayınlandı',
 };
 const EVENT_COLOR = {
   basladi: 'var(--s-calisiyor)', bitti: 'var(--s-bitti)', teslim: 'var(--ink-soft)', kabul: 'var(--s-bitti)',
@@ -557,7 +559,7 @@ async function loadRun() {
 function fillSelectors() {
   const teamSel = $('#team');
   teamSel.innerHTML = '';
-  for (const t of app.state.teams) teamSel.add(new Option(t.name === 'blog' ? 'Blog · Noonwire' : t.name, t.name));
+  for (const t of app.state.teams) teamSel.add(new Option(({ blog: 'Blog · Noonwire', medya: 'Medya · Paylaşım' })[t.name] ?? t.name, t.name));
   teamSel.value = app.team;
   const runSel = $('#run');
   runSel.innerHTML = '';

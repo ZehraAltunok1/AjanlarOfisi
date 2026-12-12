@@ -98,6 +98,18 @@ Bülten metni zaten var (Daily Brief); bu kanal **en az ek emekle en sadık okur
 4. Site önce yayına alınsın mı? (öneri: evet, aşama 0)
 5. Video/sesli içerikte ses: senin sesin mi, beyanlı sentetik ses mi, hiç mi? (aşama 3'e kadar beklenebilir)
 
+**Karar (2026-12-12):** Zehra önerilen yolu seçti → ADR-015. Bülten için Substack seçildi: abone sınırı yok ve iki dil için
+iki ayrı yayın ücretsiz açılabiliyor (beehiiv'in ücretsiz katmanı tek yayına izin veriyor).
+
+## 7. Zehra'nın kurulum listesi (ajanlar hesap açamaz, giriş yapamaz)
+1. **Site (Vercel):** vercel.com'a GitHub ile gir → "Add New Project" → `AjanlarOfisi` deposunu seç → **Root Directory: `blog`**
+   (çerçeve ve derleme ayarları `blog/vercel.json`'dan gelir) → Deploy. Çıkan adresi (ör. `noonwire.vercel.app`) bana söyle;
+   paketlerdeki `{SITE}` yer tutucusunu o adresle değiştireceğim. Kendi alan adı istersen sonra eklenir.
+2. **Substack:** Noonwire adıyla iki yayın: İngilizce ve Türkçe. Profilde kişisel adın yerine "Noonwire" kullan.
+3. **LinkedIn:** kişisel profilinden bir **Noonwire sayfası** (Company Page) aç; gönderiler sayfa adına paylaşılır.
+4. **X ve Bluesky:** `noonwire` benzeri bir kullanıcı adıyla hesaplar; biyografide tek satırlık beyan ve site linki.
+5. Her gün: Zehra "onayla" → yayın → paylaşım paketi `takimlar/medya/kosu/D/01-paket(.tr).md` → kopyala, paylaş → bana "paylaştım" de.
+
 ## Kaynaklar
 - YouTube — Disclosing use of altered or synthetic content: https://support.google.com/youtube/answer/14328491
 - YouTube Blog — Improving AI labels for viewers and creators (Mayıs 2026): https://blog.youtube/news-and-events/improving-ai-labels-viewers-creators/
