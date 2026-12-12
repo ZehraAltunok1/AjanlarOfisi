@@ -1,0 +1,25 @@
+{"t":"2026-12-12T11:38:16+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"zamanlanmış koşu (açılışta)"}
+{"t":"2026-12-12T11:38:33+03:00","ajan":"haber-avcisi","olay":"basladi","not":"kaynaklar.md + HN/Lobsters/TechCrunch taranacak, tavan 30 sayfa"}
+{"t":"2026-12-12T11:41:53+03:00","ajan":"haber-avcisi","olay":"bitti","cikti":"01-haberler.md","not":"15 aday, 26 sayfa + 3 arama"}
+{"t":"2026-12-12T11:42:02+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"haber-avcisi","kime":"dogrulayici","not":"15 aday"}
+{"t":"2026-12-12T11:42:21+03:00","ajan":"dogrulayici","olay":"basladi","not":"15 aday kontrol edilecek"}
+{"t":"2026-12-12T11:45:19+03:00","ajan":"dogrulayici","olay":"bitti","cikti":"02-dogrulanmis.md","not":"11 ✅, 3 🟡, 1 ⛔; Deep Dive: GPT-6.3 Astra"}
+{"t":"2026-12-12T11:45:27+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"dogrulayici","kime":"yazar","not":"11 ✅ / 3 🟡 / 1 ⛔"}
+{"t":"2026-12-12T11:46:10+03:00","ajan":"yazar","olay":"basladi","not":"02-dogrulanmis.md okundu; brief + Deep Dive (GPT-6.3 Astra) yazılacak"}
+{"t":"2026-12-12T11:47:14+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md, 04-makale.md","not":"brief 7 madde; makale 768 kelime, motif press, dfn 4+2"}
+{"t":"2026-12-12T11:47:26+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"brief 7 madde + makale"}
+{"t":"2026-12-12T11:48:22+03:00","ajan":"bekci","olay":"basladi","not":"03-ozet.md + 04-makale.md, İngilizce 1. tur"}
+{"t":"2026-12-12T11:48:40+03:00","ajan":"bekci","olay":"red","not":"04-makale.md: 02-dışı nedensel iddia (\"Two numbers ... help explain the cybersecurity rating\"); cümle kaldırılmalı/sınırlanmalı. Diğer kontroller temiz."}
+{"t":"2026-12-12T11:48:46+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"yazar","not":"İngilizce tur 1 red: 02-dışı nedensel cümle"}
+{"t":"2026-12-12T11:48:50+03:00","ajan":"yazar","olay":"basladi","not":"düzeltme turu 1: 04-makale.md, bekçi madde 3"}
+{"t":"2026-12-12T11:48:57+03:00","ajan":"yazar","olay":"bitti","cikti":"04-makale.md","not":"bekçi madde 3 düzeltildi + 3 isteğe bağlı not; makale 746 kelime"}
+{"t":"2026-12-12T11:49:08+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"düzeltilmiş makale, İngilizce tur 2"}
+{"t":"2026-12-12T11:49:26+03:00","ajan":"bekci","olay":"basladi","not":"Round 2: 04-makale.md red gerekçesi (kontrol 3) ve Round 1 notları; ölçüt 02 + kurallar"}
+{"t":"2026-12-12T11:49:56+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"Round 2: red gerekçesi giderildi; 9 madde temiz; notlar: jailbreak kategorisi (opsiyonel), bekci.md 8 vs kurallar 9 madde uyumsuzluğu"}
+{"t":"2026-12-12T11:50:09+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"cevirmen","not":"İngilizce tur 2 kabul"}
+{"t":"2026-12-12T11:50:20+03:00","ajan":"cevirmen","olay":"basladi","not":"03-ozet.md + 04-makale.md Türkçeye çevrilecek (İngilizce tur 2 kabul)"}
+{"t":"2026-12-12T11:51:43+03:00","ajan":"cevirmen","olay":"bitti","cikti":"03-ozet.tr.md, 04-makale.tr.md","not":"brief 7 madde; makale 648 kelime (EN 746); dfn 2+4, URL ve rozetler aynı"}
+{"t":"2026-12-12T11:51:55+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"cevirmen","kime":"bekci","not":"çeviri turu 1"}
+{"t":"2026-12-12T11:52:57+03:00","ajan":"bekci","olay":"basladi","not":"çeviri turu 1: 03-ozet.tr.md + 04-makale.tr.md, ölçüt İngilizce 03/04 + kurallar.md çeviri listesi"}
+{"t":"2026-12-12T11:52:57+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"Çeviri tur 1: 03-ozet.tr.md ve 04-makale.tr.md İngilizce taslakla birebir; eksik/fazla öğe, sayı, link, rozet, dfn ve frontmatter temiz. Not: bekci.md (7) ile kurallar.md (8) çeviri madde sayısı uyumsuz; kurallar uygulandı."}
+{"t":"2026-12-12T11:53:48+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"06-rapor.md","not":"EN tur 1 red, tur 2 kabul; TR tur 1 kabul; Zehra onayı bekleniyor"}

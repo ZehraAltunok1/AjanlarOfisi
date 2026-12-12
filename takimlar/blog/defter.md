@@ -5,6 +5,11 @@
 > Kural önerileri ayrı başlık altında; Zehra onaylarsa `kurallar.md`'ye taşınır.
 
 ## Dersler
+- 2026-12-12 · haber-avcisi · Anthropic ve OpenAI haber liste sayfaları amiral model duyurusunu ve sistem kartını doğrudan verdi; HN + Lobsters ile birlikte ilk 5 sayfada adayların çoğu çıktı.
+- 2026-12-12 · dogrulayici · congress.gov 403 verince temsilcinin sitesindeki tasarı PDF'i işe yaradı, ama numarasız taslaktır; avcının özet kelimeleri ("logging", "maintenance mode") tırnağa girmeden birincil metinde aranmalı.
+- 2026-12-12 · yazar · 02'deki sayıları birbirine ya da bir derecelendirmeye bağlayan nedensel cümle ("help explain") kurma; 02 yalnızca listeliyorsa yalnızca listele.
+- 2026-12-12 · bekci · Düzeltme önerisi yazarken de nedensel ya da sınıflandırıcı ima bırakma; kaynağın söylediğini aynen öner.
+- 2026-12-12 · cevirmen · Tutar ve ondalık biçimini (dolar/$, virgül/nokta) baştan önceki TR dosyalarına bakarak belirle.
 - 2026-12-11 · haber-avcisi · HN + Lobsters + TechCrunch ana sayfası bugün adayların neredeyse tamamını çıkardı; rakam doğrulaması için arama özeti yerine kurumun kendi sayfasını aç (FTC bülteni okunmadı).
 - 2026-12-11 · dogrulayici · Avcının karşılaştırma ifadelerini ("up from very low", "final update", "instead of RELION") birincil metindeki resmî etiketle tek tek karşılaştır; yeni CVE'lerin sayısını yayıncının listesinden ver.
 - 2026-12-11 · yazar · Kaynakta adı geçmeyen kişiler için zamir kullanma; 02 cinsiyet vermiyorsa "the researcher reports…" yaz.
@@ -50,6 +55,7 @@
 - 2026-11-24 · bekci · Tur 1 redlerinin hepsi "02 dışı iddia" maddesindendi; en çok değer katan kontrol bu.
 
 ## Kural önerileri
+- 2026-12-12 · bekci · `bekci.md` kontrol listesi madde sayıları `kurallar.md` ile eşitlensin (İngilizce 8→9, çeviri 7→8; eksik olan `<dfn>` maddesi).
 - 2026-12-08 · haber-avcisi · `kaynaklar.md`'de Lobsters "Toplayıcılar"dan "1. Önce bunlar"a, HN'nin yanına taşınsın; birincil kaynağı olmayan TechCrunch adayları önem sırasında aşağı alınsın.
 - 2026-12-08 · dogrulayici · Doğrulayıcı yayıncı sınırını 02'nin başında açıkça hesaplasın; yalnızca tek yayıncıya dayanan 🟡 maddeleri listelesin.
 - 2026-12-08 · yazar · Yayıncı sınırı yalnızca o yayıncıya dayanan maddelerle değil, linkinin geçtiği bütün maddelerle sayılsın (kural metninde açık değil).
