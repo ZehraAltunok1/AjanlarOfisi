@@ -4,6 +4,8 @@
 > Biçim: `- YYYY-MM-DD · <ajan> · <ders>`
 
 ## Dersler
+- 2026-12-12 · icerik-uretici · Dizide son gönderiyi (link + beyan) en başta sabitle, diğer gönderileri 280'e göre ayrı bütçele.
+- 2026-12-12 · bekci · Hook ve giriş cümlelerindeki satıcı iddiaları gövdedeki atıfla ("OpenAI says") birebir yazılmalı.
 - 2026-12-11 · icerik-uretici · Dizi gönderilerini yazmadan önce link (23) ve beyan satırı (EN 79 / TR 80) payını bütçeden düş; çok iddialı gönderilerde ve son gönderide sınır kolay aşılıyor.
 
 ## Kural önerileri
