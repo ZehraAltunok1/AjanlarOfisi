@@ -21,3 +21,6 @@
 {"t":"2026-12-14T20:56:26+03:00","ajan":"bekci","olay":"basladi","not":"Çeviri tur 1: 03-ozet.tr.md + 04-makale.tr.md, İngilizce taslak (kabul edilmiş tur 2) ölçüt"}
 {"t":"2026-12-14T20:56:26+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"Çeviri tur 1: anlam kayması yok; parantez alan-adı karşılığı ekleme sayılmadı; notlar: makalesinde, birkaç saat içinde, ondalık biçimi"}
 {"t":"2026-12-14T20:57:01+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"06-rapor.md","not":"EN: brief tur 1, makale tur 2 kabul; TR çeviri turu 1 kabul"}
+{"t":"2026-12-14T23:56:57+03:00","ajan":"yayin-yonetmeni","olay":"onaylandi","cikti":"06-rapor.md","not":"Zehra onayladı"}
+{"t":"2026-12-14T23:56:57+03:00","ajan":"yayinci","olay":"basladi","kimden":"yayin-yonetmeni","not":"Onaylı taslaklar yerleştiriliyor"}
+{"t":"2026-12-14T23:58:25+03:00","ajan":"yayinci","olay":"bitti","cikti":"posts/2026-12-14-brief.md, posts/2026-12-14-nemesiis-a-critical-net-flaw-attacks-and-a-confusing-name.md, tr/ kopyaları, voices/2026-12-14.json","not":"162 sayfa derlendi, 0 hata"}

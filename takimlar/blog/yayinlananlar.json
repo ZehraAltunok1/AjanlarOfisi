@@ -682,5 +682,27 @@
       "security",
       "models"
     ]
+  },
+  {
+    "date": "2026-12-14",
+    "title": "Daily Brief — 14 December 2026",
+    "slug": "2026-12-14-brief",
+    "tags": [
+      "security",
+      "ai",
+      "cloud",
+      "chips",
+      "cryptography"
+    ]
+  },
+  {
+    "date": "2026-12-14",
+    "title": "NemesIIS: A Critical .NET Flaw, Attacks and a Confusing Name",
+    "slug": "2026-12-14-nemesiis-a-critical-net-flaw-attacks-and-a-confusing-name",
+    "tags": [
+      "security",
+      "microsoft",
+      "government"
+    ]
   }
 ]
