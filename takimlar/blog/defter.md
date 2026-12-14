@@ -5,6 +5,12 @@
 > Kural önerileri ayrı başlık altında; Zehra onaylarsa `kurallar.md`'ye taşınır.
 
 ## Dersler
+- 2026-12-14 · haber-avcisi · Google ürün duyurularının birincil kaynağı için blog.google ile sınırlı arama liste sayfalarından ucuz; DeepMind/Google liste sayfaları tarih göstermiyor, tekil sayfa gerekiyor.
+- 2026-12-14 · yazar · Kurum adlarını ve bağlamı 02 nasıl veriyorsa öyle yaz; kaynak "can also use" diyorsa "are exposed / rely on" kapsamına genişletme.
+- 2026-12-14 · bekci · Kapsam cümlelerini (kim etkileniyor) 02'deki fiille birebir karşılaştır; genişletilmiş kapsam yeni iddiadır.
+- 2026-12-14 · cevirmen · Tek dosyada ondalık ayracı tutarlı olsun; uzun brief summary yazarken fiilleri baştan kısalt (Türkçe 160 sınırına dayanıyor).
+- 2026-12-14 · dogrulayici · MSRC API ve CISA KEV JSON (cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) ürün adını verir: "NemesIIS" IIS değil .NET Framework çıktı; aynı haftanın ayrı IIS CVE'si (2026-105519) kaynaklardaki çelişkiyi açıkladı. Takma adı ürün adı sanma.
+- 2026-12-14 · dogrulayici · CISA KEV JSON (cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) ve MSRC API ürün adını verir: "NemesIIS" IIS değil .NET Framework çıktı, aynı haftanın ayrı IIS CVE'si (105519) karışıklığı açıkladı. Takma adı ürün sanma.
 - 2026-12-12 · haber-avcisi · Anthropic ve OpenAI haber liste sayfaları amiral model duyurusunu ve sistem kartını doğrudan verdi; HN + Lobsters ile birlikte ilk 5 sayfada adayların çoğu çıktı.
 - 2026-12-12 · dogrulayici · congress.gov 403 verince temsilcinin sitesindeki tasarı PDF'i işe yaradı, ama numarasız taslaktır; avcının özet kelimeleri ("logging", "maintenance mode") tırnağa girmeden birincil metinde aranmalı.
 - 2026-12-12 · yazar · 02'deki sayıları birbirine ya da bir derecelendirmeye bağlayan nedensel cümle ("help explain") kurma; 02 yalnızca listeliyorsa yalnızca listele.

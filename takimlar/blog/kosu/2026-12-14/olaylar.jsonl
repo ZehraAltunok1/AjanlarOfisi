@@ -1,0 +1,23 @@
+{"t":"2026-12-14T20:37:37+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"elle başlatılan koşu (zamanlanmış görev klasör hatasıyla atlandı)"}
+{"t":"2026-12-14T20:37:45+03:00","ajan":"haber-avcisi","olay":"basladi","not":"TechCrunch, HN, Lobsters + birincil kaynaklar taranacak (48 saat pencere)"}
+{"t":"2026-12-14T20:40:50+03:00","ajan":"haber-avcisi","olay":"bitti","cikti":"01-haberler.md","not":"14 aday, 28 sayfa okundu (saat Yönetmence düzeltildi)"}
+{"t":"2026-12-14T20:40:55+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"haber-avcisi","kime":"dogrulayici","not":"14 aday + doğrulayıcı notları"}
+{"t":"2026-12-14T20:41:17+03:00","ajan":"dogrulayici","olay":"basladi","not":"14 aday kontrol edilecek"}
+{"t":"2026-12-14T20:46:25+03:00","ajan":"dogrulayici","olay":"bitti","cikti":"02-dogrulanmis.md","not":"✅10 🟡3 ⛔1; DD: NemesIIS (.NET, IIS değil)"}
+{"t":"2026-12-14T20:46:56+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"dogrulayici","kime":"yazar","not":"10 ✅ / 3 🟡 / 1 ⛔ + 11 maddelik düzeltme listesi"}
+{"t":"2026-12-14T20:47:15+03:00","ajan":"yazar","olay":"basladi","not":"02-dogrulanmis.md okunuyor; brief + Deep Dive (NemesIIS)"}
+{"t":"2026-12-14T20:49:18+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md, 04-makale.md","not":"brief 7 madde (842 kelime); makale 897 kelime, motif lock"}
+{"t":"2026-12-14T20:49:42+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"brief 7 madde + Deep Dive, İngilizce tur 1"}
+{"t":"2026-12-14T20:51:08+03:00","ajan":"bekci","olay":"basladi","not":"İngilizce tur 1: 03-ozet.md + 04-makale.md denetimi"}
+{"t":"2026-12-14T20:51:26+03:00","ajan":"bekci","olay":"red","cikti":"05-bekci.md","not":"İngilizce tur 1: makale 'Where the flaw sits' ve 'Who it affects' bölümlerinde 02 dışı kapsam iddiası (third-party 'can also use' -> 'exposed/rely on'); brief 1/5/6 3 cümleyi aşıyor (not)"}
+{"t":"2026-12-14T20:51:41+03:00","ajan":"yazar","olay":"basladi","not":"düzeltme turu"}
+{"t":"2026-12-14T20:51:50+03:00","ajan":"yazar","olay":"bitti","cikti":"04-makale.md","not":"düzeltme turu: 2 kapsam cümlesi 02 ile hizalandı"}
+{"t":"2026-12-14T20:52:03+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"düzeltilmiş makale, İngilizce tur 2"}
+{"t":"2026-12-14T20:52:16+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"İngilizce tur 2: önceki iki kapsam redi düzeltildi; yeni ihlal yok"}
+{"t":"2026-12-14T20:52:27+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"cevirmen","not":"İngilizce tur 2 kabul; çeviriye"}
+{"t":"2026-12-14T20:53:00+03:00","ajan":"cevirmen","olay":"basladi","not":"03-ozet.md ve 04-makale.md Türkçeye çevriliyor"}
+{"t":"2026-12-14T20:55:03+03:00","ajan":"cevirmen","olay":"bitti","cikti":"03-ozet.tr.md, 04-makale.tr.md","not":"brief 7 madde; makale 869 kelime (TR), summary 160/159 karakter"}
+{"t":"2026-12-14T20:55:23+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"cevirmen","kime":"bekci","not":"Türkçe brief + makale, çeviri turu 1"}
+{"t":"2026-12-14T20:56:26+03:00","ajan":"bekci","olay":"basladi","not":"Çeviri tur 1: 03-ozet.tr.md + 04-makale.tr.md, İngilizce taslak (kabul edilmiş tur 2) ölçüt"}
+{"t":"2026-12-14T20:56:26+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"Çeviri tur 1: anlam kayması yok; parantez alan-adı karşılığı ekleme sayılmadı; notlar: makalesinde, birkaç saat içinde, ondalık biçimi"}
+{"t":"2026-12-14T20:57:01+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"06-rapor.md","not":"EN: brief tur 1, makale tur 2 kabul; TR çeviri turu 1 kabul"}
