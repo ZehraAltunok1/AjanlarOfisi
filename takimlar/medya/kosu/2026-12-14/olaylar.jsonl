@@ -1,0 +1,7 @@
+{"t":"2026-12-14T23:58:31+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"Medya koşusu: 2026-12-14 yayınından paylaşım paketi"}
+{"t":"2026-12-14T23:59:10+03:00","ajan":"icerik-uretici","olay":"basladi","not":"14 Aralık paketi (EN+TR) hazırlanıyor"}
+{"t":"2026-12-14T23:59:50+03:00","ajan":"icerik-uretici","olay":"bitti","cikti":"01-paket.md, 01-paket.tr.md","not":"3 kanal (Newsletter, LinkedIn, Thread); dizi 5 gönderi; en uzun gönderi EN 258 / TR 260 karakter"}
+{"t":"2026-12-14T23:59:45+03:00","ajan":"icerik-uretici","olay":"teslim","kime":"bekci","cikti":"01-paket.md, 01-paket.tr.md"}
+{"t":"2026-12-15T00:01:03+03:00","ajan":"bekci","olay":"basladi","not":"Medya tur 1: 14 Aralık paketi (EN+TR) yayınlanmış yazılarla karşılaştırma"}
+{"t":"2026-12-15T00:01:15+03:00","ajan":"bekci","olay":"kabul","cikti":"02-bekci.md","not":"Medya tur 1: 8 madde kabul; konu EN 43/TR 45, LinkedIn 1030/1031, dizi max 260 (TR 2/5); öneri: DeepSeek ve US gov hook'larına atıf/temkin (zorunlu değil)"}
+{"t":"2026-12-15T00:01:25+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"01-paket.md","not":"Bekçi tur 1 kabul; paylaşım Zehra'da"}
