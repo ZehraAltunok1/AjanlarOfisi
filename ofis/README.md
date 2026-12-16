@@ -17,7 +17,7 @@ Sonra tarayıcıda: http://127.0.0.1:4400
 |---|---|
 | Masalar | Her ajan sandalyesinde oturan bir karakter: Yayın Yönetmeni = yavru ejderha, Haber Avcısı = kedi, Doğrulayıcı = baykuş, Yazar = küçük büyücü, Bekçi = cadı, Çevirmen = kurbağa, Yayıncı = fare (`CAST`, `app.js`; çizimler `sprites.js`). Masadaki kristal küre durum lambasıdır (uyuyor / çalışıyor / bitti / red / onay bekliyor / takıldı); çalışırken karakter kıpırdar ve büyü kitabı parlar, iş bitince karakter gülümser. Konuşma balonu son notu gösterir |
 | Patron kürsüsü | Zehra'nın masası, perdeli kürsüde — taslaklar onay beklerken küresi mavi yanar |
-| Figüran | Enes Ercan — Patron kürsüsünde Zehra'nın yanında durur; koşuda görevi yok (`FIGURANTS`, `app.js`) |
+| Figüran | Şimdilik yok (`FIGURANTS` boş, `app.js`; Enes Ercan geçici olarak çıkarıldı, sonra geri eklenecek) |
 | Durum panosu | Koşu tarihi, takım durumu, olay ve dosya sayısı |
 | Baskı makinesi | Sayı yayınlanınca çıktısı görünür |
 | ▶ Tekrar oynat | Günün olaylarını sırayla canlandırır |

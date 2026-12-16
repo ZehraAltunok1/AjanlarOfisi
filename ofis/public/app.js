@@ -31,9 +31,9 @@ const CAST = {
   zehra: ['boss', 'witch'],
 };
 // Extras: people who stand in the office but have no job in the run (no events, not clickable).
-const FIGURANTS = [
-  { id: 'enes-ercan', label: 'Enes Ercan', note: 'figüran · Zehra\'nın yanında', x: 736, y: 186, who: 'guest' },
-];
+// Removed for now at Zehra's request (2026-12-16); to bring back, restore:
+// { id: 'enes-ercan', label: 'Enes Ercan', note: 'figüran · Zehra\'nın yanında', x: 736, y: 186, who: 'guest' },
+const FIGURANTS = [];
 
 function drawFigurant(svg, f) {
   const g = el('g', { class: 'figurant', id: `fig-${f.id}` }, svg);
