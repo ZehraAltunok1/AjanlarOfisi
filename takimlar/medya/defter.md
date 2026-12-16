@@ -4,6 +4,8 @@
 > Biçim: `- YYYY-MM-DD · <ajan> · <ders>`
 
 ## Dersler
+- 2026-12-16 · icerik-uretici · "Our take" gönderisinde satıcı rakamlarının sahibini (Google'ın beyanı / Nvidia'nın blogu) açıkça yaz; yorum ile atıf karışmasın.
+- 2026-12-16 · bekci · Bülten konu satırı da hook sayılır: yayındaki temkin ("now believes") konu satırında "says"e indirgenmemeli.
 - 2026-12-14 · icerik-uretici · Çok iddialı dizi gönderilerinde önce atfı ("According to TechCrunch") sabitle, kalan bütçeyi sonra dağıt; atıf kısalırsa 🟡 temkini kaybolur.
 - 2026-12-14 · bekci · Bülten giriş cümlesi de hook sayılır: yayındaki "reportedly" / "DeepSeek says" temkini giriş özetinde de korunmalı.
 - 2026-12-12 · icerik-uretici · Dizide son gönderiyi (link + beyan) en başta sabitle, diğer gönderileri 280'e göre ayrı bütçele.

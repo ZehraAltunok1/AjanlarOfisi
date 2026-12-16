@@ -1,0 +1,7 @@
+{"t":"2026-12-16T15:50:58+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"16 Aralık sayısı için paylaşım paketi"}
+{"t":"2026-12-16T15:51:14+03:00","ajan":"icerik-uretici","olay":"basladi","not":"16 Aralık paketi (EN+TR) hazırlanıyor"}
+{"t":"2026-12-16T15:52:05+03:00","ajan":"icerik-uretici","olay":"bitti","cikti":"01-paket.md, 01-paket.tr.md","not":"3 kanal x 2 dil; dizi 5 gönderi (EN/TR); en uzun gönderi 235/258 karakter"}
+{"t":"2026-12-16T15:52:27+03:00","ajan":"icerik-uretici","olay":"teslim","kime":"bekci","cikti":"01-paket.md, 01-paket.tr.md"}
+{"t":"2026-12-16T15:53:41+03:00","ajan":"bekci","olay":"basladi","not":"Medya tur 1 denetimi (EN+TR paket)"}
+{"t":"2026-12-16T15:53:41+03:00","ajan":"bekci","olay":"kabul","cikti":"02-bekci.md","not":"Medya tur 1: 8 madde OK; hook temkini icin subject onerisi (not, red degil)"}
+{"t":"2026-12-16T15:54:04+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"01-paket.md","not":"Bekçi tur 1 kabul; paylaşım Zehra'da"}
