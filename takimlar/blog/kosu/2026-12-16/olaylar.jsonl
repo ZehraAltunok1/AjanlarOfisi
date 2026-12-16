@@ -23,3 +23,6 @@
 {"t":"2026-12-16T14:16:34+03:00","ajan":"bekci","olay":"basladi","not":"çeviri tur 2: 03-ozet.tr.md (F5 atfı) + 04-makale.tr.md yeniden denetim"}
 {"t":"2026-12-16T14:16:43+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"çeviri tur 2 kabul: F5 atfı düzeltilmiş, diğer maddeler tur 1 ile aynı"}
 {"t":"2026-12-16T14:17:30+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"06-rapor.md","not":"EN tur 1 kabul, TR çeviri tur 2 kabul; Zehra'nın onayı bekleniyor"}
+{"t":"2026-12-16T15:50:13+03:00","ajan":"yayin-yonetmeni","olay":"onaylandi","cikti":"06-rapor.md","not":"Zehra onayladı; EN + TR yayına"}
+{"t":"2026-12-16T15:50:13+03:00","ajan":"yayinci","olay":"basladi","kimden":"yayin-yonetmeni","not":"EN + TR dört dosya yerleştiriliyor"}
+{"t":"2026-12-16T15:50:57+03:00","ajan":"yayinci","olay":"bitti","cikti":"posts/2026-12-16-brief.md, posts/2026-12-16-decision-models-arrive-scores-instead-of-sentences.md, tr/ kopyaları, voices/2026-12-16.json","not":"170 sayfa derlendi, 0 hata"}

@@ -704,5 +704,27 @@
       "microsoft",
       "government"
     ]
+  },
+  {
+    "date": "2026-12-16",
+    "title": "Daily Brief — 16 December 2026",
+    "slug": "2026-12-16-brief",
+    "tags": [
+      "security",
+      "ai",
+      "policy",
+      "automotive",
+      "open-source"
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "title": "Decision Models Arrive: Scores Instead of Sentences",
+    "slug": "2026-12-16-decision-models-arrive-scores-instead-of-sentences",
+    "tags": [
+      "ai",
+      "models",
+      "open-source"
+    ]
   }
 ]
