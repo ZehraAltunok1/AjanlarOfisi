@@ -1,0 +1,25 @@
+{"t":"2026-12-16T13:57:38+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"zamanlanmış koşu (açılışta)"}
+{"t":"2026-12-16T13:58:01+03:00","ajan":"haber-avcisi","olay":"basladi","not":"~48 saatlik pencere (15 Aralık koşusu yok), en fazla 30 sayfa"}
+{"t":"2026-12-16T14:01:57+03:00","ajan":"haber-avcisi","olay":"bitti","cikti":"01-haberler.md","not":"15 aday + 5 yedek, 24 sayfa, şüpheli talimat yok"}
+{"t":"2026-12-16T14:02:25+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"haber-avcisi","kime":"dogrulayici","not":"15 aday + 5 yedek"}
+{"t":"2026-12-16T14:02:49+03:00","ajan":"dogrulayici","olay":"basladi","not":"15 aday + 5 yedek kontrol edilecek"}
+{"t":"2026-12-16T14:06:32+03:00","ajan":"dogrulayici","olay":"bitti","cikti":"02-dogrulanmis.md","not":"✅15 🟡0 ⛔0 (3 maddede 🟡 alt iddia); Deep Dive: decision models; şüpheli talimat yok"}
+{"t":"2026-12-16T14:06:58+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"dogrulayici","kime":"yazar","not":"15 ✅ / 0 🟡 / 0 ⛔; Deep Dive: decision models"}
+{"t":"2026-12-16T14:07:19+03:00","ajan":"yazar","olay":"basladi","not":"02-dogrulanmis.md (15 ✅) → brief + Deep Dive: decision models"}
+{"t":"2026-12-16T14:09:25+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md, 04-makale.md","not":"brief 7 madde; makale 925 kelime, 3 kaynak, motif press, 2 dfn"}
+{"t":"2026-12-16T14:09:43+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"brief 7 madde + Deep Dive (tur 1)"}
+{"t":"2026-12-16T14:11:13+03:00","ajan":"bekci","olay":"basladi","not":"1. tur: 03-ozet.md + 04-makale.md, ölçüt 02 + ANAYASA + kurallar"}
+{"t":"2026-12-16T14:11:27+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"1. tur kabul: 9 kontrol maddesi temiz; notlar: 2 atıf düzeltmesi, jargon, bekci.md 8 vs kurallar 9"}
+{"t":"2026-12-16T14:11:38+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"cevirmen","not":"İngilizce tur 1 kabul"}
+{"t":"2026-12-16T14:12:01+03:00","ajan":"cevirmen","olay":"basladi","not":"İngilizce tur 1 kabul → 03-ozet.tr.md + 04-makale.tr.md"}
+{"t":"2026-12-16T14:14:19+03:00","ajan":"cevirmen","olay":"bitti","cikti":"03-ozet.tr.md, 04-makale.tr.md","not":"brief 7 madde; makale ~815 kelime (EN ~961), 2 dfn, linkler aynı (8/3)"}
+{"t":"2026-12-16T14:14:32+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"cevirmen","kime":"bekci","not":"Türkçe taslaklar, çeviri turu 1"}
+{"t":"2026-12-16T14:15:46+03:00","ajan":"bekci","olay":"basladi","not":"çeviri tur 1: 03-ozet.tr.md + 04-makale.tr.md, ölçüt EN 03/04 + kurallar çeviri listesi"}
+{"t":"2026-12-16T14:15:56+03:00","ajan":"bekci","olay":"red","cikti":"05-bekci.md","not":"çeviri tur 1 red: 03-ozet.tr.md F5 düzeltme cümlesinde 'OpenAI'a göre' atfı düşmüş"}
+{"t":"2026-12-16T14:16:08+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"cevirmen","not":"çeviri tur 1 red: F5 cümlesine OpenAI atfı"}
+{"t":"2026-12-16T14:16:12+03:00","ajan":"cevirmen","olay":"basladi","not":"çeviri tur 2 düzeltmesi: NGINX maddesinde F5 atfı"}
+{"t":"2026-12-16T14:16:17+03:00","ajan":"cevirmen","olay":"bitti","cikti":"03-ozet.tr.md","not":"çeviri tur 2 düzeltmesi"}
+{"t":"2026-12-16T14:16:27+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"cevirmen","kime":"bekci","not":"çeviri turu 2"}
+{"t":"2026-12-16T14:16:34+03:00","ajan":"bekci","olay":"basladi","not":"çeviri tur 2: 03-ozet.tr.md (F5 atfı) + 04-makale.tr.md yeniden denetim"}
+{"t":"2026-12-16T14:16:43+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"çeviri tur 2 kabul: F5 atfı düzeltilmiş, diğer maddeler tur 1 ile aynı"}
+{"t":"2026-12-16T14:17:30+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"06-rapor.md","not":"EN tur 1 kabul, TR çeviri tur 2 kabul; Zehra'nın onayı bekleniyor"}

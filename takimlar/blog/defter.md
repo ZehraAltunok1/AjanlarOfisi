@@ -5,6 +5,11 @@
 > Kural önerileri ayrı başlık altında; Zehra onaylarsa `kurallar.md`'ye taşınır.
 
 ## Dersler
+- 2026-12-16 · haber-avcisi · TechCrunch, HN ve Lobsters'tan adayları 3 sayfada çıkarıp birincil kaynakları alan adı sınırlı aramayla bulmak 30 sayfalık bütçeyi rahat bıraktı; ama arama özetindeki rakamlar doğrulanmamış sayılmalı.
+- 2026-12-16 · dogrulayici · Takip haberlerinde "yeni" denen bilgiyi önceki günün 03/04 dosyalarıyla karşılaştır; bugün NemesIIS'teki "yeni" bilgilerin hepsi 14 Aralık'ta zaten yayımlanmıştı.
+- 2026-12-16 · yazar · Yorum içeren "trade-off" cümlelerini "Who it affects" bölümüne koyma; 02'de karşılığı yoksa çıkarımdır, "Our take" altına 02'nin kelimeleriyle yaz.
+- 2026-12-16 · bekci · "according to X" gibi bir atıf, çeviride cümle bölününce kapsamını kaybedebilir; her cümle parçasındaki atfı ayrıca kontrol et.
+- 2026-12-16 · cevirmen · Brief summary Türkçede yine 160'a dayandı; summary'yi en başta yaz, ölç ve uzun tamlamaları baştan kısa kur ("yapılandırmaları" yerine "ayar dosyaları").
 - 2026-12-14 · haber-avcisi · Google ürün duyurularının birincil kaynağı için blog.google ile sınırlı arama liste sayfalarından ucuz; DeepMind/Google liste sayfaları tarih göstermiyor, tekil sayfa gerekiyor.
 - 2026-12-14 · yazar · Kurum adlarını ve bağlamı 02 nasıl veriyorsa öyle yaz; kaynak "can also use" diyorsa "are exposed / rely on" kapsamına genişletme.
 - 2026-12-14 · bekci · Kapsam cümlelerini (kim etkileniyor) 02'deki fiille birebir karşılaştır; genişletilmiş kapsam yeni iddiadır.
