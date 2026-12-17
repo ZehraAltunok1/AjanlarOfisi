@@ -5,6 +5,11 @@
 > Kural önerileri ayrı başlık altında; Zehra onaylarsa `kurallar.md`'ye taşınır.
 
 ## Dersler
+- 2026-12-17 · haber-avcisi · Tek başına HN başlıklarına sayfa harcamadan önce alan adı sınırlı arama yap; Anna's Archive, X.Org ve Allstate'te 3 sayfa sonuçsuz gitti. Kanada mevzuatında parl.ca + canada.ca tek aramada bulundu.
+- 2026-12-17 · dogrulayici · Eyalet başsavcılığı siteleri (riag.ri.gov, nmdoj.gov) ve fbi.gov 403 veriyor; alan adı sınırlı arama duyurunun varlığını gösterir ama içerik doğrulanmış sayılmaz (🟡). Business Wire yerine şirketin kendi bülten sayfası (ör. cyera.com) okunabiliyor.
+- 2026-12-17 · bekci · "most visible so far" gibi karşılaştırmaları ve "nasıl gösterir" türü prosedür cümlelerini 02'de ayrıca ara; 02 yalnızca hakkı/kuralı söylüyorsa prosedür yeni iddiadır.
+- 2026-12-17 · cevirmen · Hukuk yazılarında "yürürlük" kelimesini yalnızca İngilizcede "in force / take effect" geçen yerde kullan; "becomes law" = "yasalaştı". Teslimden önce dosyada "yürürlük" ara.
+- 2026-12-17 · yazar · "Who it affects" taslağında "any provider", "most people give this at signup", "which cleared the way" gibi kapsam/neden eklemeleri çıktı; bu bölümü 02 cümlelerinden kurup "any/most/which" kelimelerini ayrıca tara.
 - 2026-12-16 · haber-avcisi · TechCrunch, HN ve Lobsters'tan adayları 3 sayfada çıkarıp birincil kaynakları alan adı sınırlı aramayla bulmak 30 sayfalık bütçeyi rahat bıraktı; ama arama özetindeki rakamlar doğrulanmamış sayılmalı.
 - 2026-12-16 · dogrulayici · Takip haberlerinde "yeni" denen bilgiyi önceki günün 03/04 dosyalarıyla karşılaştır; bugün NemesIIS'teki "yeni" bilgilerin hepsi 14 Aralık'ta zaten yayımlanmıştı.
 - 2026-12-16 · yazar · Yorum içeren "trade-off" cümlelerini "Who it affects" bölümüne koyma; 02'de karşılığı yoksa çıkarımdır, "Our take" altına 02'nin kelimeleriyle yaz.
@@ -66,6 +71,7 @@
 - 2026-11-24 · bekci · Tur 1 redlerinin hepsi "02 dışı iddia" maddesindendi; en çok değer katan kontrol bu.
 
 ## Kural önerileri
+- 2026-12-17 · yayin-yonetmeni · Brief'te para birimi tek biçimde yazılsın (başlık ve gövdede aynı: "$" ya da "USD"); Türkçede karşılığı "dolar" olarak sabitlensin. Bugün EN başlık "$7.41 billion", gövde "USD 7.41 billion" idi.
 - 2026-12-12 · bekci · `bekci.md` kontrol listesi madde sayıları `kurallar.md` ile eşitlensin (İngilizce 8→9, çeviri 7→8; eksik olan `<dfn>` maddesi).
 - 2026-12-08 · haber-avcisi · `kaynaklar.md`'de Lobsters "Toplayıcılar"dan "1. Önce bunlar"a, HN'nin yanına taşınsın; birincil kaynağı olmayan TechCrunch adayları önem sırasında aşağı alınsın.
 - 2026-12-08 · dogrulayici · Doğrulayıcı yayıncı sınırını 02'nin başında açıkça hesaplasın; yalnızca tek yayıncıya dayanan 🟡 maddeleri listelesin.

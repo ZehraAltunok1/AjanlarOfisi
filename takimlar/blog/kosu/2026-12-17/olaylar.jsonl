@@ -1,0 +1,25 @@
+{"t":"2026-12-17T12:41:51+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"zamanlanmış koşu (açılışta)"}
+{"t":"2026-12-17T12:42:45+03:00","ajan":"haber-avcisi","olay":"basladi","not":"son 24–36 saat taranacak, en fazla 30 sayfa"}
+{"t":"2026-12-17T12:48:05+03:00","ajan":"haber-avcisi","olay":"bitti","cikti":"01-haberler.md","not":"15 aday + 6 yedek, 30 sayfa (3 hatalı)"}
+{"t":"2026-12-17T12:48:12+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"haber-avcisi","kime":"dogrulayici"}
+{"t":"2026-12-17T12:48:31+03:00","ajan":"dogrulayici","olay":"basladi","not":"15 aday birincil kaynaktan kontrol edilecek"}
+{"t":"2026-12-17T12:53:13+03:00","ajan":"dogrulayici","olay":"bitti","cikti":"02-dogrulanmis.md","not":"✅ 13 · 🟡 2 · ⛔ 0; Deep Dive: C-22"}
+{"t":"2026-12-17T12:53:22+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"dogrulayici","kime":"yazar"}
+{"t":"2026-12-17T12:53:48+03:00","ajan":"yazar","olay":"basladi","not":"Daily Brief + Deep Dive (C-22) taslağı"}
+{"t":"2026-12-17T12:56:36+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md, 04-makale.md","not":"brief 7 madde; makale 917 kelime, 4 kaynak, motif lock"}
+{"t":"2026-12-17T12:56:40+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci"}
+{"t":"2026-12-17T12:57:45+03:00","ajan":"bekci","olay":"basladi","not":"1. tur: 03-ozet.md ve 04-makale.md denetimi (İngilizce)"}
+{"t":"2026-12-17T12:58:12+03:00","ajan":"bekci","olay":"red","cikti":"05-bekci.md","not":"1. tur: 04-makale.md kaynaksiz iddia (most visible so far; provider shows...), brief kabul"}
+{"t":"2026-12-17T12:58:21+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"yazar","not":"1. tur red: makalede 2 kaynaksız ifade"}
+{"t":"2026-12-17T12:58:35+03:00","ajan":"yazar","olay":"basladi","not":"Bekçi tur 1 düzeltmesi (04-makale.md)"}
+{"t":"2026-12-17T12:58:45+03:00","ajan":"yazar","olay":"bitti","cikti":"04-makale.md","not":"Bekçi tur 1: 2 kaynaksız ifade + 2 yorum cümlesi çıkarıldı; ~858 kelime"}
+{"t":"2026-12-17T12:58:51+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"2. tur"}
+{"t":"2026-12-17T12:59:39+03:00","ajan":"bekci","olay":"basladi","not":"2. tur (son): 03-ozet.md ve 04-makale.md denetimi, 1. tur red gerekçeleri kontrol"}
+{"t":"2026-12-17T12:59:51+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"2. tur: 1. tur red gerekçeleri giderildi, yeni ihlal yok; brief+makale kabul"}
+{"t":"2026-12-17T13:00:00+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"cevirmen"}
+{"t":"2026-12-17T13:00:14+03:00","ajan":"cevirmen","olay":"basladi","not":"03-ozet.md + 04-makale.md Türkçeye çevrilecek"}
+{"t":"2026-12-17T13:02:57+03:00","ajan":"cevirmen","olay":"bitti","cikti":"03-ozet.tr.md, 04-makale.tr.md","not":"brief 7 madde; makale 770 kelime (TR gövde), 4 kaynak, 4 dfn"}
+{"t":"2026-12-17T13:03:09+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"cevirmen","kime":"bekci","not":"çeviri turu 1"}
+{"t":"2026-12-17T13:04:10+03:00","ajan":"bekci","olay":"basladi","not":"çeviri turu 1: 03-ozet.tr.md ve 04-makale.tr.md, İngilizce 03/04 ölçüt"}
+{"t":"2026-12-17T13:04:29+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"çeviri turu 1: brief 7 madde + makale TR, rakam/link/etiket/frontmatter/dfn eşleşti; kabul, not: para birimi USD/$ vs ABD doları, YZ tutarlılığı"}
+{"t":"2026-12-17T13:05:23+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"06-rapor.md","not":"EN tur 2 kabul, TR çeviri turu 1 kabul; 4 taslak draft"}
