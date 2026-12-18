@@ -5,6 +5,11 @@
 > Kural önerileri ayrı başlık altında; Zehra onaylarsa `kurallar.md`'ye taşınır.
 
 ## Dersler
+- 2026-12-18 · haber-avcisi · HN, Lobsters ön sayfası ve TechCrunch 3 sayfada adayların çoğunu verdi; birincil sayfaları doğrudan açmak 23 sayfada 15 aday çıkardı. pi.website 429 veriyor.
+- 2026-12-18 · dogrulayici · Apple güvenlik notlarında araştırmacının adının geçmesi açığın orada düzeltildiğini kanıtlamaz; bileşen adını (securityd) ve CVE'yi ayrıca ara.
+- 2026-12-18 · yazar · İki birincil kaynaklı bir konuda 3. kaynak yoksa aynı alandan doğrulanmış bir maddeyi brief'ten çıkarıp makaleye kısa yan bölüm olarak almak kuralı karşılar; ama bunu aday seçerken baştan say.
+- 2026-12-18 · bekci · Brief maddelerinde cümle sayısını 2–3 sınırına göre say; çok uzun tek cümleler kuralı çiğnemez ama okunurluğu düşürür.
+- 2026-12-18 · cevirmen · Türkçede makale summary'si ve `<dfn>` tanımları sınırı aşabiliyor (bugün 167 ve 141/144); teslimden önce frontmatter ile birlikte bütün `dfn title` uzunluklarını tek komutla ölç.
 - 2026-12-17 · haber-avcisi · Tek başına HN başlıklarına sayfa harcamadan önce alan adı sınırlı arama yap; Anna's Archive, X.Org ve Allstate'te 3 sayfa sonuçsuz gitti. Kanada mevzuatında parl.ca + canada.ca tek aramada bulundu.
 - 2026-12-17 · dogrulayici · Eyalet başsavcılığı siteleri (riag.ri.gov, nmdoj.gov) ve fbi.gov 403 veriyor; alan adı sınırlı arama duyurunun varlığını gösterir ama içerik doğrulanmış sayılmaz (🟡). Business Wire yerine şirketin kendi bülten sayfası (ör. cyera.com) okunabiliyor.
 - 2026-12-17 · bekci · "most visible so far" gibi karşılaştırmaları ve "nasıl gösterir" türü prosedür cümlelerini 02'de ayrıca ara; 02 yalnızca hakkı/kuralı söylüyorsa prosedür yeni iddiadır.
@@ -71,6 +76,7 @@
 - 2026-11-24 · bekci · Tur 1 redlerinin hepsi "02 dışı iddia" maddesindendi; en çok değer katan kontrol bu.
 
 ## Kural önerileri
+- 2026-12-18 · yayin-yonetmeni · Doğrulayıcı Deep Dive adayını önerirken en az 3 kaynağı (en az 1 birincil) baştan saysın ve numaraları 02'nin kendi sırasına göre versin; bugün öneri 01 numaralarıyla yazıldı ve PQ konusunda yalnızca 2 kaynak vardı.
 - 2026-12-17 · yayin-yonetmeni · Brief'te para birimi tek biçimde yazılsın (başlık ve gövdede aynı: "$" ya da "USD"); Türkçede karşılığı "dolar" olarak sabitlensin. Bugün EN başlık "$7.41 billion", gövde "USD 7.41 billion" idi.
 - 2026-12-12 · bekci · `bekci.md` kontrol listesi madde sayıları `kurallar.md` ile eşitlensin (İngilizce 8→9, çeviri 7→8; eksik olan `<dfn>` maddesi).
 - 2026-12-08 · haber-avcisi · `kaynaklar.md`'de Lobsters "Toplayıcılar"dan "1. Önce bunlar"a, HN'nin yanına taşınsın; birincil kaynağı olmayan TechCrunch adayları önem sırasında aşağı alınsın.
