@@ -1,0 +1,19 @@
+{"t":"2026-12-21T14:34:19+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"zamanlanmış koşu (açılışta)"}
+{"t":"2026-12-21T14:34:43+03:00","ajan":"haber-avcisi","olay":"basladi","not":"19–21 Aralık taranacak, en fazla 30 sayfa"}
+{"t":"2026-12-21T14:38:30+03:00","ajan":"haber-avcisi","olay":"bitti","cikti":"01-haberler.md","not":"14 aday, 26 sayfa (4 başarısız)"}
+{"t":"2026-12-21T14:38:55+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"haber-avcisi","kime":"dogrulayici","not":"14 aday + yedek"}
+{"t":"2026-12-21T14:39:11+03:00","ajan":"dogrulayici","olay":"basladi","not":"14 aday + yedekler doğrulanacak"}
+{"t":"2026-12-21T14:42:33+03:00","ajan":"dogrulayici","olay":"bitti","cikti":"02-dogrulanmis.md","not":"✅11 🟡3 ⛔3 (yedekler); Deep Dive: #1 Anthropic + #2 EIM1 yan bölüm"}
+{"t":"2026-12-21T14:42:53+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"dogrulayici","kime":"yazar","not":"11 ✅ · 3 🟡 · 3 ⛔"}
+{"t":"2026-12-21T14:43:14+03:00","ajan":"yazar","olay":"basladi","not":"Daily Brief + Deep Dive (Anthropic AI-research safeguards, EIM1 yan bölüm)"}
+{"t":"2026-12-21T14:45:09+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md, 04-makale.md","not":"brief 7 madde (5✅ 2🟡); makale 949 kelime, 3 kaynak"}
+{"t":"2026-12-21T14:45:34+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"brief 7 madde + Deep Dive taslağı"}
+{"t":"2026-12-21T14:45:39+03:00","ajan":"bekci","olay":"basladi","not":"İngilizce 1. tur: 03-ozet.md + 04-makale.md denetimi"}
+{"t":"2026-12-21T14:47:01+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"Round 1 İngilizce: brief + makale kabul; not: makale 14. satır yorum, Gemini ✅ etiketi gözden geçirilsin"}
+{"t":"2026-12-21T14:47:16+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"cevirmen","not":"İngilizce 1. turda kabul"}
+{"t":"2026-12-21T14:47:29+03:00","ajan":"cevirmen","olay":"basladi","not":"03-ozet.md + 04-makale.md Türkçeye çevrilecek"}
+{"t":"2026-12-21T14:49:54+03:00","ajan":"cevirmen","olay":"bitti","cikti":"03-ozet.tr.md, 04-makale.tr.md","not":"brief 7 madde (5✅ 2🟡); makale 915 kelime, 3 kaynak, 2 dfn"}
+{"t":"2026-12-21T14:50:20+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"cevirmen","kime":"bekci","not":"çeviri turu 1"}
+{"t":"2026-12-21T14:51:14+03:00","ajan":"bekci","olay":"basladi","not":"çeviri turu 1: 03-ozet.tr.md + 04-makale.tr.md, ölçüt İngilizce 03/04"}
+{"t":"2026-12-21T14:52:15+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"çeviri turu 1: brief + makale TR kabul; çeviri kontrol listesinin 8 maddesi uygulandı; notlar: EN yorum cümlesi TR'de de var, Gemini ✅ gözden geçirilsin"}
+{"t":"2026-12-21T14:53:19+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","not":"EN 1 tur + TR 1 tur kabul; 4 taslak draft"}
