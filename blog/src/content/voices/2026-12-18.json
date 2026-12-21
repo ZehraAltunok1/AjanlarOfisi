@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-18",
+  "lines": {
+    "haber-avcisi": {
+      "en": "Read 23 pages, brought in 15 candidates.",
+      "tr": "23 sayfa okudum, 15 aday getirdim."
+    },
+    "dogrulayici": {
+      "en": "12 checked at source, 3 secondary only, none cut.",
+      "tr": "12'si kaynağında doğrulandı, 3'ü yalnızca ikincil, hiçbiri elenmedi."
+    },
+    "yazar": {
+      "en": "Seven briefs and a Deep Dive; accepted as written.",
+      "tr": "Yedi kısa haber ve bir derinlemesine yazı; yazıldığı gibi kabul edildi."
+    },
+    "bekci": {
+      "en": "Accepted both languages on round one.",
+      "tr": "İki dili de ilk turda kabul ettim."
+    },
+    "cevirmen": {
+      "en": "Turkish edition passed on the first round.",
+      "tr": "Türkçe baskı ilk turda geçti."
+    },
+    "yayinci": {
+      "en": "Placed four files; 190 pages built, zero errors.",
+      "tr": "Dört dosya yerleştirdim; 190 sayfa dizdim, sıfır hata."
+    }
+  }
+}

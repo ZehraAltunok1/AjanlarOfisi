@@ -23,3 +23,6 @@
 {"t":"2026-12-17T13:04:10+03:00","ajan":"bekci","olay":"basladi","not":"çeviri turu 1: 03-ozet.tr.md ve 04-makale.tr.md, İngilizce 03/04 ölçüt"}
 {"t":"2026-12-17T13:04:29+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"çeviri turu 1: brief 7 madde + makale TR, rakam/link/etiket/frontmatter/dfn eşleşti; kabul, not: para birimi USD/$ vs ABD doları, YZ tutarlılığı"}
 {"t":"2026-12-17T13:05:23+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"06-rapor.md","not":"EN tur 2 kabul, TR çeviri turu 1 kabul; 4 taslak draft"}
+{"t":"2026-12-21T18:12:00+03:00","ajan":"yayin-yonetmeni","olay":"onaylandi","cikti":"06-rapor.md","not":"Zehra onayladı (17, 18, 21 birlikte); EN + TR yayına"}
+{"t":"2026-12-21T18:12:00+03:00","ajan":"yayinci","olay":"basladi","kimden":"yayin-yonetmeni","not":"EN + TR dört dosya yerleştiriliyor"}
+{"t":"2026-12-21T18:12:33+03:00","ajan":"yayinci","olay":"bitti","cikti":"posts/2026-12-17-brief.md, posts/2026-12-17-<slug>.md, tr/ kopyaları, voices/2026-12-17.json","not":"190 sayfa derlendi (17, 18, 21 birlikte), 0 hata"}
