@@ -1,0 +1,7 @@
+{"t":"2026-12-21T18:12:39+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"2026-12-17 sayısı için paylaşım paketi"}
+{"t":"2026-12-21T18:13:09+03:00","ajan":"icerik-uretici","olay":"basladi","not":"17 Aralık paketi (EN+TR) hazırlanıyor"}
+{"t":"2026-12-21T18:13:47+03:00","ajan":"icerik-uretici","olay":"bitti","cikti":"01-paket.md, 01-paket.tr.md","not":"3 kanal x 2 dil; dizi 4 gönderi (EN en uzun 253, TR 255 karakter)"}
+{"t":"2026-12-21T18:14:06+03:00","ajan":"icerik-uretici","olay":"teslim","kime":"bekci","cikti":"01-paket.md, 01-paket.tr.md"}
+{"t":"2026-12-21T18:15:14+03:00","ajan":"bekci","olay":"basladi","not":"Medya tur 1 denetimi (EN+TR paket, yayınlanmış brief ve Deep Dive ile karşılaştırma)"}
+{"t":"2026-12-21T18:15:29+03:00","ajan":"bekci","olay":"kabul","cikti":"02-bekci.md","not":"Medya tur 1: 8 madde geçti; kaynak, 🟡 atfı, sınırlar (280 ve 60 dahil), link/beyan, iki dil tamam. Düzeltme zorunlu değil; not: Micron atfı, LinkedIn sayımı"}
+{"t":"2026-12-21T18:17:29+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"01-paket.md","not":"Bekçi tur 1 kabul; paylaşım Zehra'da"}

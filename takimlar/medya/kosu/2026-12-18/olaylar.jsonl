@@ -1,0 +1,9 @@
+{"t":"2026-12-21T18:12:39+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"2026-12-18 sayısı için paylaşım paketi"}
+{"t":"2026-12-21T18:13:51+03:00","ajan":"icerik-uretici","olay":"basladi","not":"18 Aralık paketi (EN+TR) hazırlanıyor"}
+{"t":"2026-12-21T18:14:06+03:00","ajan":"icerik-uretici","olay":"bitti","cikti":"01-paket.md, 01-paket.tr.md","not":"3 kanal (Newsletter, LinkedIn, Thread) x 2 dil; her dilde 5 dizi gönderisi, en uzunu 279 (EN) / 277 (TR)"}
+{"t":"2026-12-21T18:14:28+03:00","ajan":"icerik-uretici","olay":"teslim","kime":"bekci","cikti":"01-paket.md, 01-paket.tr.md"}
+{"t":"2026-12-21T18:16:33+03:00","ajan":"bekci","olay":"basladi","not":"Medya tur 1: 2026-12-18 paketi (EN+TR) denetleniyor"}
+{"t":"2026-12-21T18:16:33+03:00","ajan":"bekci","olay":"red","cikti":"02-bekci.md","not":"Medya tur 1: Thread 4/5 (EN ve TR) ML-DSA-44 zincir 13,3 kB rakamında 'with Certificate Transparency' niteleyicisi düşmüş; düzeltme 02-bekci.md'de"}
+{"t":"2026-12-21T18:16:54+03:00","ajan":"icerik-uretici","olay":"bitti","cikti":"01-paket.md, 01-paket.tr.md","not":"Bekçi tur 1 düzeltmesi: ML-DSA-44 CT niteleyicisi"}
+{"t":"2026-12-21T18:17:15+03:00","ajan":"bekci","olay":"kabul","cikti":"02-bekci.md","not":"Medya tur 2: 4/5 (EN 267, TR 279) Certificate Transparency niteleyicisiyle yayınla eşleşiyor; sınırlar içinde"}
+{"t":"2026-12-21T18:17:29+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"01-paket.md","not":"Bekçi tur 2 kabul; paylaşım Zehra'da"}

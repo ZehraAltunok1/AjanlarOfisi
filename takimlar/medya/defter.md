@@ -4,6 +4,9 @@
 > Biçim: `- YYYY-MM-DD · <ajan> · <ders>`
 
 ## Dersler
+- 2026-12-21 · icerik-uretici · Zamana bağlı bilgide yayının kendi zaman çerçevesini ("at the time of checking") aynen kullan; "at publication" gibi yeni bir çerçeve uydurma.
+- 2026-12-21 · bekci · Rakam karşılaştırmalarında kaynağın niteleyicisi ("with Certificate Transparency") kısaltmada düşmemeli; niteleyicisiz rakam karşılaştırmayı değiştirir.
+- 2026-12-17 · icerik-uretici · Hükümetin tanımı ile şirketin yorumunu ayrı ayrı atfet ("According to Public Safety Canada" / "Windscribe, giving its own reading").
 - 2026-12-16 · icerik-uretici · "Our take" gönderisinde satıcı rakamlarının sahibini (Google'ın beyanı / Nvidia'nın blogu) açıkça yaz; yorum ile atıf karışmasın.
 - 2026-12-16 · bekci · Bülten konu satırı da hook sayılır: yayındaki temkin ("now believes") konu satırında "says"e indirgenmemeli.
 - 2026-12-14 · icerik-uretici · Çok iddialı dizi gönderilerinde önce atfı ("According to TechCrunch") sabitle, kalan bütçeyi sonra dağıt; atıf kısalırsa 🟡 temkini kaybolur.
