@@ -1,0 +1,24 @@
+{"t":"2026-12-22T22:22:31+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"zamanlanmış koşu (açılışta)"}
+{"t":"2026-12-22T22:22:56+03:00","ajan":"haber-avcisi","olay":"basladi","not":"TechCrunch + HN + Lobsters ile başlanacak, bütçe 30 sayfa"}
+{"t":"2026-12-22T22:27:00+03:00","ajan":"haber-avcisi","olay":"bitti","cikti":"01-haberler.md","not":"15 aday, 25 sayfa; ⚠️ şüpheli talimat: codeberg sayfasında AI tarayıcılarına banner"}
+{"t":"2026-12-22T22:27:14+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"haber-avcisi","kime":"dogrulayici","not":"15 aday + notlar"}
+{"t":"2026-12-22T22:27:21+03:00","ajan":"dogrulayici","olay":"basladi","not":"15 aday kontrol edilecek"}
+{"t":"2026-12-22T22:30:49+03:00","ajan":"dogrulayici","olay":"bitti","cikti":"02-dogrulanmis.md","not":"13 ✅ / 2 🟡 / 0 ⛔; Deep Dive: siber yetenekli modellere erişim"}
+{"t":"2026-12-22T22:31:00+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"dogrulayici","kime":"yazar","not":"13 ✅ · 2 🟡 · 0 ⛔"}
+{"t":"2026-12-22T22:31:38+03:00","ajan":"yazar","olay":"basladi","not":"Daily Brief + Deep Dive (siber yetenekli modellere erişim)"}
+{"t":"2026-12-22T22:33:27+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md, 04-makale.md","not":"brief 7 madde (7 ✅); makale 1075 kelime, 7 kaynak, 3 dfn, motif lock"}
+{"t":"2026-12-22T22:34:41+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"brief 7 madde + Deep Dive taslağı"}
+{"t":"2026-12-22T22:36:20+03:00","ajan":"bekci","olay":"basladi","not":"İngilizce 1. tur: 03-ozet.md + 04-makale.md denetleniyor"}
+{"t":"2026-12-22T22:36:20+03:00","ajan":"bekci","olay":"red","cikti":"05-bekci.md","not":"Round 1: 04-makale.md giriş paragrafında 'classifiers' ilk geçtiği yerde <dfn> yok (tanım satır 26'da); diğer 8 madde temiz"}
+{"t":"2026-12-22T22:36:33+03:00","ajan":"yazar","olay":"basladi","not":"Bekçi tur 1 düzeltmesi: classifiers dfn ilk geçtiği yere"}
+{"t":"2026-12-22T22:36:37+03:00","ajan":"yazar","olay":"bitti","cikti":"04-makale.md","not":"tur 1 düzeltmesi: classifiers dfn girişe taşındı; 1075 kelime, 3 dfn"}
+{"t":"2026-12-22T22:36:49+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"tur 1 düzeltmesi: classifiers dfn"}
+{"t":"2026-12-22T22:37:01+03:00","ajan":"bekci","olay":"basladi","not":"İngilizce 2. tur: Round 1 düzeltmesi (dfn girişe taşındı) doğrulanıyor"}
+{"t":"2026-12-22T22:37:02+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"Round 2: 'classifiers' dfn girişe taşındı; 9 madde temiz; notlar red değil"}
+{"t":"2026-12-22T22:37:11+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"cevirmen","not":"İngilizce 2. turda kabul"}
+{"t":"2026-12-22T22:37:21+03:00","ajan":"cevirmen","olay":"basladi","not":"03-ozet.md + 04-makale.md Türkçeye çevriliyor"}
+{"t":"2026-12-22T22:40:00+03:00","ajan":"cevirmen","olay":"bitti","cikti":"03-ozet.tr.md, 04-makale.tr.md","not":"brief 7 madde; makale 993 kelime (EN 1075), 7 kaynak, 3 dfn"}
+{"t":"2026-12-22T22:40:14+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"cevirmen","kime":"bekci","not":"çeviri turu 1"}
+{"t":"2026-12-22T22:40:47+03:00","ajan":"bekci","olay":"basladi","not":"Çeviri turu 1: 03-ozet.tr.md + 04-makale.tr.md, ölçüt İngilizce 03/04 (kabul: Round 2)"}
+{"t":"2026-12-22T22:41:26+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"Translation round 1: 03 ve 04 TR taslakları İngilizceyle anlam olarak eşleşiyor; linkler, rakamlar, ✅ sayıları, dfn sayıları birebir; red sebebi yok"}
+{"t":"2026-12-22T22:42:24+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"06-rapor.md","not":"EN 2 tur (1 red) + TR 1 tur kabul; 4 taslak draft"}

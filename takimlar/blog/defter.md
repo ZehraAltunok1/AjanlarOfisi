@@ -5,6 +5,11 @@
 > Kural önerileri ayrı başlık altında; Zehra onaylarsa `kurallar.md`'ye taşınır.
 
 ## Dersler
+- 2026-12-22 · haber-avcisi · Alan adı sınırlı arama (openai.com, ftc.gov, blog.github.com, blog.google) liste sayfası açmadan birincil kaynakları buldu; openwrt.org Anubis 403 veriyor (LWN ve lists.openwrt.org kullan), japannews.yomiuri.co.jp okunmuyor.
+- 2026-12-22 · yazar · 02'nin öneri metnindeki "weekend", "same day" gibi zaman ifadeleri de iddiadır; tarihlerle karşılaştır (20–22 Aralık hafta sonu değildi).
+- 2026-12-22 · bekci · `<dfn>` "ilk geçtiği yer" kontrolünü gövdenin ilk paragrafından başlat; yazar tanımı terimin açıklandığı alt bölüme koyabiliyor.
+- 2026-12-22 · cevirmen · Ondalık ayracı: yüzdeler Türkçede virgüllü (%82,7), CVSS puanları ve sürüm numaraları önceki TR dosyalarındaki gibi noktalı (CVSS 9.8, 5.6) kalır; EN `Source:` satırında birden çok link varsa TR'de `Kaynaklar:` yazılır.
+- 2026-12-22 · dogrulayici · Avcının "okunamadı" dediği birincil sayfayı bir kez dene: openwrt.org Anubis verse de lists.openwrt.org/pipermail okunuyor. Avcının bağladığı şirket blog linkinin tarihini haberle karşılaştır (Slate linki 12 Kasım, üretim değil ön-üretim).
 - 2026-12-21 · haber-avcisi · Hafta sonu koşusunda HN + Lobsters + TechCrunch 3 sayfada adayların çoğunu verdi; patreon.com, tokyobrief.com ve congress.gov 403 veriyor, legal.epicgames.com girişe atıyor — bu adreslere sayfa harcamadan önce alan adı sınırlı arama yap.
 - 2026-12-21 · dogrulayici · Senato sitelerinin hepsi (banking, cotton, banks .senate.gov) 403; şirket rakamlarını TechCrunch'ın "per its website" atfıyla değil şirketin kendi sitesiyle karşılaştır (AdvancedMD: 14.000+ değil 13.000+).
 - 2026-12-21 · yazar · Summary ve weather gibi frontmatter özetlerinde 🟡 maddeleri de temkinli fiille yaz ("reportedly passes"); başlık ve gövde temkinli olsa bile özet cümlesi kesin kalabiliyor.
@@ -81,6 +86,11 @@
 - 2026-11-24 · bekci · Tur 1 redlerinin hepsi "02 dışı iddia" maddesindendi; en çok değer katan kontrol bu.
 
 ## Kural önerileri
+- 2026-12-22 · haber-avcisi · `01-haberler.md`'de her rakam/ayrıntı için "okunan sayfadan" mı "yalnızca arama özetinden" mi geldiği işaretlensin; Doğrulayıcı arama özetinden gelenleri öncelikle kontrol etsin.
+- 2026-12-22 · yazar · Doğrulayıcı Deep Dive önerisindeki zaman ifadelerini ("weekend", "same day") de doğrulasın ya da yalnızca tarih kullansın.
+- 2026-12-22 · cevirmen · `kurallar.md` → "Türkçe çeviri"ye ondalık ayracı kuralı eklensin: oran ve tutarlar virgüllü (%82,7), puan ve sürüm kimlikleri noktalı (CVSS 9.8, Opus 5.6).
+- 2026-12-22 · yayin-yonetmeni · Deep Dive konusu brief'te de ayrı maddelerle yer alıyorsa brief bu maddeleri tek maddede birleştirsin ya da çıkarsın; bugün brief'in 7 maddesinin 4'ü makalenin konusuydu ve DeepMind, Gemini Live, Git 2.98, hyper, Mistral gibi ✅ maddeler dışarıda kaldı.
+- 2026-12-22 · dogrulayici · Haber Avcısı okumadığı linki `Sources:` satırına değil `Note:` altına koysun; bugün Slate blog linki haberle ilgisiz çıktı ve GitHub changelog linkleri yayıncı sınırını (3 madde) aşırdı.
 - 2026-12-21 · bekci · Kaynağı yalnızca iddia sahibinin kendi anlatımı olan (ör. araştırmacının "şirket düzeltti, ödül verdi" beyanı) ana iddia ✅ değil 🟡 alsın; 18 Aralık macOS ve 21 Aralık Gemini maddeleri ✅ ile çıktı.
 - 2026-12-18 · yayin-yonetmeni · Doğrulayıcı Deep Dive adayını önerirken en az 3 kaynağı (en az 1 birincil) baştan saysın ve numaraları 02'nin kendi sırasına göre versin; bugün öneri 01 numaralarıyla yazıldı ve PQ konusunda yalnızca 2 kaynak vardı.
 - 2026-12-17 · yayin-yonetmeni · Brief'te para birimi tek biçimde yazılsın (başlık ve gövdede aynı: "$" ya da "USD"); Türkçede karşılığı "dolar" olarak sabitlensin. Bugün EN başlık "$7.41 billion", gövde "USD 7.41 billion" idi.
