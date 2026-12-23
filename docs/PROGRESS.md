@@ -1,5 +1,12 @@
 # İlerleme günlüğü
 
+## 2026-12-23 — Zehra + Claude
+- **İş Arama departmanı kuruldu (ADR-016):** `takimlar/is-arama/` (takım, kurallar), 5 yeni ajan, Bekçi'ye iş arama turu.
+  Özel veri klasörü `Desktop/IsArama` (repo dışı) şablonlarla açıldı.
+- **ANAYASA Madde 10 onaylandı** ve yürürlüğe girdi (Madde 1 ve 7'ye istisna notları).
+- **Ofis:** Kariyer Kanadı + yürüyen, konuşan karakterler.
+- **Sıradaki:** Zehra `IsArama/profil/` doldurur ve CV ekler; ardından Gmail ve iş sitelerini bağlar. Yerel iş arama paneli bir sonraki faz.
+
 ## 2026-12-12 — Zehra + Claude
 - **Medya takımı kuruldu (ADR-015):** `takimlar/medya/` (takım, kurallar, defter), `icerik-uretici` ajanı, Bekçi'ye medya turu,
   ofiste yeni masa. Kanallar: Substack bülteni, LinkedIn, X + Bluesky dizisi; EN + TR.
