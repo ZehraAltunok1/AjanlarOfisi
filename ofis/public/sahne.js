@@ -1,8 +1,10 @@
-// Night-hall backdrop for the office: a 320x200 pixel canvas behind the 960x600 SVG
+// Night-hall backdrop for the office: a 320x310 pixel canvas behind the 960x930 SVG
 // (1 canvas pixel = 3 SVG units). Static stone, windows and floor are drawn once;
 // stars twinkle and candles float and flicker on top. Honours prefers-reduced-motion.
 
-const W = 320, H = 200;
+const W = 320, H = 310;
+// Kariyer Kanadı: a lower wing behind a stone partition with an arched doorway (canvas y >= DIV).
+const DIV = 196, DIV_H = 18, DOOR_X = 160;
 const C = {
   ink: '#120a1c', mortar: '#1f1730',
   stone: ['#2a2140', '#2f2546', '#352a4d', '#3b2f55'],
@@ -142,6 +144,42 @@ export function createBackdrop(canvas, { lights = [] } = {}) {
     }
     R(b, cx - 3, 66, 6, 2, C.gold);
   }
+  // ---- partition wall with an arched doorway into the career wing ----
+  R(b, 0, DIV - 1, W, 1, C.woodK);
+  R(b, 0, DIV, W, DIV_H, C.mortar);
+  for (let y = DIV, row = 0; y < DIV + DIV_H - 2; y += 5, row++) {
+    for (let x = row % 2 ? -6 : 0; x < W; x += 12) {
+      R(b, x + 1, y + 1, 11, 4, C.stone[Math.floor(rand() * 4)]);
+      if (rand() < 0.3) R(b, x + 1, y + 1, 11, 1, C.stoneHi + '66');
+    }
+  }
+  R(b, 0, DIV + DIV_H - 2, W, 2, C.woodL);
+  R(b, 0, DIV + DIV_H - 2, W, 1, C.woodH);
+  // doorway: dark arch with a gold keystone and a wood frame
+  for (let y = DIV - 2; y < DIV + DIV_H; y++) {
+    const ho = arch(y, DIV - 2, 13);
+    if (ho > 0) R(b, DOOR_X - ho, y, ho * 2, 1, C.woodD);
+    const hi = arch(y, DIV, 11);
+    if (hi > 0) R(b, DOOR_X - hi, y, hi * 2, 1, '#0d0814');
+  }
+  R(b, DOOR_X - 2, DIV - 3, 4, 3, C.gold);
+  R(b, DOOR_X - 1, DIV - 3, 2, 1, C.goldH);
+  // teal banners on the partition
+  for (const px of [48, 272]) {
+    R(b, px - 4, DIV + 1, 9, 1, C.gold);
+    R(b, px - 3, DIV + 2, 7, 13, '#1f4a52');
+    R(b, px - 3, DIV + 2, 1, 13, '#2f6b74');
+    R(b, px - 1, DIV + 15, 3, 1, '#1f4a52');
+    R(b, px, DIV + 6, 1, 4, C.goldH);
+  }
+  // wing floor: a cooler, darker oak so the two rooms read apart
+  for (let y = DIV + DIV_H, row = 0; y < H; y += 5, row++) {
+    R(b, 0, y, W, 5, ['#26191a', '#2a1c1c', '#2f2020'][row % 3]);
+    R(b, 0, y, W, 1, '#1c1212');
+    for (let x = Math.floor(rand() * 40); x < W; x += 34 + Math.floor(rand() * 20)) R(b, x, y + 1, 1, 4, '#1c1212');
+  }
+  // teal career carpet under the wing desks
+  rug(58, 232, 250, 62, '#1f3a46', '#2f5a68');
   // warm pools of light around desks
   for (const l of lights) {
     for (let y = l.y - 22; y < l.y + 22; y++)
@@ -154,14 +192,14 @@ export function createBackdrop(canvas, { lights = [] } = {}) {
   // floor vignette
   for (let y = WALL + 3; y < H; y++)
     for (let x = 0; x < W; x++) {
-      const e = Math.min(x, W - 1 - x, H - 1 - y) / 26;
+      const e = Math.min(x, W - 1 - x, H - 1 - y, y > DIV ? (y - DIV - DIV_H) * 2 + 8 : 99) / 26;
       if (e < 1 && dither(x, y, (1 - e) * 0.5)) R(b, x, y, 1, 1, '#140c0a');
     }
 
   // ---- animated layer ----
-  const candles = Array.from({ length: 13 }, () => ({
+  const candles = Array.from({ length: 18 }, (_, i) => ({
     x: Math.round(8 + rand() * (W - 16)),
-    y: Math.round(4 + rand() * 54),
+    y: i < 13 ? Math.round(4 + rand() * 54) : Math.round(DIV + DIV_H + 3 + rand() * 12),
     h: 5 + Math.round(rand() * 4),
     amp: 1 + rand() * 1.6,
     sp: 0.4 + rand() * 0.4,

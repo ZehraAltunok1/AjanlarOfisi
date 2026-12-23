@@ -1,6 +1,6 @@
 // AjanlarOfisi office screen. Reads /api/* (local server) and draws the newsroom as a
 // pixel-art night hall: stone walls, floating candles, agents as little characters in chairs.
-import { seatImage, characterImage } from './sprites.js';
+import { seatImage, characterImage, chairImage } from './sprites.js';
 import { createBackdrop } from './sahne.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -16,7 +16,13 @@ const DESKS = {
   cevirmen: { label: 'Çevirmen', short: 'Kabul edilen yazıları Türkçeye çevirir', x: 760, y: 530 },
   yayinci: { label: 'Yayıncı', short: 'Onaylı yazıları gazeteye dizer', x: 560, y: 520 },
   'icerik-uretici': { label: 'İçerik Üreticisi', short: 'Yayınlanan sayıdan bülten, LinkedIn ve dizi paketi hazırlar', x: 130, y: 530 },
-  zehra: { label: 'Zehra · Patron', short: 'Yayın onayı burada verilir', x: 840, y: 225 },
+  zehra: { label: 'Zehra · Patron', short: 'Yayın ve mail onayı burada verilir', x: 840, y: 225 },
+  // Kariyer Kanadı (job-search team; its data lives outside the repo, in ../IsArama)
+  'ilan-avcisi': { label: 'İlan Avcısı', short: 'Açık iş ve staj ilanlarını tarar', x: 230, y: 820, team: 'is-arama' },
+  'etkinlik-takipcisi': { label: 'Etkinlik Takipçisi', short: 'Günlük etkinlik ve programları takip eder', x: 390, y: 820, team: 'is-arama' },
+  eslestirici: { label: 'Eşleştirici', short: 'İlanları profiline göre puanlar', x: 550, y: 820, team: 'is-arama' },
+  'basvuru-yazari': { label: 'Başvuru Yazarı', short: 'Mail ve form metni taslakları yazar', x: 710, y: 820, team: 'is-arama' },
+  postaci: { label: 'Postacı', short: 'Yalnızca senin tek tek onayladığın maili gönderir', x: 870, y: 820, team: 'is-arama' },
 };
 // Who sits where in the night hall: [character, chair style] (see sprites.js).
 const CAST = {
@@ -29,6 +35,11 @@ const CAST = {
   yayinci: ['mouse', 'cat'],
   'icerik-uretici': ['mouse', 'owl'],
   zehra: ['boss', 'witch'],
+  'ilan-avcisi': ['fox', 'cat'],
+  'etkinlik-takipcisi': ['bunny', 'frog'],
+  eslestirici: ['hedgehog', 'wizard'],
+  'basvuru-yazari': ['penguin', 'owl'],
+  postaci: ['raven', 'witch'],
 };
 // Extras: people who stand in the office but have no job in the run (no events, not clickable).
 // Removed for now at Zehra's request (2026-12-16); to bring back, restore:
@@ -46,6 +57,8 @@ function drawFigurant(svg, f) {
 }
 
 const ORDER = ['haber-avcisi', 'dogrulayici', 'yazar', 'bekci', 'cevirmen', 'zehra', 'yayinci', 'icerik-uretici'];
+const CAREER_ORDER = ['ilan-avcisi', 'etkinlik-takipcisi', 'eslestirici', 'basvuru-yazari', 'postaci'];
+const TEAM_LABEL = { blog: 'Blog · Noonwire', medya: 'Medya · Paylaşım', 'is-arama': 'İş Arama · Kariyer' };
 
 const STATUS = {
   uyuyor: { label: 'uyuyor', color: 'var(--s-uyuyor)' },
@@ -152,6 +165,40 @@ function drawRoom(svg) {
   for (const [bx, d] of [[36, 0], [46, 0.6], [52, 1.2]]) el('rect', { x: bx, y: 272, width: 4, height: 4, fill: '#a5e88a', class: 'bubble-up', style: `animation-delay:${d}s` }, pot);
   rect(pot, 26, 312, 6, 6, '#1b1020');
   rect(pot, 56, 312, 6, 6, '#1b1020');
+  drawWing(svg);
+}
+
+// Kariyer Kanadı props: plaque on the partition, job board, post box.
+function drawWing(svg) {
+  rect(svg, 628, 598, 200, 30, '#1b1020');
+  rect(svg, 632, 602, 192, 22, '#14303a', { stroke: '#c98f2c', 'stroke-width': 2 });
+  text(svg, 728, 618, 'KARİYER KANADI', { 'text-anchor': 'middle', fill: '#f6e7c1', 'font-size': 11, class: 'wall-text' });
+  // cork job board on an easel
+  const board = el('g', {}, svg);
+  rect(board, 40, 760, 6, 46, '#3b2416');
+  rect(board, 128, 760, 6, 46, '#3b2416');
+  rect(board, 18, 656, 138, 108, '#1b1020');
+  rect(board, 22, 660, 130, 100, '#8a5a3b');
+  rect(board, 28, 666, 118, 88, '#a8794f');
+  const cards = [[34, 672, '#f2e3c0'], [72, 676, '#d7ecf2'], [110, 670, '#f2e3c0'], [38, 712, '#f6d6c8'], [78, 716, '#f2e3c0'], [112, 710, '#d7ecf2']];
+  for (const [cx, cy, col] of cards) {
+    rect(board, cx, cy, 28, 30, col, { stroke: '#1b1020', 'stroke-width': 1 });
+    rect(board, cx + 4, cy + 8, 18, 2, '#6b5a48');
+    rect(board, cx + 4, cy + 13, 14, 2, '#9b8a6a');
+    rect(board, cx + 4, cy + 18, 16, 2, '#9b8a6a');
+    el('circle', { cx: cx + 14, cy: cy + 2, r: 3, fill: '#a83246', stroke: '#1b1020', 'stroke-width': 1 }, board);
+  }
+  text(svg, 87, 822, 'İLAN PANOSU', { 'text-anchor': 'middle', fill: '#cdbf9f', 'font-size': 9, class: 'wall-text' });
+  // post box: the flag goes up while mail drafts wait for Zehra
+  const box = el('g', {}, svg);
+  rect(box, 64, 900, 8, 14, '#1b1020');
+  rect(box, 46, 842, 46, 60, '#1b1020');
+  rect(box, 49, 845, 40, 54, '#7c1d2e');
+  rect(box, 49, 845, 40, 4, '#a83246');
+  rect(box, 56, 860, 26, 4, '#1b1020');
+  rect(box, 58, 876, 22, 2, '#c98f2c');
+  el('g', { id: 'mail-flag' }, box);
+  text(svg, 128, 880, 'POSTA', { 'text-anchor': 'middle', fill: '#cdbf9f', 'font-size': 9, class: 'wall-text' });
 }
 
 function drawFlow(svg) {
@@ -161,6 +208,11 @@ function drawFlow(svg) {
     const a = pts[i];
     const b = pts[i + 1];
     el('line', { x1: a.x, y1: a.y + 48, x2: b.x, y2: b.y + 48, stroke: '#d9a441', 'stroke-width': 2, 'stroke-dasharray': '4 6' }, g);
+  }
+  for (let i = 0; i < CAREER_ORDER.length - 1; i++) {
+    const a = DESKS[CAREER_ORDER[i]];
+    const b = DESKS[CAREER_ORDER[i + 1]];
+    el('line', { x1: a.x, y1: a.y + 48, x2: b.x, y2: b.y + 48, stroke: '#6fb7c4', 'stroke-width': 2, 'stroke-dasharray': '4 6' }, g);
   }
   const ed = DESKS['yayin-yonetmeni'];
   for (const id of ORDER) {
@@ -181,6 +233,7 @@ function drawDesk(svg, id) {
   const seat = el('g', { class: 'char seat' }, g);
   pix(seat, seatImage(who, false, chair), x - 50, y - 108, 100, 165, { class: 'pix f0' });
   pix(seat, seatImage(who, true, chair), x - 50, y - 108, 100, 165, { class: 'pix f1' });
+  pix(seat, chairImage(chair), x - 50, y - 108, 100, 165, { class: 'pix empty' });
   text(g, x + 22, y - 64, 'z Z', { class: 'zzz' });
   // low desk in front of the chair
   rect(g, x - 59, y - 1, 118, 10, '#1b1020');
@@ -234,6 +287,7 @@ function buildScene() {
   for (const id of Object.keys(DESKS)) drawDesk(svg, id);
   for (const f of FIGURANTS) drawFigurant(svg, f);
   el('g', { id: 'flyers' }, svg);
+  el('g', { id: 'walkers' }, svg);
   tickClock();
   setInterval(tickClock, 30_000);
 }
@@ -280,6 +334,10 @@ function derive(events, upto = events.length - 1) {
         // Bekçi sends a rejected draft back: to Yazar (English) or Çevirmen (Turkish).
         if (e.kimden === 'bekci' && st.bekci === 'red' && e.kime in st) st[e.kime] = 'red';
         break;
+      case 'onaylandi':
+        st.zehra = 'bitti';
+        notes.zehra = 'onaylandı';
+        break;
       case 'yayinlandi':
         st[who] = 'bitti';
         st['yayin-yonetmeni'] = 'bitti';
@@ -300,7 +358,7 @@ function paint(upto) {
   const { st, notes } = derive(events, upto ?? events.length - 1);
   for (const id of Object.keys(DESKS)) {
     const g = $(`#desk-${id}`);
-    g.setAttribute('class', `desk st-${st[id]}${app.selected === id ? ' selected' : ''}`);
+    g.setAttribute('class', `desk st-${st[id]}${app.selected === id ? ' selected' : ''}${life.away.has(id) ? ' away' : ''}${life.hop.has(id) ? ' hop' : ''}`);
     const lamp = g.querySelector('.lamp');
     lamp.setAttribute('fill', STATUS[st[id]].color);
     lamp.style.color = STATUS[st[id]].color; // drop-shadow glow uses currentColor
@@ -310,6 +368,8 @@ function paint(upto) {
     bubble.setAttribute('visibility', showNote && msg ? 'visible' : 'hidden');
     bubble.querySelector('text').textContent = msg.length > 24 ? `${msg.slice(0, 23)}…` : msg;
   }
+  life.st = st;
+  paintMailFlag();
   const published = events.slice(0, (upto ?? events.length - 1) + 1).some((e) => e.olay === 'yayinlandi');
   const out = $('#press-out');
   out.innerHTML = '';
@@ -390,7 +450,10 @@ function renderSide(st, notes) {
     if (st.zehra === 'bekliyor') {
       const n = document.createElement('div');
       n.className = 'notice';
-      n.textContent = 'Taslaklar onayını bekliyor. Okumak için aşağıdaki dosyalara tıkla; onaylamak için Claude\'a "onayla" yaz.';
+      n.textContent =
+        app.team === 'is-arama'
+          ? 'Mail taslakları onayını bekliyor. Dosyalardan oku; göndermek için Claude\'a tek tek "gönder: <tarih> / <taslak>" yaz.'
+          : 'Taslaklar onayını bekliyor. Okumak için aşağıdaki dosyalara tıkla; onaylamak için Claude\'a "onayla" yaz.';
       side.appendChild(n);
     }
     const h = document.createElement('h3');
@@ -514,6 +577,222 @@ function fly(fromId, toId, ms) {
   requestAnimationFrame(step);
 }
 
+/* ---------- office life: agents stand up, walk, hand over work and chat ---------- */
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const life = { away: new Set(), hop: new Set(), st: {}, walking: 0 };
+const SCALE = 2.5; // same as the seated sprites (40x66 px -> 100x165 SVG units)
+const HALL_AISLE = 470;
+const WING_AISLE = 700;
+const DOOR = { x: 480, hall: 592, wing: 664 };
+const inWing = (p) => p.y > 640;
+
+// where an agent stands when it leaves its chair (beside the desk, on the aisle side)
+function spot(id) {
+  const d = DESKS[id];
+  const side = d.x > 800 ? -78 : 78;
+  return { x: d.x + side, y: d.y + 40 };
+}
+
+function route(a, b) {
+  const pts = [a];
+  const aisle = (p) => (inWing(p) ? WING_AISLE : HALL_AISLE);
+  if (inWing(a) === inWing(b)) {
+    pts.push({ x: a.x, y: aisle(a) }, { x: b.x, y: aisle(b) });
+  } else {
+    const first = inWing(a) ? DOOR.wing : DOOR.hall;
+    const second = inWing(a) ? DOOR.hall : DOOR.wing;
+    pts.push({ x: a.x, y: aisle(a) }, { x: DOOR.x, y: aisle(a) }, { x: DOOR.x, y: first }, { x: DOOR.x, y: second }, { x: DOOR.x, y: aisle(b) }, { x: b.x, y: aisle(b) });
+  }
+  pts.push(b);
+  return pts;
+}
+
+const wait = (ms) => new Promise((res) => setTimeout(res, ms));
+
+function markDesk(id) {
+  const g = $(`#desk-${id}`);
+  if (!g) return;
+  g.classList.toggle('away', life.away.has(id));
+  g.classList.toggle('hop', life.hop.has(id));
+}
+
+function hop(id) {
+  life.hop.add(id);
+  markDesk(id);
+  setTimeout(() => {
+    life.hop.delete(id);
+    markDesk(id);
+  }, 650);
+}
+
+// pixel speech bubble in the walkers layer
+function say(x, yTop, msg, ms = 1800) {
+  const layer = $('#walkers');
+  const g = el('g', { class: 'speech' }, layer);
+  const w = Math.max(48, msg.length * 6.6 + 18);
+  rect(g, x - w / 2, yTop - 26, w, 22, '#f6e7c1', { stroke: '#1b1020', 'stroke-width': 2 });
+  rect(g, x - 4, yTop - 5, 8, 5, '#f6e7c1');
+  rect(g, x - 4, yTop - 5, 2, 5, '#1b1020');
+  rect(g, x + 2, yTop - 5, 2, 5, '#1b1020');
+  text(g, x, yTop - 11, msg, { 'text-anchor': 'middle', fill: '#1b1020' });
+  setTimeout(() => g.remove(), ms);
+}
+
+function makeWalker(id, carrying) {
+  const who = CAST[id][0];
+  const img = characterImage(who);
+  const w = img.w * SCALE;
+  const h = img.h * SCALE;
+  const g = el('g', { class: 'walker' }, $('#walkers'));
+  el('ellipse', { cx: 0, cy: 0, rx: 17, ry: 4, fill: '#000', opacity: 0.35 }, g);
+  const body = el('g', { class: 'walker-body' }, g);
+  pix(body, img.src, -w / 2, -h, w, h);
+  if (carrying) {
+    const p = el('g', {}, body);
+    rect(p, -10, -h - 22, 20, 18, '#f2e3c0', { stroke: '#1b1020', 'stroke-width': 2 });
+    rect(p, -6, -h - 16, 12, 2, '#9b8a6a');
+    rect(p, -6, -h - 11, 9, 2, '#9b8a6a');
+  }
+  return { g, body, h };
+}
+
+// walks along a polyline; speed in SVG units per second
+function walkPath(walker, pts, speed) {
+  return new Promise((resolve) => {
+    let seg = 0;
+    let from = pts[0];
+    let t0 = performance.now();
+    const place = (x, y, dir, step) => {
+      walker.g.setAttribute('transform', `translate(${x} ${y})`);
+      walker.body.setAttribute('transform', `translate(0 ${step ? -3 : 0}) scale(${dir < 0 ? -1 : 1} 1)`);
+    };
+    let dir = 1;
+    const tick = (now) => {
+      if (seg >= pts.length - 1) return resolve();
+      const to = pts[seg + 1];
+      const dist = Math.hypot(to.x - from.x, to.y - from.y);
+      const dur = Math.max(1, (dist / speed) * 1000);
+      const p = Math.min(1, (now - t0) / dur);
+      if (to.x !== from.x) dir = to.x < from.x ? -1 : 1;
+      place(from.x + (to.x - from.x) * p, from.y + (to.y - from.y) * p, dir, Math.floor(now / 140) % 2);
+      if (p >= 1) {
+        seg++;
+        from = to;
+        t0 = now;
+      }
+      requestAnimationFrame(tick);
+    };
+    place(from.x, from.y, 1, 0);
+    requestAnimationFrame(tick);
+  });
+}
+
+async function trip(id, target, { carrying = false, speed = 150, lines = [], targetId = null } = {}) {
+  life.away.add(id);
+  life.walking++;
+  markDesk(id);
+  const home = spot(id);
+  const walker = makeWalker(id, carrying);
+  try {
+    await walkPath(walker, route(home, target), speed);
+    if (lines[0]) {
+      say(target.x, target.y - walker.h - 8, lines[0]);
+      await wait(1500);
+    }
+    if (targetId && DESKS[targetId] && !life.away.has(targetId)) {
+      hop(targetId);
+      if (lines[1]) say(DESKS[targetId].x, DESKS[targetId].y - 112, lines[1]);
+      await wait(1400);
+    } else if (lines[1]) {
+      await wait(300);
+    }
+    if (carrying) walker.body.lastChild?.remove();
+    await walkPath(walker, route(target, home), speed);
+  } finally {
+    walker.g.remove();
+    life.away.delete(id);
+    life.walking--;
+    markDesk(id);
+  }
+}
+
+const HANDOFF_LINES = {
+  bekci: ['Kontrol eder misin?', 'Kural kitabım hazır.'],
+  cevirmen: ['Çeviriye hazır.', 'Kalemim hazır.'],
+  postaci: ['Onay gelince gönder.', 'Onaysız asla.'],
+  zehra: ['Onayını bekliyoruz.', 'Bakıyorum.'],
+};
+function handoff(fromId, toId, speed, e = {}) {
+  const ok = DESKS[fromId] && DESKS[toId] && fromId !== toId && !life.away.has(fromId) && !life.away.has(toId);
+  if (!ok || reduceMotion.matches || document.hidden || life.walking >= 3) return fly(fromId, toId, speed);
+  const rejected = fromId === 'bekci' && life.st.bekci === 'red';
+  const lines = rejected ? ['Bir daha bak.', 'Hemen düzeltirim.'] : HANDOFF_LINES[toId] ?? ['Sıra sende!', 'Aldım, bakıyorum.'];
+  const a = spot(fromId);
+  const b = spot(toId);
+  // during a replay the whole trip has to fit roughly into three event ticks
+  const dist = route(a, b).reduce((sum, p, i, arr) => (i ? sum + Math.hypot(p.x - arr[i - 1].x, p.y - arr[i - 1].y) : 0), 0);
+  const v = app.replaying ? Math.max(150, dist / ((speed * 1.4) / 1000)) : 170;
+  trip(fromId, { x: b.x + (a.x < b.x ? -24 : 24), y: b.y }, { carrying: true, speed: v, lines, targetId: toId });
+}
+
+// idle chatter: who visits whom, and what they say
+const CHAT_HALL = [
+  ['Kahve mi, iksir mi?', 'İksir, tabii.'],
+  ['Bugün kaç sayfa?', 'Tavana yakın.'],
+  ['Bekçi bugün sert.', 'Kurallar kurallar.'],
+  ['Kaynak var mı?', 'Birincil, linkli.'],
+  ['Saat kaç oldu?', 'Yayına az kaldı.'],
+  ['Defterine ne yazdın?', 'Tek ders, kısa.'],
+];
+const CHAT_WING = [
+  ['Yeni ilan var mı?', 'Üç tane, bakıyorum.'],
+  ['Son tarih ne zaman?', 'Not aldım.'],
+  ['Bu ilan uyuyor mu?', 'Puanı dört.'],
+  ['Taslak kaç kelime?', '180 altında.'],
+  ['Mail gitti mi?', 'Onay bekliyor.'],
+  ['Etkinlik listesi?', 'Takvime işledim.'],
+];
+const POI = [
+  { x: 92, y: 335, line: 'İksir kaynıyor.' },
+  { x: 120, y: 150, line: 'Gece ne güzel.' },
+  { x: 500, y: 590, line: 'Baskı makinesi sessiz.' },
+  { x: 180, y: 780, line: 'Panoda yeni ilan.' },
+  { x: 150, y: 905, line: 'Posta kutusu boş.' },
+  { x: 480, y: 690, line: 'Kanatlar arası mola.' },
+];
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+function lifeTick() {
+  if (app.replaying || reduceMotion.matches || document.hidden || life.walking >= 2) return;
+  if (Math.random() > 0.4) return;
+  const idle = Object.keys(DESKS).filter((id) => !life.away.has(id) && !['calisiyor', 'bekliyor', 'red'].includes(life.st[id] ?? 'uyuyor'));
+  if (!idle.length) return;
+  const id = pick(idle);
+  const wing = !!DESKS[id].team;
+  if (Math.random() < 0.6) {
+    const peers = idle.filter((p) => p !== id && p !== 'zehra');
+    if (!peers.length) return;
+    const near = peers.filter((p) => !!DESKS[p].team === wing);
+    const other = pick(near.length && Math.random() < 0.8 ? near : peers);
+    const s = spot(other);
+    const lines = pick(wing || DESKS[other].team ? CHAT_WING : CHAT_HALL);
+    trip(id, { x: s.x + (spot(id).x < s.x ? -26 : 26), y: s.y }, { lines, targetId: other, speed: 120 });
+  } else {
+    const p = pick(POI);
+    trip(id, { x: p.x, y: p.y }, { lines: [p.line], speed: 120 });
+  }
+}
+
+function paintMailFlag() {
+  const g = $('#mail-flag');
+  if (!g) return;
+  g.innerHTML = '';
+  const waiting = app.state?.teams.find((t) => t.name === 'is-arama')?.status?.durum === 'onay-bekliyor';
+  rect(g, 89, waiting ? 828 : 856, 4, waiting ? 30 : 4, '#1b1020');
+  if (waiting) rect(g, 92, 828, 16, 10, '#f6d673', { stroke: '#1b1020', 'stroke-width': 1 });
+  else rect(g, 92, 852, 14, 6, '#5c3a24', { stroke: '#1b1020', 'stroke-width': 1 });
+}
+
 function replay() {
   const events = app.run?.events ?? [];
   if (!events.length) return;
@@ -529,7 +808,7 @@ function replay() {
     if (i >= events.length) return stopReplay();
     app.cursor = i;
     const e = events[i];
-    if (e.olay === 'teslim') fly(e.kimden, e.kime, speed);
+    if (e.olay === 'teslim') handoff(e.kimden, e.kime, speed, e);
     paint(i);
   }, speed);
 }
@@ -559,7 +838,7 @@ async function loadRun() {
 function fillSelectors() {
   const teamSel = $('#team');
   teamSel.innerHTML = '';
-  for (const t of app.state.teams) teamSel.add(new Option(({ blog: 'Blog · Noonwire', medya: 'Medya · Paylaşım' })[t.name] ?? t.name, t.name));
+  for (const t of app.state.teams) teamSel.add(new Option(TEAM_LABEL[t.name] ?? t.name, t.name));
   teamSel.value = app.team;
   const runSel = $('#run');
   runSel.innerHTML = '';
@@ -597,7 +876,7 @@ async function poll() {
     $('#live').classList.remove('off');
     if (app.replaying) return;
     const fresh = app.run.events.slice(before);
-    for (const e of fresh) if (e.olay === 'teslim') fly(e.kimden, e.kime, 900);
+    for (const e of fresh) if (e.olay === 'teslim') handoff(e.kimden, e.kime, 900, e);
     renderLedger();
     paint();
   } catch {
@@ -613,5 +892,6 @@ async function main() {
   renderLedger();
   paint();
   setInterval(poll, 4000);
+  setInterval(lifeTick, 3000);
 }
 main();

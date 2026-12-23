@@ -12,6 +12,10 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
 const PUBLIC = join(HERE, 'public');
+// The job-search team keeps its data outside this public repo (ANAYASA draft, Madde 10.4):
+// <Desktop>/IsArama next to AjanlarOfisi. Only read here, never served outside this machine.
+const PRIVATE_TEAMS = { 'is-arama': resolve(ROOT, '..', 'IsArama') };
+const teamDir = (name) => PRIVATE_TEAMS[name] ?? join(ROOT, 'takimlar', name);
 const PORT = Number(process.env.OFIS_PORT ?? 4400);
 const HOST = '127.0.0.1'; // never expose outside this machine
 
@@ -78,7 +82,7 @@ async function teams() {
   const names = (await readdir(dir)).filter((n) => SAFE_NAME.test(n));
   return Promise.all(
     names.map(async (name) => {
-      const tdir = join(dir, name);
+      const tdir = teamDir(name);
       const kosu = join(tdir, 'kosu');
       const runs = existsSync(kosu) ? (await readdir(kosu)).filter((d) => SAFE_DATE.test(d)).sort().reverse() : [];
       return {
@@ -92,7 +96,7 @@ async function teams() {
 }
 
 async function run(team, date) {
-  const rdir = join(ROOT, 'takimlar', team, 'kosu', date);
+  const rdir = join(teamDir(team), 'kosu', date);
   if (!existsSync(rdir)) return null;
   const raw = await readText(join(rdir, 'olaylar.jsonl'));
   const events = raw
@@ -140,7 +144,7 @@ const server = createServer(async (req, res) => {
       const date = url.searchParams.get('date') ?? '';
       const name = url.searchParams.get('name') ?? '';
       if (!SAFE_NAME.test(team) || !SAFE_DATE.test(date) || !SAFE_FILE.test(name)) return send(res, 400, { error: 'bad params' });
-      const p = join(ROOT, 'takimlar', team, 'kosu', date, name);
+      const p = join(teamDir(team), 'kosu', date, name);
       return existsSync(p) ? send(res, 200, await readFile(p, 'utf8'), 'text/plain; charset=utf-8') : send(res, 404, 'not found', 'text/plain');
     }
 

@@ -303,7 +303,145 @@ const GUEST = {
   hover: { rows: {} },
 };
 
-export const CHARACTERS = { wizard: WIZARD, cat: CAT, owl: OWL, frog: FROG, witch: WITCH, dragon: DRAGON, mouse: MOUSE, boss: BOSS, guest: GUEST };
+// ---- Kariyer Kanadı (job-search wing) ----
+const FOX = {
+  rows: [
+    '.kk............kk.',
+    '.kOk..........kOk.',
+    '.kOOk........kOOk.',
+    '.kOOOkkkkkkkkOOOk.',
+    '..kOOOOOOOOOOOOk..',
+    '.kOOOOOOOOOOOOOOk.',
+    '.kOkkOOOOOOOOkkOk.',
+    '.kOkwOOOOOOOOwkOk.',
+    '.kwwOOOOkkOOOOwwk.',
+    '..kwwwwwkkwwwwwk..',
+    '...kkwwwwwwwwkk...',
+    '...kggggggggggk...',
+    '..koooggGGggoook..',
+    '..kooooowwoooook..',
+    '..kooooowwoooook..',
+    '..kokoowwwwookok..',
+    '..kwwwkkkkkkwwwk..',
+    '..kkkkk....kkkkk..',
+  ],
+  extra: [[16, 15, 'k'], [16, 14, 'o'], [17, 14, 'k'], [16, 13, 'O'], [17, 13, 'k'], [16, 12, 'w'], [17, 12, 'k'], [16, 11, 'k']],
+  hover: {
+    rows: { 6: '.kOOOOOOOOOOOOOOk.', 7: '.kOkOkOOOOOOkOkOk.' },
+    extra: [[16, 15, 'k'], [16, 14, 'o'], [17, 14, 'k'], [16, 13, 'O'], [17, 13, 'k'], [16, 12, 'w'], [17, 12, 'k'], [16, 11, 'k'], [0, 3, 'c'], [17, 6, 'G']],
+  },
+};
+
+const BUNNY = {
+  rows: [
+    '....kk......kk....',
+    '...kwxk....kxwk...',
+    '...kwxk....kxwk...',
+    '...kwxk....kxwk...',
+    '...kwxkkkkkkxwk...',
+    '..kwwwwwwwwwwwwk..',
+    '.kwwwwwwwwwwwwwwk.',
+    '.kwwkkwwwwwwkkwwk.',
+    '.kwwkbwwwwwwbkwwk.',
+    '.kxwwwwwqqwwwwwxk.',
+    '..kwwwwwwwwwwwwk..',
+    '...kkwwwwwwwwkk...',
+    '...kmmMMMMMMmmk...',
+    '..kmmMmmmmmmmMmk..',
+    '..kmmmmyyyymmmmk..',
+    '..kwmmmyyyymmmwk..',
+    '..kmmmmmmmmmmmmk..',
+    '..kwwwkkkkkkwwwk..',
+    '..kkkkk....kkkkk..',
+  ],
+  hover: {
+    rows: { 1: '..kwxk......kxwk..', 7: '.kwwwwwwwwwwwwwwk.', 8: '.kwwkkwwwwwwkkwwk.' },
+    extra: [[1, 2, 'c'], [16, 3, 'G']],
+  },
+};
+
+const HEDGEHOG = {
+  rows: [
+    '..k.k.k.kk.k.k.k..',
+    '.kSkSkSkSSkSkSkSk.',
+    '.kSSSSSSSSSSSSSSk.',
+    'kSsSSsSSSSSSsSSsSk',
+    'kSSSSuuuuuuuuSSSSk',
+    'kSSSuuuuuuuuuuSSSk',
+    'kSSuukkuuuukkuuSSk',
+    'kSSuukwuuuukwuuSSk',
+    '.kSxuuuukkuuuuxSk.',
+    '..kSuuuuuuuuuuSk..',
+    '...kkuuuuuuuukk...',
+    '...kttttttttttk...',
+    '..kttTttttttTttk..',
+    '..ktttttuutttttk..',
+    '..kutttttttttttk..',
+    '..kttttttttttttk..',
+    '..kssskkkkkksssk..',
+    '..kkkkk....kkkkk..',
+  ],
+  hover: {
+    rows: { 6: 'kSSuuuuuuuuuuuSSSk', 7: 'kSSukkuuuuukkuuSSk' },
+    extra: [[0, 1, 'c'], [17, 2, 'G']],
+  },
+};
+
+const PENGUIN = {
+  rows: [
+    '.....kkkkkkkk.....',
+    '....kllllllllk....',
+    '...kllllllllllk...',
+    '..kllwwwllwwwllk..',
+    '..klwwwwwwwwwwlk..',
+    '..klwkkwwwwkkwlk..',
+    '..klwkwwwwwwkwlk..',
+    '..klwwwwGGwwwwlk..',
+    '..klxwwweewwwxlk..',
+    '...kllwwwwwwllk...',
+    '..klllwRRRRwlllk..',
+    '..kllwwwRRwwwllk..',
+    '.kllwwwwwwwwwwllk.',
+    '.kllwwwwwwwwwwllk.',
+    '..klwwwwwwwwwwlk..',
+    '..kllwwwwwwwwllk..',
+    '...kGGGkkkkGGGk...',
+    '...kkkkk..kkkkk...',
+  ],
+  hover: {
+    rows: { 5: '..klwwwwwwwwwwlk..', 6: '..klwkkwwwwkkwlk..' },
+    extra: [[1, 1, 'c'], [16, 4, 'G']],
+  },
+};
+
+const RAVEN = {
+  rows: [
+    '......kkkkkk......',
+    '.....kvVVVVvk.....',
+    '....kvVVVVVVvk....',
+    '...kvvVVVVVVvvk...',
+    '...kvkkvvvvkkvk...',
+    '...kvkGvvvvGkvk...',
+    '...kvvvGGGGvvvk...',
+    '....kvvvGGvvvk....',
+    '...kvvvvvvvvvvk...',
+    '..kvVVvvvvvvVVvk..',
+    '.kvVVVvrrrrvVVVvk.',
+    '.kvVVvvrRRrvvVVvk.',
+    '.kvVvvvrrrrvvvVvk.',
+    '..kvvvvvvvvvvvvk..',
+    '..kvvvvvvvvvvvvk..',
+    '...kvvvvvvvvvvk...',
+    '....kGGkkkkGGk....',
+    '...kkkkk..kkkkk...',
+  ],
+  hover: {
+    rows: { 4: '...kvvvvvvvvvvk...', 5: '...kvkkvvvvkkvk...' },
+    extra: [[1, 3, 'c'], [16, 1, 'G']],
+  },
+};
+
+export const CHARACTERS = { wizard: WIZARD, cat: CAT, owl: OWL, frog: FROG, witch: WITCH, dragon: DRAGON, mouse: MOUSE, boss: BOSS, guest: GUEST, fox: FOX, bunny: BUNNY, hedgehog: HEDGEHOG, penguin: PENGUIN, raven: RAVEN };
 
 function grid(def, hover) {
   const rows = def.rows.slice();
@@ -446,6 +584,15 @@ export function seatImage(who, hover, chair) {
   c.width = SEAT.W;
   c.height = SEAT.H;
   drawSeat(c.getContext('2d'), who, hover, chair);
+  return c.toDataURL();
+}
+// Empty chair (the agent has stood up and is walking around the office).
+export function chairImage(chair) {
+  const c = document.createElement('canvas');
+  c.width = SEAT.W;
+  c.height = SEAT.H;
+  const ctx = c.getContext('2d');
+  seatAndLegs(ctx, CHAIRS[chair](ctx));
   return c.toDataURL();
 }
 export function characterImage(who, hover = false) {

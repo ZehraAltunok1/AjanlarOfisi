@@ -512,3 +512,36 @@ select {
     grid-template-columns: 3.4rem minmax(0, 1fr);
   }
 }
+
+/* --- office life: empty chairs, walkers, speech --- */
+.seat .empty {
+  display: none;
+}
+.desk.away .seat .f0,
+.desk.away .seat .f1,
+.desk.away .zzz {
+  display: none;
+}
+.desk.away .seat .empty {
+  display: inline;
+}
+.desk.hop .seat {
+  animation: hop 0.5s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+.walker,
+.speech {
+  pointer-events: none;
+}
+.speech text {
+  font-family: var(--pixel);
+  font-size: 9px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .desk.hop .seat {
+    animation: none;
+  }
+}
+
+.ledger-item {
+  overflow-wrap: anywhere;
+}
