@@ -58,7 +58,7 @@ function renderSetup(b) {
   $('#kurulum').hidden = done;
   $('#kurulum-list').innerHTML = items
     .map(
-      (i) => `<li class="${i.ok ? 'ok' : 'todo'}"><span class="mark" aria-hidden="true">${i.ok ? '✓' : '○'}</span>
+      (i) => `<li class="${i.ok ? 'ok' : 'todo'}"><span class="mark" aria-hidden="true">${i.ok ? '✓' : ''}</span>
         <span><strong>${esc(i.text)}</strong>${!i.ok && i.hint ? `<small>${esc(i.hint)}</small>` : ''}</span>
         <span class="sr-only">${i.ok ? 'tamam' : 'bekliyor'}</span></li>`,
     )
@@ -225,7 +225,7 @@ function renderListings(r) {
       const warn = x.not ? `<small class="warn">${esc(x.not)}</small>` : '';
       const extra = x.tur === 'etkinlik' && x['etkinlik-tarihi'] ? `<small>Etkinlik: ${esc(x['etkinlik-tarihi'])}</small>` : '';
       return `<tr>
-        <td><span class="score s${p}" aria-label="${p} / 5">${'■'.repeat(p)}<span class="off">${'■'.repeat(5 - p)}</span></span></td>
+        <td><span class="score" aria-label="${p} / 5"><span class="meter"><span style="width:${p * 20}%"></span></span>${p}/5</span></td>
         <td class="t">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${title}</a>` : title}
           <small>${esc(x.kurum ?? '')} · ${x.tur}</small>${extra}${x.m.gerekce ? `<small class="why">${esc(x.m.gerekce)}</small>` : ''}${warn}</td>
         <td>${esc(x.yer ?? '')}<small>${esc(x.dil ?? '')}</small></td>
