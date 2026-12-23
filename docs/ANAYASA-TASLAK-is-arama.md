@@ -1,9 +1,7 @@
 # ANAYASA ek madde taslağı — İş Arama Departmanı
 
-> **Durum: TASLAK. Yürürlükte değil.** ANAYASA'yı yalnızca Zehra değiştirir.
-> Zehra bu metni okuyup "anayasayı onayla" derse Madde 10 olarak `ANAYASA.md`'ye eklenir
-> ve Madde 1 ile Madde 7'ye aşağıdaki istisna notları düşülür. O zamana kadar iş arama departmanı
-> yalnızca **okur ve taslak hazırlar**; mail göndermez, Gmail'de taslak oluşturmaz, forma dokunmaz.
+> **Durum: ONAYLANDI (2026-12-23).** Metin `ANAYASA.md` Madde 10 olarak yürürlükte; geçerli olan oradaki metindir.
+> Bu dosya tarihçe için durur.
 
 ## Madde 10 — İş arama departmanı
 

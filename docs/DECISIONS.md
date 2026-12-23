@@ -156,6 +156,6 @@
 - **Karar:** Kişisel veri (CV, profil, ilanlar, taslaklar, gönderim kaydı) repo dışında `Desktop/IsArama` klasöründe durur; ofis onu yalnızca yerelde okur.
   Ajanlar: ilan-avcisi, etkinlik-takipcisi, eslestirici, basvuru-yazari, postaci; denetimi Bekçi yapar (iş arama turu).
   Hiçbir mail Zehra sohbette o maili tek tek adıyla onaylamadan gitmez; ajanlar hesaplara giriş yapmaz, form göndermez.
-  Bu yetkiler ANAYASA'ya Madde 10 olarak eklenecek; taslak `docs/ANAYASA-TASLAK-is-arama.md`, Zehra onaylayana kadar yürürlükte değil.
+  Bu yetkiler ANAYASA Madde 10'dur; Zehra 2026-12-23'te onayladı (Madde 1 ve 7'ye istisna notları düşüldü).
 - **Ofis:** sahne aşağı uzadı (960×930), kemerli kapının ardında Kariyer Kanadı (ilan panosu, posta kutusu, 5 masa). Karakterler artık
   teslimde kâğıtla yürüyüp konuşuyor, boşta birbirini ziyaret ediyor; hareket azaltma tercihinde ve tekrar oynatmada sessiz kalıyor.

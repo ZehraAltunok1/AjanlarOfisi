@@ -3,8 +3,8 @@
 **Amaç:** Zehra için açık ilanları ve günlük açılan etkinlik/programları takip etmek, uygun olanları seçmek,
 başvuru ve iletişim maillerinin **taslaklarını** hazırlamak. Noonwire'dan tamamen ayrı bir departmandır.
 
-> ⚠️ Mail gönderme, Gmail'de taslak oluşturma ve forma dokunma **ANAYASA Madde 10 onaylanana kadar kapalıdır**
-> (taslak: `docs/ANAYASA-TASLAK-is-arama.md`). O zamana kadar takım yalnızca okur ve yerel taslak hazırlar.
+> ✅ ANAYASA Madde 10 yürürlükte (2026-12-23). Mail yalnızca Zehra'nın sohbette tek tek onayladığı taslak için gider;
+> form doldurma yalnızca Zehra o form için açıkça izin verirse. Geri kalan her şey okuma ve yerel taslaktır.
 
 ## Veri nerede
 - Bu klasörde (herkese açık repo) yalnızca **kurallar ve iş tarifi** durur.
@@ -25,7 +25,7 @@ başvuru ve iletişim maillerinin **taslaklarını** hazırlamak. Noonwire'dan t
    `red` → basvuru-yazari düzeltir, en fazla 2 red turu.
 7. **Kapanış** — `06-rapor.md`, `olaylar.jsonl`'a `onay-bekliyor`, `durum.json` → `onay-bekliyor`. Zehra'ya kısa Türkçe özet:
    kaç ilan/etkinlik, hangi 5'e başvuru önerildi, taslak başlıkları, son başvuru tarihleri.
-8. **Gönderim yok.** Zehra bir taslak için sohbette "gönder: D / <taslak-id>" derse (ve Madde 10 yürürlükteyse)
+8. **Gönderim yok.** Zehra bir taslak için sohbette "gönder: D / <taslak-id>" derse (Madde 10.1)
    **postaci** yalnızca o maili gönderir ve `gonderilenler.jsonl`'a yazar.
 
 Commit: bu takımın koşu dosyaları repoya **girmez**. Repoda yalnızca kural/ajan değişiklikleri commit'lenir.
