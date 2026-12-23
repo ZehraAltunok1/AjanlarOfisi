@@ -47,6 +47,7 @@ Alanlar `- alan: değer` satırlarıdır. Tarihler `YYYY-AA-GG`.
 - link: https://...
 - yol: mail | form | site
 - görüldü: 2026-12-23
+- kaynak: Youthall | Coderspace | LinkedIn | Kariyer.net | şirket sitesi   (boşsa panel linkten tahmin eder)
 - etkinlik tarihi: 2027-01-15 · çevrim içi   (yalnızca 02)
 - ücret: yok | ücretli                         (yalnızca 02)
 - not: ⚠️ şüpheli: ...                          (isteğe bağlı)

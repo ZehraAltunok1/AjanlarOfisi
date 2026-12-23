@@ -644,3 +644,32 @@ td small {
     transition: none;
   }
 }
+
+.filters.sources {
+  display: flex;
+  flex-wrap: wrap;
+  background: transparent;
+  padding: 0;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.filters.sources button {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+.filters.sources button[aria-pressed='true'] {
+  background: var(--accent-soft);
+  border-color: #bfdbfe;
+  color: var(--accent);
+  box-shadow: none;
+}
+.filters .n {
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+  margin-left: 2px;
+}
+.src {
+  color: var(--text-2);
+  font-weight: 500;
+}

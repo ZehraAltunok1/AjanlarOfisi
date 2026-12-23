@@ -7,7 +7,7 @@ const esc = (v) =>
 const safeUrl = (u) => (/^https?:\/\//i.test(u ?? '') ? u : null);
 const DAY = 86400000;
 
-const app = { base: null, run: null, date: null, filter: 'hepsi', open: new Set(), sig: '' };
+const app = { base: null, run: null, date: null, filter: 'hepsi', source: 'hepsi', open: new Set(), sig: '' };
 
 async function getJson(url) {
   const r = await fetch(url, { cache: 'no-store' });
@@ -196,17 +196,44 @@ function renderSent(b) {
 }
 
 /* ---------- listings table ---------- */
+// Where a record came from: the "kaynak" field, else guessed from the link's host.
+const HOSTS = [
+  [/youthall\./i, 'Youthall'],
+  [/coderspace\./i, 'Coderspace'],
+  [/linkedin\./i, 'LinkedIn'],
+  [/kariyer\.net/i, 'Kariyer.net'],
+  [/indeed\./i, 'Indeed'],
+];
+function source(x) {
+  if (x.kaynak) return x.kaynak;
+  for (const [re, name] of HOSTS) if (re.test(x.link ?? '')) return name;
+  return 'Şirket / diğer';
+}
+function renderSources(rows) {
+  const box = $('#sources');
+  const counts = new Map();
+  for (const x of rows) counts.set(source(x), (counts.get(source(x)) ?? 0) + 1);
+  if (app.source !== 'hepsi' && !counts.has(app.source)) app.source = 'hepsi';
+  const items = [['hepsi', rows.length], ...[...counts].sort((a, b) => b[1] - a[1])];
+  box.innerHTML = items
+    .map(([k, n]) => `<button type="button" data-s="${esc(k)}" aria-pressed="${app.source === k}">${k === 'hepsi' ? 'Tüm kaynaklar' : esc(k)} <span class="n">${n}</span></button>`)
+    .join('');
+}
 const ONERI_RANK = { başvur: 0, izle: 1, geç: 2 };
 function renderListings(r) {
   const tb = $('#ilanlar');
   if (!r) {
     tb.innerHTML = '<tr><td colspan="6" class="empty">Koşu yok.</td></tr>';
+    $('#sources').innerHTML = '';
     return;
   }
   const match = Object.fromEntries(r.eslesme.map((e) => [e.id, e]));
-  const rows = [...r.ilanlar.map((x) => ({ ...x, tur: 'ilan' })), ...r.etkinlikler.map((x) => ({ ...x, tur: 'etkinlik' }))]
+  const all = [...r.ilanlar.map((x) => ({ ...x, tur: 'ilan' })), ...r.etkinlikler.map((x) => ({ ...x, tur: 'etkinlik' }))];
+  renderSources(all);
+  const rows = all
     .map((x) => ({ ...x, m: match[x.id] ?? {} }))
     .filter((x) => app.filter === 'hepsi' || x.m.oneri === app.filter)
+    .filter((x) => app.source === 'hepsi' || source(x) === app.source)
     .sort(
       (a, b) =>
         (ONERI_RANK[a.m.oneri] ?? 3) - (ONERI_RANK[b.m.oneri] ?? 3) ||
@@ -228,7 +255,7 @@ function renderListings(r) {
       return `<tr>
         <td><span class="score" aria-label="${p} / 5"><span class="meter"><span style="width:${p * 20}%"></span></span>${p}/5</span></td>
         <td class="t">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${title}</a>` : title}
-          <small>${esc(x.kurum ?? '')} · ${x.tur}</small>${extra}${x.m.gerekce ? `<small class="why">${esc(x.m.gerekce)}</small>` : ''}${warn}</td>
+          <small>${esc(x.kurum ?? '')} · ${x.tur} · <span class="src">${esc(source(x))}</span></small>${extra}${x.m.gerekce ? `<small class="why">${esc(x.m.gerekce)}</small>` : ''}${warn}</td>
         <td>${esc(x.yer ?? '')}<small>${esc(x.dil ?? '')}</small></td>
         <td><span class="dl ${dl.cls}">${esc(dl.text)}</span></td>
         <td>${esc(x.yol ?? '')}</td>
@@ -263,7 +290,7 @@ async function load(initial = false) {
     if (app.date) sel.value = app.date;
   }
   const run = app.date ? await getJson(`/api/kariyer/run?date=${app.date}`) : null;
-  const sig = JSON.stringify([base, run, app.filter]);
+  const sig = JSON.stringify([base, run, app.filter, app.source]);
   if (sig === app.sig) return;
   app.sig = sig;
   app.base = base;
@@ -274,6 +301,13 @@ async function load(initial = false) {
 $('#run').addEventListener('change', (e) => {
   app.date = e.target.value || null;
   app.open.clear();
+  load();
+});
+
+$('#sources').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-s]');
+  if (!btn) return;
+  app.source = btn.dataset.s;
   load();
 });
 
