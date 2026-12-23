@@ -20,7 +20,9 @@ http://127.0.0.1:4400/kariyer.html — İş Arama departmanının ekranı (ofis 
 - Veriyi repo dışındaki masaüstü `IsArama` klasöründen okur (ANAYASA Madde 10.4); kayıt biçimi `takimlar/is-arama/kurallar.md` → "Kayıt biçimi".
 - Gösterir: kurulum listesi (Madde 10, profil, imza, CV), onayını bekleyen mail taslakları ve Bekçi kararı, yaklaşan son tarihler,
   gönderilenler, ilan/etkinlik tablosu (uyum puanı, öneri süzgeci), koşu raporu.
-- **Salt okunur:** panelde gönderme düğmesi yok. Her taslağın altında Claude'a yazılacak komut durur (`gönder: <tarih> / <taslak-id>`);
+- **Başvurduklarım:** ilan tablosundaki "Başvurdum" kutusu ve elle ekleme formu `IsArama/basvurular.json`'a yazar (ADR-018);
+  durum (başvurdum, değerlendirmede, mülakat, teklif, olumsuz, senden işlem bekliyor) listeden değiştirilir. Panelin tek yazması budur.
+- **Mail göndermez:** panelde gönderme düğmesi yok. Her taslağın altında Claude'a yazılacak komut durur (`gönder: <tarih> / <taslak-id>`);
   mail yalnızca bu komut sohbette yazılınca gider (Madde 10.1).
 - Kurgusal örnek veriyle denemek için: `node ofis/server.mjs --ornek` → http://127.0.0.1:4401/kariyer.html (`ofis/ornek-isarama/`).
 

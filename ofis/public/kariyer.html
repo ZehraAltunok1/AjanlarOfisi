@@ -54,6 +54,37 @@
         </aside>
       </div>
 
+      <section class="card" aria-labelledby="basvuru-h">
+        <div class="card-head">
+          <h2 id="basvuru-h">Başvurduklarım</h2>
+          <div class="filters" id="bfilters" role="group" aria-label="Duruma göre süz"></div>
+        </div>
+        <p class="lead">
+          Aşağıdaki ilan tablosunda "Başvurdum" kutusunu işaretlediğin ya da buradan elle eklediğin başvurular.
+          Gmail'de bulunanlar baştan eklendi. Bu liste yalnızca senin kaydın: hiçbir şey göndermez, ajanlar aynı yere iki kez önermesin diye okur.
+        </p>
+        <form id="bekle" class="add-form" autocomplete="off">
+          <input name="kurum" placeholder="Şirket" required maxlength="120" aria-label="Şirket" />
+          <input name="baslik" placeholder="Pozisyon" required maxlength="200" aria-label="Pozisyon" />
+          <input name="tarih" type="date" aria-label="Başvuru tarihi" />
+          <button type="submit" class="btn">Ekle</button>
+        </form>
+        <div class="table-wrap">
+          <table class="listings applied">
+            <thead>
+              <tr>
+                <th scope="col">Tarih</th>
+                <th scope="col">Şirket · pozisyon</th>
+                <th scope="col">Kaynak</th>
+                <th scope="col">Durum</th>
+                <th scope="col"><span class="sr-only">Sil</span></th>
+              </tr>
+            </thead>
+            <tbody id="basvurular"></tbody>
+          </table>
+        </div>
+      </section>
+
       <section class="card" aria-labelledby="ilan-h">
         <div class="card-head">
           <h2 id="ilan-h">İlanlar ve etkinlikler</h2>
@@ -69,6 +100,7 @@
           <table class="listings">
             <thead>
               <tr>
+                <th scope="col">Başvurdum</th>
                 <th scope="col">Uyum</th>
                 <th scope="col">İlan / etkinlik</th>
                 <th scope="col">Yer · dil</th>
@@ -89,7 +121,7 @@
     </main>
 
     <footer class="foot">
-      Yalnızca bu bilgisayarda çalışır (127.0.0.1) ve salt okunurdur. Veriler masaüstündeki <code>IsArama</code> klasöründen okunur;
+      Yalnızca bu bilgisayarda çalışır (127.0.0.1) ve senin "başvurdum" işaretlerin dışında salt okunurdur. Veriler masaüstündeki <code>IsArama</code> klasöründen okunur;
       herkese açık repoya girmez.
     </footer>
 

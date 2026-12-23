@@ -1,4 +1,5 @@
-// Kariyer Paneli: read-only view of the job-search department's run files (../IsArama).
+// Kariyer Paneli: view of the job-search department's run files (../IsArama).
+// Its only write is Zehra's own "başvurdum" list (IsArama/basvurular.json, ADR-018).
 // Nothing here sends mail or fills forms. Sending happens only when Zehra names a draft in chat (ANAYASA Madde 10.1).
 
 const $ = (s) => document.querySelector(s);
@@ -7,13 +8,39 @@ const esc = (v) =>
 const safeUrl = (u) => (/^https?:\/\//i.test(u ?? '') ? u : null);
 const DAY = 86400000;
 
-const app = { base: null, run: null, date: null, filter: 'hepsi', source: 'hepsi', open: new Set(), sig: '' };
+const app = { base: null, run: null, date: null, filter: 'hepsi', source: 'hepsi', bfilter: 'hepsi', open: new Set(), sig: '' };
 
 async function getJson(url) {
   const r = await fetch(url, { cache: 'no-store' });
   if (!r.ok) return null;
   return r.json();
 }
+
+async function saveBasvuru(body) {
+  const r = await fetch('/api/kariyer/basvuru', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  if (!r.ok) {
+    toast('Kaydedilemedi.');
+    return false;
+  }
+  app.base.basvurular = (await r.json()).basvurular;
+  app.sig = '';
+  render();
+  return true;
+}
+
+const BDURUM = {
+  yapilacak: 'Senden işlem bekliyor',
+  basvurdum: 'Başvurdum',
+  degerlendirmede: 'Değerlendirmede',
+  mulakat: 'Mülakat',
+  teklif: 'Teklif',
+  olumsuz: 'Olumsuz',
+};
+const BDURUM_RANK = Object.fromEntries(Object.keys(BDURUM).map((k, i) => [k, i]));
 
 function today() {
   const d = new Date();
@@ -195,6 +222,45 @@ function renderSent(b) {
     .join('');
 }
 
+/* ---------- applications ---------- */
+function renderApplied(b) {
+  const all = Object.entries(b.basvurular ?? {}).map(([id, x]) => ({ id, ...x }));
+  const counts = {};
+  for (const x of all) counts[x.durum] = (counts[x.durum] ?? 0) + 1;
+  if (app.bfilter !== 'hepsi' && !counts[app.bfilter]) app.bfilter = 'hepsi';
+  $('#bfilters').innerHTML = [['hepsi', 'Hepsi', all.length], ...Object.entries(BDURUM).filter(([k]) => counts[k]).map(([k, v]) => [k, v, counts[k]])]
+    .map(([k, v, n]) => `<button type="button" data-b="${k}" aria-pressed="${app.bfilter === k}">${esc(v)} <span class="n">${n}</span></button>`)
+    .join('');
+  const rows = all
+    .filter((x) => app.bfilter === 'hepsi' || x.durum === app.bfilter)
+    .sort((a, b) => (BDURUM_RANK[a.durum] ?? 9) - (BDURUM_RANK[b.durum] ?? 9) || (b.tarih ?? '').localeCompare(a.tarih ?? ''));
+  const tb = $('#basvurular');
+  if (!rows.length) {
+    tb.innerHTML = '<tr><td colspan="5" class="empty">Henüz işaretli başvuru yok.</td></tr>';
+    return;
+  }
+  tb.innerHTML = rows
+    .map((x) => {
+      const link = safeUrl(x.link);
+      const title = esc(x.baslik || x.id);
+      const pretty = /^\d{4}-\d{2}-\d{2}$/.test(x.tarih ?? '')
+        ? new Date(x.tarih + 'T12:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' })
+        : '—';
+      const opts = Object.entries(BDURUM)
+        .map(([k, v]) => `<option value="${k}"${k === x.durum ? ' selected' : ''}>${esc(v)}</option>`)
+        .join('');
+      return `<tr class="d-${esc(x.durum)}">
+        <td class="nowrap">${pretty}</td>
+        <td class="t"><strong>${esc(x.kurum)}</strong> · ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${title}</a>` : title}
+          ${x.not ? `<small>${esc(x.not)}</small>` : ''}</td>
+        <td>${esc(x.kaynak || '—')}</td>
+        <td><select class="durum" data-id="${esc(x.id)}" aria-label="${esc(x.kurum)} durumu">${opts}</select></td>
+        <td><button type="button" class="icon-btn" data-del="${esc(x.id)}" title="Listeden çıkar" aria-label="${esc(x.kurum)} başvurusunu listeden çıkar">×</button></td>
+      </tr>`;
+    })
+    .join('');
+}
+
 /* ---------- listings table ---------- */
 // Where a record came from: the "kaynak" field, else guessed from the link's host.
 const HOSTS = [
@@ -223,7 +289,7 @@ const ONERI_RANK = { başvur: 0, izle: 1, geç: 2 };
 function renderListings(r) {
   const tb = $('#ilanlar');
   if (!r) {
-    tb.innerHTML = '<tr><td colspan="6" class="empty">Koşu yok.</td></tr>';
+    tb.innerHTML = '<tr><td colspan="7" class="empty">Koşu yok.</td></tr>';
     $('#sources').innerHTML = '';
     return;
   }
@@ -241,7 +307,7 @@ function renderListings(r) {
         deadline(a['son-tarih']).days - deadline(b['son-tarih']).days,
     );
   if (!rows.length) {
-    tb.innerHTML = '<tr><td colspan="6" class="empty">Bu süzgeçte kayıt yok.</td></tr>';
+    tb.innerHTML = '<tr><td colspan="7" class="empty">Bu süzgeçte kayıt yok.</td></tr>';
     return;
   }
   tb.innerHTML = rows
@@ -252,7 +318,10 @@ function renderListings(r) {
       const title = esc(x.baslik || x.id);
       const warn = x.not ? `<small class="warn">${esc(x.not)}</small>` : '';
       const extra = x.tur === 'etkinlik' && x['etkinlik-tarihi'] ? `<small>Etkinlik: ${esc(x['etkinlik-tarihi'])}</small>` : '';
-      return `<tr>
+      const ap = app.base.basvurular?.[x.id];
+      return `<tr${ap ? ' class="is-applied"' : ''}>
+        <td class="tick"><label><input type="checkbox" data-tick="${esc(x.id)}"${ap ? ' checked' : ''} />
+          <span class="sr-only">${title} için başvurdum</span></label>${ap && ap.durum !== 'basvurdum' ? `<small>${esc(BDURUM[ap.durum] ?? '')}</small>` : ''}</td>
         <td><span class="score" aria-label="${p} / 5"><span class="meter"><span style="width:${p * 20}%"></span></span>${p}/5</span></td>
         <td class="t">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${title}</a>` : title}
           <small>${esc(x.kurum ?? '')} · ${x.tur} · <span class="src">${esc(source(x))}</span></small>${extra}${x.m.gerekce ? `<small class="why">${esc(x.m.gerekce)}</small>` : ''}${warn}</td>
@@ -275,6 +344,7 @@ function render() {
   renderDrafts(b, r);
   renderTimeline(b);
   renderSent(b);
+  renderApplied(b);
   renderListings(r);
   $('#rapor').textContent = r?.rapor?.trim() || 'Rapor yok.';
 }
@@ -302,6 +372,56 @@ $('#run').addEventListener('change', (e) => {
   app.date = e.target.value || null;
   app.open.clear();
   load();
+});
+
+$('#ilanlar').addEventListener('change', async (e) => {
+  const box = e.target.closest('input[data-tick]');
+  if (!box) return;
+  const id = box.dataset.tick;
+  const r = app.run;
+  const x = [...(r?.ilanlar ?? []), ...(r?.etkinlikler ?? [])].find((y) => y.id === id);
+  box.disabled = true;
+  const ok = box.checked
+    ? await saveBasvuru({ id, baslik: x?.baslik, kurum: x?.kurum, kaynak: x ? source(x) : '', link: x?.link, durum: 'basvurdum' })
+    : await saveBasvuru({ id, sil: true });
+  if (ok) toast(box.checked ? 'Başvurdum olarak işaretlendi.' : 'İşaret kaldırıldı.');
+  else box.checked = !box.checked;
+  box.disabled = false;
+});
+
+$('#basvurular').addEventListener('change', async (e) => {
+  const sel = e.target.closest('select.durum');
+  if (!sel) return;
+  if (await saveBasvuru({ id: sel.dataset.id, durum: sel.value })) toast('Durum güncellendi.');
+});
+
+$('#basvurular').addEventListener('click', async (e) => {
+  const btn = e.target.closest('button[data-del]');
+  if (!btn) return;
+  const x = app.base.basvurular?.[btn.dataset.del];
+  if (!confirm(`${x?.kurum ?? ''} · ${x?.baslik ?? ''} listeden çıkarılsın mı?`)) return;
+  if (await saveBasvuru({ id: btn.dataset.del, sil: true })) toast('Listeden çıkarıldı.');
+});
+
+$('#bfilters').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-b]');
+  if (!btn) return;
+  app.bfilter = btn.dataset.b;
+  renderApplied(app.base);
+});
+
+const TR = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', İ: 'i' };
+$('#bekle').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const kurum = f.kurum.value.trim();
+  const baslik = f.baslik.value.trim();
+  const slug = (kurum + ' ' + baslik).toLowerCase().replace(/[çğıöşüİ]/g, (c) => TR[c] ?? c).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
+  const id = `el-${slug || 'basvuru'}-${Date.now().toString(36)}`;
+  if (await saveBasvuru({ id, kurum, baslik, tarih: f.tarih.value, kaynak: 'Elle', durum: 'basvurdum' })) {
+    f.reset();
+    toast('Başvuru eklendi.');
+  }
 });
 
 $('#sources').addEventListener('click', (e) => {

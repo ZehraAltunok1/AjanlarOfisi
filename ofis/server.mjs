@@ -2,9 +2,11 @@
 // AjanlarOfisi — local-only office screen (ADR-004). No dependencies.
 // Run: node ofis/server.mjs  → http://127.0.0.1:4400
 // Reads the agents' own files (event logs, status, ledger) and serves them read-only.
+// One exception (ADR-018): Zehra's own "başvurdum" ticks in the Kariyer Paneli are saved to IsArama/basvurular.json.
+// That write sends nothing anywhere and is never an approval to send mail (ANAYASA 10.1).
 
 import { createServer } from 'node:http';
-import { readFile, readdir, stat } from 'node:fs/promises';
+import { readFile, readdir, rename, stat, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -225,8 +227,77 @@ async function kariyer() {
     durum: await readJson(join(IS_ARAMA, 'durum.json'), {}),
     runs,
     gonderilenler: gonderilenler.reverse(),
+    basvurular: await basvurular(),
     takvim,
   };
+}
+
+/* ---------- Zehra's application ticks (the panel's only write) ---------- */
+const BASVURU_FILE = join(IS_ARAMA, 'basvurular.json');
+const BASVURU_DURUM = ['basvurdum', 'degerlendirmede', 'mulakat', 'olumsuz', 'teklif', 'yapilacak'];
+const SAFE_ID = /^[a-z0-9][a-z0-9-]{0,79}$/;
+const clip = (v, n) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n) : '');
+let basvuruLock = Promise.resolve();
+
+async function basvurular() {
+  const data = await readJson(BASVURU_FILE, {});
+  return data && typeof data === 'object' && !Array.isArray(data) ? data : {};
+}
+
+function readBody(req, limit = 4096) {
+  return new Promise((ok, fail) => {
+    let size = 0;
+    const chunks = [];
+    req.on('data', (c) => {
+      size += c.length;
+      if (size > limit) {
+        fail(new Error('too large'));
+        req.destroy();
+      } else chunks.push(c);
+    });
+    req.on('end', () => ok(Buffer.concat(chunks).toString('utf8')));
+    req.on('error', fail);
+  });
+}
+
+// Only the panel itself, on this machine, may write: same-origin JSON (other sites can't send it without CORS).
+function localWriteAllowed(req) {
+  const hosts = [`${HOST}:${PORT}`, `localhost:${PORT}`];
+  const origin = req.headers.origin;
+  return (
+    hosts.includes(req.headers.host ?? '') &&
+    (!origin || hosts.some((h) => origin === `http://${h}`)) &&
+    (req.headers['content-type'] ?? '').startsWith('application/json')
+  );
+}
+
+async function saveBasvuru(input) {
+  const id = String(input?.id ?? '');
+  if (!SAFE_ID.test(id)) throw Object.assign(new Error('bad id'), { code: 400 });
+  const run = async () => {
+    const all = await basvurular();
+    if (input.sil === true) delete all[id];
+    else {
+      const durum = BASVURU_DURUM.includes(input.durum) ? input.durum : 'basvurdum';
+      const prev = all[id] ?? {};
+      all[id] = {
+        baslik: clip(input.baslik, 200) || prev.baslik || id,
+        kurum: clip(input.kurum, 120) || prev.kurum || '',
+        kaynak: clip(input.kaynak, 40) || prev.kaynak || '',
+        link: /^https?:\/\//.test(input.link ?? '') ? clip(input.link, 500) : prev.link || '',
+        tarih: SAFE_DATE.test(input.tarih ?? '') ? input.tarih : prev.tarih || new Date().toISOString().slice(0, 10),
+        durum,
+        not: input.not !== undefined ? clip(input.not, 300) : prev.not || '',
+        guncellendi: new Date().toISOString(),
+      };
+    }
+    const tmp = BASVURU_FILE + '.tmp';
+    await writeFile(tmp, JSON.stringify(all, null, 2) + '\n', 'utf8');
+    await rename(tmp, BASVURU_FILE);
+    return all;
+  };
+  basvuruLock = basvuruLock.then(run, run);
+  return basvuruLock;
 }
 
 function send(res, code, body, type = 'application/json; charset=utf-8') {
@@ -237,6 +308,21 @@ function send(res, code, body, type = 'application/json; charset=utf-8') {
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url ?? '/', `http://${HOST}`);
+    if (url.pathname === '/api/kariyer/basvuru' && req.method === 'POST') {
+      if (!existsSync(IS_ARAMA)) return send(res, 404, { error: 'no IsArama folder' });
+      if (!localWriteAllowed(req)) return send(res, 403, { error: 'local panel only' });
+      let input;
+      try {
+        input = JSON.parse(await readBody(req));
+      } catch {
+        return send(res, 400, { error: 'bad json' });
+      }
+      try {
+        return send(res, 200, { basvurular: await saveBasvuru(input) });
+      } catch (err) {
+        return send(res, err.code ?? 500, { error: String(err.message) });
+      }
+    }
     if (req.method !== 'GET') return send(res, 405, { error: 'read-only' });
 
     if (url.pathname === '/api/state') {

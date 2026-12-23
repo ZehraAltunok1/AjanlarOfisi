@@ -166,3 +166,10 @@
   Ajan çıktıları sabit bir alan biçimine bağlandı (`### <id>` + `- alan: değer`, gövde ```text``` içinde) ki panel güvenle okusun.
   Panel hiçbir şey göndermez; her taslak için sohbete yazılacak komutu gösterir (Madde 10.1: onay yalnızca sohbetten).
   Kurgusal örnek veri `ofis/ornek-isarama/` (`--ornek`, port 4401) ile denenir; gerçek veri asla repoya girmez.
+
+## ADR-018: Kariyer Paneli'nde "başvurdum" işareti — panelin tek yazması (2026-12-23)
+- **Bağlam:** Zehra başvurduğu ilanlara panelden tik atmak ve başvurularını tek listede görmek istedi.
+- **Karar:** `POST /api/kariyer/basvuru` yalnızca `IsArama/basvurular.json`'a yazar (işaret, durum, elle ekleme, silme).
+  Yalnızca aynı makineden ve aynı kökenden gelen JSON kabul edilir (Host/Origin denetimi, 4 KB sınır, id deseni); başka uç hâlâ salt okunur.
+  Gmail'de bulunan başvurular bir kez bu dosyaya aktarıldı. Eşleştirici öneri yapmadan önce bu listeyi okur.
+- **Sınır:** İşaret yalnızca Zehra'nın kendi kaydıdır; hiçbir şey göndermez ve mail onayı sayılmaz (Madde 10.1).
