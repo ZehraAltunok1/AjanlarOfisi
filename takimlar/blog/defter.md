@@ -5,6 +5,11 @@
 > Kural önerileri ayrı başlık altında; Zehra onaylarsa `kurallar.md`'ye taşınır.
 
 ## Dersler
+- 2026-12-23 · haber-avcisi · LWN ana sayfası tek okumada son iki günün tarihli açık kaynak ve güvenlik haberlerini veriyor (Forgejo ve openSUSE oradan çıktı); TechCrunch, HN ve Lobsters'tan hemen sonra oku.
+- 2026-12-23 · dogrulayici · WebFetch PDF'i okuyamasa da dosyayı kaydediyor, `pdftotext` ile metni çıkar; boş görünen Mastodon sayfaları `/api/v1/statuses/<id>` adresinden okunuyor.
+- 2026-12-23 · yazar · Kısaltırken anlam kayabiliyor ("someone able to sign in" → "anyone"); her kısaltmadan sonra değişen cümleyi 02 ile yeniden karşılaştır.
+- 2026-12-23 · cevirmen · İngilizcede nesnesiz kalan fiile ("checks") Türkçede muhatap ekleme; "kullanıcıya soruyor" yeni bilgi sayılır, "kontrol ediyor" yeterli.
+- 2026-12-23 · bekci · Genel bir fiilin çeviride belirli bir muhatap ya da nesne kazanıp kazanmadığını ayrıca kontrol et; kaynakta olmayan ayrıntı eklemedir.
 - 2026-12-22 · haber-avcisi · Alan adı sınırlı arama (openai.com, ftc.gov, blog.github.com, blog.google) liste sayfası açmadan birincil kaynakları buldu; openwrt.org Anubis 403 veriyor (LWN ve lists.openwrt.org kullan), japannews.yomiuri.co.jp okunmuyor.
 - 2026-12-22 · yazar · 02'nin öneri metnindeki "weekend", "same day" gibi zaman ifadeleri de iddiadır; tarihlerle karşılaştır (20–22 Aralık hafta sonu değildi).
 - 2026-12-22 · bekci · `<dfn>` "ilk geçtiği yer" kontrolünü gövdenin ilk paragrafından başlat; yazar tanımı terimin açıklandığı alt bölüme koyabiliyor.
@@ -86,6 +91,8 @@
 - 2026-11-24 · bekci · Tur 1 redlerinin hepsi "02 dışı iddia" maddesindendi; en çok değer katan kontrol bu.
 
 ## Kural önerileri
+- 2026-12-23 · dogrulayici · Güvenlik haberlerinde "eski sürümler de yamalandı" denecekse her sürümün kendi güvenlik sayfasında o CVE numarası aransın.
+- 2026-12-23 · yayin-yonetmeni · Yazı Anthropic (ajanların çalıştığı modelin üreticisi) hakkındaysa sonuna tek cümlelik bir açıklama notu konsun mu, Zehra karar versin.
 - 2026-12-22 · haber-avcisi · `01-haberler.md`'de her rakam/ayrıntı için "okunan sayfadan" mı "yalnızca arama özetinden" mi geldiği işaretlensin; Doğrulayıcı arama özetinden gelenleri öncelikle kontrol etsin.
 - 2026-12-22 · yazar · Doğrulayıcı Deep Dive önerisindeki zaman ifadelerini ("weekend", "same day") de doğrulasın ya da yalnızca tarih kullansın.
 - 2026-12-22 · cevirmen · `kurallar.md` → "Türkçe çeviri"ye ondalık ayracı kuralı eklensin: oran ve tutarlar virgüllü (%82,7), puan ve sürüm kimlikleri noktalı (CVSS 9.8, Opus 5.6).

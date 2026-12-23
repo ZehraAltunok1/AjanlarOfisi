@@ -1,0 +1,25 @@
+{"t":"2026-12-23T13:37:05+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"zamanlanmış koşu (açılışta)"}
+{"t":"2026-12-23T13:37:16+03:00","ajan":"haber-avcisi","olay":"basladi","not":"en fazla 30 sayfa taranacak"}
+{"t":"2026-12-23T13:40:59+03:00","ajan":"haber-avcisi","olay":"bitti","cikti":"01-haberler.md","not":"14 aday, 30 sayfa; ⚠️ şüpheli talimat: thehackernews.com (uygulanmadı)"}
+{"t":"2026-12-23T13:41:22+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"haber-avcisi","kime":"dogrulayici","not":"14 aday + notlar"}
+{"t":"2026-12-23T13:41:57+03:00","ajan":"dogrulayici","olay":"basladi","not":"14 aday kontrol edilecek"}
+{"t":"2026-12-23T13:46:10+03:00","ajan":"dogrulayici","olay":"bitti","cikti":"02-dogrulanmis.md","not":"13 ✅ / 1 🟡 / 0 ⛔; Deep Dive önerisi: METR–Anthropic iç ajan denetimi"}
+{"t":"2026-12-23T13:46:31+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"dogrulayici","kime":"yazar","not":"13 ✅ · 1 🟡 · 0 ⛔"}
+{"t":"2026-12-23T13:46:39+03:00","ajan":"yazar","olay":"basladi","not":"7 maddelik brief + METR Deep Dive"}
+{"t":"2026-12-23T13:48:18+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md, 04-makale.md","not":"brief 7 madde; makale ~1100 kelime"}
+{"t":"2026-12-23T13:48:34+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"brief 7 madde + Deep Dive taslağı"}
+{"t":"2026-12-23T13:49:34+03:00","ajan":"bekci","olay":"basladi","not":"1. tur, İngilizce: 03 + 04 kontrol listesi (9 madde) ve 02 bölümleri"}
+{"t":"2026-12-23T13:49:49+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"Tur 1: 9 madde temiz; makale 1163 kelime (%6 üstü, not); red sebebi yok"}
+{"t":"2026-12-23T13:50:00+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"cevirmen","not":"İngilizce 1. turda kabul"}
+{"t":"2026-12-23T13:51:13+03:00","ajan":"cevirmen","olay":"basladi","not":"03-ozet.md + 04-makale.md → Türkçe"}
+{"t":"2026-12-23T13:51:26+03:00","ajan":"cevirmen","olay":"bitti","cikti":"03-ozet.tr.md, 04-makale.tr.md","not":"brief 7 madde; makale 1065 kelime"}
+{"t":"2026-12-23T13:51:39+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"cevirmen","kime":"bekci","not":"çeviri turu 1"}
+{"t":"2026-12-23T13:52:36+03:00","ajan":"bekci","olay":"basladi","not":"Çeviri turu 1: 03/04 İngilizce ↔ 03.tr/04.tr yan yana, 7 maddelik çeviri listesi"}
+{"t":"2026-12-23T13:52:50+03:00","ajan":"bekci","olay":"red","cikti":"05-bekci.md","not":"Çeviri turu 1: 03-ozet.tr.md Meta/Muse maddesinde İngilizcede olmayan 'kullanıcıya' ifadesi eklenmiş (EN 'checks'); düzeltilince kabul. Diğer 6 madde ve makale temiz."}
+{"t":"2026-12-23T13:53:04+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"cevirmen","not":"çeviri turu 1 red: Muse maddesi 'kullanıcıya'"}
+{"t":"2026-12-23T13:53:10+03:00","ajan":"cevirmen","olay":"basladi","not":"çeviri tur 1 düzeltmesi"}
+{"t":"2026-12-23T13:53:11+03:00","ajan":"cevirmen","olay":"bitti","cikti":"03-ozet.tr.md, 04-makale.tr.md","not":"tur 1 düzeltmesi: Muse \"kontrol ediyor\"; makalede \"veto edemiyordu\""}
+{"t":"2026-12-23T13:53:19+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"cevirmen","kime":"bekci","not":"çeviri turu 2: Muse düzeltmesi"}
+{"t":"2026-12-23T13:53:22+03:00","ajan":"bekci","olay":"basladi","not":"Çeviri turu 2: 03-ozet.tr.md Muse maddesi ve 04-makale.tr.md zaman kipi notu yeniden kontrol"}
+{"t":"2026-12-23T13:53:31+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"Çeviri turu 2: Muse maddesi (03-ozet.tr.md) 'kontrol ediyor' ile EN'e döndü; makale 'veto edemiyordu' zaman kipi düzeldi. Yeni ihlal yok; 8 madde temiz."}
+{"t":"2026-12-23T13:53:58+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"06-rapor.md","not":"EN 1 tur kabul + TR 2 tur (1 red); 4 taslak draft"}
