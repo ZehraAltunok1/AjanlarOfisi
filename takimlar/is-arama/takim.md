@@ -18,6 +18,8 @@ başvuru ve iletişim maillerinin **taslaklarını** hazırlamak. Noonwire'dan t
 
 1. **Hazırlık** — `profil/profil.md` yoksa ya da boşsa **dur** ve Zehra'dan profil iste. Klasörü aç, `basladi` yaz,
    `durum.json` → `{"sonKosu":"D","durum":"calisiyor","bekciTur":0}`.
+   Gmail bağlıysa Genel Yayın Yönetmeni son başvuru maillerini **yalnızca okur** ve `IsArama/basvurular.md`'yi günceller
+   (değerlendirmede / olumsuz / senden işlem bekleyen). Maillere dokunulmaz: yanıt, etiket, silme yok.
 2. **ilan-avcisi** → `01-ilanlar.md` (son 48 saatte açılan, profile uyan ilanlar; link + son başvuru tarihi).
 3. **etkinlik-takipcisi** → `02-etkinlikler.md` (kariyer etkinlikleri, staj/yeni mezun programları, bootcamp'ler).
 4. **eslestirici** → `03-eslesme.md` (her ilan/etkinlik için uyum puanı, gerekçe, "başvur / izle / geç" önerisi; en fazla 5 "başvur").
