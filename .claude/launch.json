@@ -4,9 +4,21 @@
     {
       "name": "ajanlar-ofisi",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["ofis/server.mjs"],
+      "runtimeArgs": [
+        "ofis/server.mjs"
+      ],
       "port": 4400,
       "url": "http://127.0.0.1:4400"
+    },
+    {
+      "name": "kariyer-ornek",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "ofis/server.mjs",
+        "--ornek"
+      ],
+      "port": 4401,
+      "url": "http://127.0.0.1:4401"
     }
   ]
 }

@@ -5,6 +5,7 @@
   Özel veri klasörü `Desktop/IsArama` (repo dışı) şablonlarla açıldı.
 - **ANAYASA Madde 10 onaylandı** ve yürürlüğe girdi (Madde 1 ve 7'ye istisna notları).
 - **Ofis:** Kariyer Kanadı + yürüyen, konuşan karakterler.
+- **Kariyer Paneli (ADR-017):** http://127.0.0.1:4400/kariyer.html — kurulum listesi, onay bekleyen taslaklar, son tarihler, ilan tablosu; salt okunur.
 - **Sıradaki:** Zehra `IsArama/profil/` doldurur ve CV ekler; ardından Gmail ve iş sitelerini bağlar. Yerel iş arama paneli bir sonraki faz.
 
 ## 2026-12-12 — Zehra + Claude

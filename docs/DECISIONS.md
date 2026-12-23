@@ -159,3 +159,10 @@
   Bu yetkiler ANAYASA Madde 10'dur; Zehra 2026-12-23'te onayladı (Madde 1 ve 7'ye istisna notları düşüldü).
 - **Ofis:** sahne aşağı uzadı (960×930), kemerli kapının ardında Kariyer Kanadı (ilan panosu, posta kutusu, 5 masa). Karakterler artık
   teslimde kâğıtla yürüyüp konuşuyor, boşta birbirini ziyaret ediyor; hareket azaltma tercihinde ve tekrar oynatmada sessiz kalıyor.
+
+## ADR-017: Kariyer Paneli — yerel, salt okunur iş arama ekranı (2026-12-23)
+- **Bağlam:** Zehra iş arama departmanı için bir site istedi; seçimi "yerel iş arama paneli" oldu. Veri kişisel ve repo dışında.
+- **Karar:** Ofis sunucusuna `/kariyer.html` ve `/api/kariyer`, `/api/kariyer/run` eklendi; ayrı sunucu, bağımlılık yok, yalnızca 127.0.0.1.
+  Ajan çıktıları sabit bir alan biçimine bağlandı (`### <id>` + `- alan: değer`, gövde ```text``` içinde) ki panel güvenle okusun.
+  Panel hiçbir şey göndermez; her taslak için sohbete yazılacak komutu gösterir (Madde 10.1: onay yalnızca sohbetten).
+  Kurgusal örnek veri `ofis/ornek-isarama/` (`--ornek`, port 4401) ile denenir; gerçek veri asla repoya girmez.

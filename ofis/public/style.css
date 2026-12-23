@@ -545,3 +545,16 @@ select {
 .ledger-item {
   overflow-wrap: anywhere;
 }
+
+.kariyer-link {
+  font-family: var(--pixel);
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #6fb7c4;
+  text-decoration: none;
+  border: 2px solid #1f3a46;
+  padding: 6px 10px;
+}
+.kariyer-link:hover {
+  border-color: #6fb7c4;
+}

@@ -12,6 +12,17 @@ Sonra tarayıcıda: http://127.0.0.1:4400
 - Veri kaynağı ajanların kendi dosyaları: `takimlar/<takim>/kosu/<tarih>/olaylar.jsonl`, `durum.json`, `defter.md`,
   `.claude/agents/*.md`. Kayıt formatı: `sirket/KAYIT-FORMATI.md`.
 - Dosyalar 4 saniyede bir okunur: koşu sürerken masalar canlı yanar, teslimlerde kâğıt masadan masaya uçar.
+- Teslimlerde ajan masasından kalkıp kâğıdı yürüyerek götürür; boşta olanlar birbirini ziyaret edip konuşur
+  (hareket azaltma tercihinde kapalı).
+
+## Kariyer Paneli
+http://127.0.0.1:4400/kariyer.html — İş Arama departmanının ekranı (ofis üst çubuğundaki "Kariyer Paneli →").
+- Veriyi repo dışındaki masaüstü `IsArama` klasöründen okur (ANAYASA Madde 10.4); kayıt biçimi `takimlar/is-arama/kurallar.md` → "Kayıt biçimi".
+- Gösterir: kurulum listesi (Madde 10, profil, imza, CV), onayını bekleyen mail taslakları ve Bekçi kararı, yaklaşan son tarihler,
+  gönderilenler, ilan/etkinlik tablosu (uyum puanı, öneri süzgeci), koşu raporu.
+- **Salt okunur:** panelde gönderme düğmesi yok. Her taslağın altında Claude'a yazılacak komut durur (`gönder: <tarih> / <taslak-id>`);
+  mail yalnızca bu komut sohbette yazılınca gider (Madde 10.1).
+- Kurgusal örnek veriyle denemek için: `node ofis/server.mjs --ornek` → http://127.0.0.1:4401/kariyer.html (`ofis/ornek-isarama/`).
 
 | Ekranda | Ne |
 |---|---|

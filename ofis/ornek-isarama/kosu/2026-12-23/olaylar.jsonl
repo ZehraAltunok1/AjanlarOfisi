@@ -1,0 +1,11 @@
+{"t":"2026-12-23T12:00:04+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"iş arama koşusu"}
+{"t":"2026-12-23T12:00:30+03:00","ajan":"ilan-avcisi","olay":"basladi"}
+{"t":"2026-12-23T12:09:12+03:00","ajan":"ilan-avcisi","olay":"teslim","kimden":"ilan-avcisi","kime":"etkinlik-takipcisi","not":"4 ilan"}
+{"t":"2026-12-23T12:15:40+03:00","ajan":"etkinlik-takipcisi","olay":"teslim","kimden":"etkinlik-takipcisi","kime":"eslestirici","not":"2 etkinlik"}
+{"t":"2026-12-23T12:19:02+03:00","ajan":"eslestirici","olay":"teslim","kimden":"eslestirici","kime":"basvuru-yazari","not":"3 başvur"}
+{"t":"2026-12-23T12:26:44+03:00","ajan":"basvuru-yazari","olay":"teslim","kimden":"basvuru-yazari","kime":"bekci","not":"3 taslak"}
+{"t":"2026-12-23T12:29:10+03:00","ajan":"bekci","olay":"red","not":"tur 1: nova-ml-staj — CV'de olmayan TensorFlow"}
+{"t":"2026-12-23T12:29:11+03:00","ajan":"bekci","olay":"teslim","kimden":"bekci","kime":"basvuru-yazari"}
+{"t":"2026-12-23T12:33:20+03:00","ajan":"basvuru-yazari","olay":"teslim","kimden":"basvuru-yazari","kime":"bekci","not":"düzeltildi"}
+{"t":"2026-12-23T12:35:02+03:00","ajan":"bekci","olay":"kabul","not":"tur 2"}
+{"t":"2026-12-23T12:35:40+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","not":"3 taslak Zehra'nın onayında"}

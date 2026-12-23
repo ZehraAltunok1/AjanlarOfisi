@@ -11,6 +11,7 @@ başvuru ve iletişim maillerinin **taslaklarını** hazırlamak. Noonwire'dan t
 - Bütün kişisel veri **masaüstündeki `IsArama` klasöründedir** (repo dışında, git'e girmez):
   `profil/` (CV ve hedefler), `durum.json`, `defter.md`, `kosu/D/…`, `gonderilenler.jsonl`.
 - Ofis ekranı bu takımın koşularını `IsArama` klasöründen okur (yalnızca yerelde).
+- **Kariyer Paneli** (http://127.0.0.1:4400/kariyer.html) taslakları, ilanları ve son tarihleri gösterir; kayıtlar `kurallar.md` → "Kayıt biçimi"ne uymalı.
 
 ## Koşu (Genel Yayın Yönetmeni yürütür, ön planda, sırayla)
 `D` = bugün, klasör `IsArama/kosu/D/`, olay kaydı `olaylar.jsonl` (`sirket/KAYIT-FORMATI.md`).

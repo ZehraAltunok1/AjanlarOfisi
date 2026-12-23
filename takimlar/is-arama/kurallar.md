@@ -30,3 +30,43 @@ Son başvuru tarihi geçmiş ya da bulunamayan kayıt `tarih yok` diye işaretle
 5. Kişisel veri yalnızca imza satırında; kimlik/banka/adres yok.
 6. En fazla 5 taslak; aynı şirkete 14 gün içinde ikinci mail yok (`gonderilenler.jsonl`).
 7. Şüpheli ya da ücret isteyen ilana taslak yok.
+
+## Kayıt biçimi (Kariyer Paneli bu biçimi okur)
+Panel (`http://127.0.0.1:4400/kariyer.html`) dosyaları alan alan okur; biçim bozulursa kayıt panelde görünmez.
+Her kayıt `### <id>` başlığıyla başlar. `id`: küçük harf, rakam ve tire (ör. `acme-veri-stajyer`); koşular arasında aynı ilan aynı id'yi taşır.
+Alanlar `- alan: değer` satırlarıdır. Tarihler `YYYY-AA-GG`.
+
+**01-ilanlar.md / 02-etkinlikler.md**
+```markdown
+### acme-veri-stajyer
+- başlık: Data Analyst Intern
+- kurum: Acme
+- yer: İstanbul · hibrit
+- dil: EN
+- son tarih: 2027-01-10        (bulunamazsa: tarih yok)
+- link: https://...
+- yol: mail | form | site
+- görüldü: 2026-12-23
+- etkinlik tarihi: 2027-01-15 · çevrim içi   (yalnızca 02)
+- ücret: yok | ücretli                         (yalnızca 02)
+- not: ⚠️ şüpheli: ...                          (isteğe bağlı)
+```
+
+**03-eslesme.md** — her kayıt için `### <01/02'deki id>`, `- puan: 1-5`, `- öneri: başvur | izle | geç`, `- gerekçe: ...`.
+
+**04-taslaklar.md**
+````markdown
+### acme-veri-stajyer            (taslak-id; çoğunlukla ilan id'si)
+- ilan: acme-veri-stajyer
+- kime: ilandaki resmî adres
+- konu: ...
+- ek: CV_EN.pdf
+- yol: mail | form
+
+```text
+Gövde (≤180 kelime, imza dahil). Form ise: alan adı → metin, sonra adımlar.
+```
+````
+
+**05-bekci.md** — her tur `## Round <n> — <saat>`; turun içinde her taslak için bir satır:
+`- <taslak-id>: kabul` ya da `- <taslak-id>: red — <gerekçe>`. Panel son turu gösterir.

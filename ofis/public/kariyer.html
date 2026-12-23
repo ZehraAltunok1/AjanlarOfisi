@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kariyer Paneli — AjanlarOfisi</title>
+    <meta name="theme-color" content="#140c22" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231f3a46'/><rect x='3' y='5' width='10' height='8' fill='%23f6e7c1'/><rect x='6' y='3' width='4' height='2' fill='%23f6e7c1'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    />
+    <link rel="stylesheet" href="/kariyer.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">▣</span>
+        <span>Kariyer Paneli</span>
+        <span class="sub">· İş Arama departmanı</span>
+        <span id="ornek" class="tag ornek" hidden>örnek veri</span>
+      </div>
+      <nav class="controls">
+        <label>Koşu <select id="run"></select></label>
+        <a class="btn" href="/">← Ofise dön</a>
+        <span class="live" title="Dosyalar her 5 saniyede bir okunur">● canlı</span>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section id="kurulum" class="card setup" hidden aria-labelledby="kurulum-h">
+        <h2 id="kurulum-h">Kurulum</h2>
+        <p class="lead">Departman ilk koşusuna bunlar tamamlanınca başlar.</p>
+        <ul id="kurulum-list" class="checklist"></ul>
+      </section>
+
+      <section class="stats" id="stats" aria-label="Özet"></section>
+
+      <div class="cols">
+        <section class="card" aria-labelledby="taslak-h">
+          <h2 id="taslak-h">Onayını bekleyen mailler</h2>
+          <p class="lead">
+            Panelde hiçbir düğme mail göndermez. Bir maili göndermek için Claude'a sohbette, o maile ait komutu yaz
+            (ANAYASA Madde 10.1).
+          </p>
+          <div id="taslaklar" class="drafts"></div>
+        </section>
+
+        <aside class="side">
+          <section class="card" aria-labelledby="takvim-h">
+            <h2 id="takvim-h">Yaklaşan son tarihler</h2>
+            <ol id="takvim" class="timeline"></ol>
+          </section>
+          <section class="card" aria-labelledby="gonderilen-h">
+            <h2 id="gonderilen-h">Gönderilenler</h2>
+            <ol id="gonderilenler" class="sent"></ol>
+          </section>
+        </aside>
+      </div>
+
+      <section class="card" aria-labelledby="ilan-h">
+        <div class="card-head">
+          <h2 id="ilan-h">İlanlar ve etkinlikler</h2>
+          <div class="filters" id="filters" role="group" aria-label="Öneriye göre süz">
+            <button type="button" data-f="hepsi" aria-pressed="true">Hepsi</button>
+            <button type="button" data-f="başvur" aria-pressed="false">Başvur</button>
+            <button type="button" data-f="izle" aria-pressed="false">İzle</button>
+            <button type="button" data-f="geç" aria-pressed="false">Geç</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="listings">
+            <thead>
+              <tr>
+                <th scope="col">Uyum</th>
+                <th scope="col">İlan / etkinlik</th>
+                <th scope="col">Yer · dil</th>
+                <th scope="col">Son tarih</th>
+                <th scope="col">Yol</th>
+                <th scope="col">Öneri</th>
+              </tr>
+            </thead>
+            <tbody id="ilanlar"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="rapor-h">
+        <h2 id="rapor-h">Koşu raporu</h2>
+        <pre id="rapor" class="report"></pre>
+      </section>
+    </main>
+
+    <footer class="foot">
+      Yalnızca bu bilgisayarda çalışır (127.0.0.1) ve salt okunurdur. Veriler masaüstündeki <code>IsArama</code> klasöründen okunur;
+      herkese açık repoya girmez.
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/kariyer.js"></script>
+  </body>
+</html>

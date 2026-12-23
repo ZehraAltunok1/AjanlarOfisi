@@ -19,7 +19,7 @@ Sen `bekci` ajanısın. AjanlarOfisi'nin denetçisisin. Üreten ajandan ayrı bi
 6. **İş arama turuysa** (çağıran söyler): `takimlar/is-arama/kurallar.md` → "Bekçi iş arama kontrol listesi" (7 madde);
    `../IsArama/kosu/D/04-taslaklar.md` ile `01-ilanlar.md`, `02-etkinlikler.md`, `03-eslesme.md`, `../IsArama/profil/` ve
    `../IsArama/gonderilenler.jsonl` yan yana. Ölçüt **profil ve ilan metnidir**. Çıktı `../IsArama/kosu/D/05-bekci.md`
-   (`## Round <n> — <time>`), olay kaydı `../IsArama/kosu/D/olaylar.jsonl`. Kişisel veriyi repo içine yazma.
+   (`## Round <n> — <time>`, her taslak için `- <taslak-id>: kabul` / `- <taslak-id>: red — <gerekçe>` satırı; kurallar.md → "Kayıt biçimi"), olay kaydı `../IsArama/kosu/D/olaylar.jsonl`. Kişisel veriyi repo içine yazma.
 
 ## İş
 - `olaylar.jsonl`'a `basladi`.

@@ -12,11 +12,14 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
 const PUBLIC = join(HERE, 'public');
-// The job-search team keeps its data outside this public repo (ANAYASA draft, Madde 10.4):
+// The job-search team keeps its data outside this public repo (ANAYASA Madde 10.4):
 // <Desktop>/IsArama next to AjanlarOfisi. Only read here, never served outside this machine.
-const PRIVATE_TEAMS = { 'is-arama': resolve(ROOT, '..', 'IsArama') };
+// `--ornek` swaps in the fictional sample data in ofis/ornek-isarama (for demos and checks) on port 4401.
+const ORNEK = process.argv.includes('--ornek');
+const IS_ARAMA = ORNEK ? join(HERE, 'ornek-isarama') : resolve(ROOT, '..', 'IsArama');
+const PRIVATE_TEAMS = { 'is-arama': IS_ARAMA };
 const teamDir = (name) => PRIVATE_TEAMS[name] ?? join(ROOT, 'takimlar', name);
-const PORT = Number(process.env.OFIS_PORT ?? 4400);
+const PORT = Number(process.env.OFIS_PORT ?? (ORNEK ? 4401 : 4400));
 const HOST = '127.0.0.1'; // never expose outside this machine
 
 const TYPES = {
@@ -119,6 +122,113 @@ async function run(team, date) {
   return { team, date, events, files };
 }
 
+/* ---------- Kariyer Paneli: structured reads of the job-search run files ---------- */
+// Record format: takimlar/is-arama/kurallar.md → "Kayıt biçimi".
+const fold = (k) => k.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/\s+/g, '-');
+
+function records(md) {
+  const out = [];
+  const parts = md.split(/^### +/m).slice(1);
+  for (const part of parts) {
+    const lines = part.split(/\r?\n/);
+    const id = lines[0].trim().split(/\s/)[0];
+    if (!SAFE_NAME.test(id)) continue;
+    const rec = { id };
+    const body = part.match(/```text\r?\n([\s\S]*?)\r?\n```/);
+    if (body) rec.govde = body[1];
+    for (const line of lines.slice(1)) {
+      if (line.startsWith('```')) break;
+      const kv = line.match(/^- ([^:]{1,30}):\s*(.*)$/);
+      if (kv) rec[fold(kv[1])] = kv[2].trim();
+    }
+    out.push(rec);
+  }
+  return out;
+}
+
+function bekciVerdicts(md) {
+  const rounds = md.split(/^## Round /m).slice(1);
+  if (!rounds.length) return { tur: 0, kararlar: {} };
+  const last = rounds[rounds.length - 1];
+  const kararlar = {};
+  for (const line of last.split(/\r?\n/)) {
+    const m = line.match(/^- ([a-z0-9-]+):\s*(kabul|red)\b\s*(?:[—–-]\s*)?(.*)$/i);
+    if (m) kararlar[m[1]] = { karar: m[2].toLowerCase(), gerekce: m[3].trim() };
+  }
+  return { tur: rounds.length, kararlar };
+}
+
+const readJsonl = async (p) =>
+  (await readText(p))
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .map((l) => {
+      try {
+        return JSON.parse(l);
+      } catch {
+        return null;
+      }
+    })
+    .filter(Boolean);
+
+// A profile counts as filled once any bullet under a heading (other than "Not") has text.
+function profileFilled(md) {
+  let section = '';
+  for (const line of md.split(/\r?\n/)) {
+    if (line.startsWith('## ')) section = line.slice(3).trim().toLowerCase();
+    if (section && section !== 'not' && /^- \S/.test(line)) return true;
+  }
+  return false;
+}
+
+async function kariyerRun(date) {
+  const rdir = join(IS_ARAMA, 'kosu', date);
+  if (!existsSync(rdir)) return null;
+  const rd = (n) => readText(join(rdir, n));
+  return {
+    date,
+    ilanlar: records(await rd('01-ilanlar.md')),
+    etkinlikler: records(await rd('02-etkinlikler.md')),
+    eslesme: records(await rd('03-eslesme.md')),
+    taslaklar: records(await rd('04-taslaklar.md')),
+    bekci: bekciVerdicts(await rd('05-bekci.md')),
+    rapor: await rd('06-rapor.md'),
+    events: await readJsonl(join(rdir, 'olaylar.jsonl')),
+  };
+}
+
+async function kariyer() {
+  const ok = existsSync(IS_ARAMA);
+  const kosu = join(IS_ARAMA, 'kosu');
+  const runs = ok && existsSync(kosu) ? (await readdir(kosu)).filter((d) => SAFE_DATE.test(d)).sort().reverse() : [];
+  const pdir = join(IS_ARAMA, 'profil');
+  const cv = existsSync(pdir) ? (await readdir(pdir)).filter((f) => /\.(pdf|docx?)$/i.test(f)) : [];
+  const imza = await readText(join(pdir, 'imza.md'));
+  const gonderilenler = await readJsonl(join(IS_ARAMA, 'gonderilenler.jsonl'));
+  // Deadline calendar across every run: newest record per id wins.
+  const seen = new Map();
+  for (const d of runs) {
+    for (const [file, tur] of [['01-ilanlar.md', 'ilan'], ['02-etkinlikler.md', 'etkinlik']]) {
+      for (const rec of records(await readText(join(kosu, d, file)))) if (!seen.has(rec.id)) seen.set(rec.id, { ...rec, tur, kosu: d });
+    }
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  const takvim = [...seen.values()]
+    .filter((r) => SAFE_DATE.test(r['son-tarih'] ?? '') && r['son-tarih'] >= today)
+    .sort((a, b) => a['son-tarih'].localeCompare(b['son-tarih']))
+    .slice(0, 40);
+  return {
+    ornek: ORNEK,
+    klasor: ok,
+    madde10: /^## Madde 10\b/m.test(await readText(join(ROOT, 'ANAYASA.md'))),
+    profil: { dolu: profileFilled(await readText(join(pdir, 'profil.md'))), imza: /^(?!#|\().*\S/m.test(imza.replace(/^#.*$/gm, '')), cv },
+    durum: await readJson(join(IS_ARAMA, 'durum.json'), {}),
+    runs,
+    gonderilenler: gonderilenler.reverse(),
+    takvim,
+  };
+}
+
 function send(res, code, body, type = 'application/json; charset=utf-8') {
   res.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
@@ -139,6 +249,13 @@ const server = createServer(async (req, res) => {
       const data = await run(team, date);
       return data ? send(res, 200, data) : send(res, 404, { error: 'no run' });
     }
+    if (url.pathname === '/api/kariyer') return send(res, 200, await kariyer());
+    if (url.pathname === '/api/kariyer/run') {
+      const date = url.searchParams.get('date') ?? '';
+      if (!SAFE_DATE.test(date)) return send(res, 400, { error: 'bad params' });
+      const data = await kariyerRun(date);
+      return data ? send(res, 200, data) : send(res, 404, { error: 'no run' });
+    }
     if (url.pathname === '/api/file') {
       const team = url.searchParams.get('team') ?? '';
       const date = url.searchParams.get('date') ?? '';
@@ -157,4 +274,6 @@ const server = createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, HOST, () => console.log(`AjanlarOfisi ofis ekranı → http://${HOST}:${PORT}`));
+server.listen(PORT, HOST, () =>
+  console.log(`AjanlarOfisi ofis ekranı → http://${HOST}:${PORT}  ·  Kariyer Paneli → /kariyer.html${ORNEK ? '  (ÖRNEK VERİ)' : ''}`),
+);
