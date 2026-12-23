@@ -812,5 +812,27 @@
       "security",
       "policy"
     ]
+  },
+  {
+    "date": "2026-12-23",
+    "title": "Daily Brief — 23 December 2026",
+    "slug": "2026-12-23-brief",
+    "tags": [
+      "security",
+      "space",
+      "policy",
+      "open-source",
+      "ai"
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "title": "Most Staged Attacks Got Past Anthropic's Blocking Classifiers",
+    "slug": "2026-12-23-most-staged-attacks-got-past-anthropics-blocking-classifiers",
+    "tags": [
+      "ai",
+      "security",
+      "policy"
+    ]
   }
 ]
