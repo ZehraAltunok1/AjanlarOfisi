@@ -110,7 +110,8 @@ function renderDrafts(b, r) {
       const s = sent.get(`${r.date}/${t.id}`);
       const dl = deadline(ilan['son-tarih']);
       const form = (t.yol ?? '').startsWith('form');
-      const n = words(t.govde);
+      // For form drafts the 180-word limit applies to the cover text only (before the field list).
+      const n = words(form ? (t.govde ?? '').split(/^\[Form alanlar/m)[0].replace(/^\[[^\]]*\]\s*$/m, '') : t.govde);
       const status = s
         ? `<span class="pill st-tamam">${s.yol === 'gmail-taslak' ? 'Gmail taslağı oluşturuldu' : 'gönderildi'}</span>`
         : v?.karar === 'kabul'
@@ -140,7 +141,7 @@ function renderDrafts(b, r) {
           <div><dt>Kime</dt><dd>${esc(t.kime || '—')}</dd></div>
           <div><dt>Ek</dt><dd>${esc(t.ek || '—')}</dd></div>
           <div><dt>Son tarih</dt><dd><span class="dl ${dl.cls}">${esc(dl.text)}</span></dd></div>
-          <div><dt>Uzunluk</dt><dd class="${n > 180 ? 'over' : ''}">${n} kelime</dd></div>
+          <div><dt>${form ? 'Ön yazı' : 'Uzunluk'}</dt><dd class="${n > 180 ? 'over' : ''}">${n} kelime</dd></div>
         </dl>
         <details data-id="${esc(t.id)}"${open}>
           <summary>${form ? 'Form metnini' : 'Mail metnini'} göster</summary>
