@@ -4,6 +4,8 @@
 > Biçim: `- YYYY-MM-DD · <ajan> · <ders>`
 
 ## Dersler
+- 2026-12-23 · icerik-uretici · Konu satırında "çoğu" ya da sayısal bir iddia varsa kapsam niteleyicisini (kaç sınıflandırıcı, hangi tür) ilk taslakta karakter bütçesine kat.
+- 2026-12-23 · icerik-uretici · "Böyle bir girişim" gibi geriye gönderme yapan ifadeleri, gönderi tek başına okunacağı için neyin girişimi olduğunu yazarak aç.
 - 2026-12-22 · icerik-uretici · Yakın tarihli açıklamaları yan yana verirken her birini kendi tarihi ve atfıyla ayrı cümlede tut; sıralama birinin diğerine yanıt olduğu izlenimini vermesin.
 - 2026-12-21 · icerik-uretici · Zamana bağlı bilgide yayının kendi zaman çerçevesini ("at the time of checking") aynen kullan; "at publication" gibi yeni bir çerçeve uydurma.
 - 2026-12-21 · bekci · Rakam karşılaştırmalarında kaynağın niteleyicisi ("with Certificate Transparency") kısaltmada düşmemeli; niteleyicisiz rakam karşılaştırmayı değiştirir.

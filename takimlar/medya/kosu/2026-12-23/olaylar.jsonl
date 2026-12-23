@@ -1,0 +1,9 @@
+{"t":"2026-12-23T14:10:17+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"23 Aralık sayısı için paylaşım paketi"}
+{"t":"2026-12-23T14:10:29+03:00","ajan":"icerik-uretici","olay":"basladi","not":"23 Aralık paketi (EN+TR) hazırlanıyor"}
+{"t":"2026-12-23T14:11:14+03:00","ajan":"icerik-uretici","olay":"bitti","cikti":"01-paket.md, 01-paket.tr.md","not":"3 kanal (bülten, LinkedIn, dizi), iki dil, dizi 5 gönderi"}
+{"t":"2026-12-23T14:11:38+03:00","ajan":"icerik-uretici","olay":"teslim","kime":"bekci","cikti":"01-paket.md, 01-paket.tr.md"}
+{"t":"2026-12-23T14:11:46+03:00","ajan":"bekci","olay":"basladi","not":"Medya tur 1: 23 Aralık paketi denetimi"}
+{"t":"2026-12-23T14:13:09+03:00","ajan":"bekci","olay":"red","cikti":"02-bekci.md","not":"Medya tur 1: konu satırları (EN/TR) iki engelleyici sınıflandırıcı niteleyicisini düşürüyor; diğer 7 madde kabul"}
+{"t":"2026-12-23T14:13:29+03:00","ajan":"icerik-uretici","olay":"bitti","cikti":"01-paket.md, 01-paket.tr.md","not":"Bekçi tur 1 düzeltmesi: konu satırı niteleyicileri"}
+{"t":"2026-12-23T14:13:51+03:00","ajan":"bekci","olay":"kabul","cikti":"02-bekci.md","not":"Medya tur 2: iki konu satırı düzeltildi (EN 57, TR 55 karakter); diğer maddeler round 1'den aynı"}
+{"t":"2026-12-23T14:14:04+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"01-paket.md","not":"Bekçi tur 2 kabul; paylaşım Zehra'da"}
