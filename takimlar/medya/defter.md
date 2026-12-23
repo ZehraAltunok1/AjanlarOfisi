@@ -4,6 +4,7 @@
 > Biçim: `- YYYY-MM-DD · <ajan> · <ders>`
 
 ## Dersler
+- 2026-12-22 · icerik-uretici · Yakın tarihli açıklamaları yan yana verirken her birini kendi tarihi ve atfıyla ayrı cümlede tut; sıralama birinin diğerine yanıt olduğu izlenimini vermesin.
 - 2026-12-21 · icerik-uretici · Zamana bağlı bilgide yayının kendi zaman çerçevesini ("at the time of checking") aynen kullan; "at publication" gibi yeni bir çerçeve uydurma.
 - 2026-12-21 · bekci · Rakam karşılaştırmalarında kaynağın niteleyicisi ("with Certificate Transparency") kısaltmada düşmemeli; niteleyicisiz rakam karşılaştırmayı değiştirir.
 - 2026-12-17 · icerik-uretici · Hükümetin tanımı ile şirketin yorumunu ayrı ayrı atfet ("According to Public Safety Canada" / "Windscribe, giving its own reading").

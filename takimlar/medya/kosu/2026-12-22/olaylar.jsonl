@@ -1,0 +1,7 @@
+{"t":"2026-12-23T13:57:20+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"22 Aralık sayısı için paylaşım paketi"}
+{"t":"2026-12-23T13:58:09+03:00","ajan":"icerik-uretici","olay":"basladi","not":"22 Aralık paketi (EN+TR) hazırlanıyor (geç kayıt: başta yazılmadı, saat bitiş saatidir)"}
+{"t":"2026-12-23T13:58:09+03:00","ajan":"icerik-uretici","olay":"bitti","cikti":"01-paket.md, 01-paket.tr.md","not":"3 kanal (bülten, LinkedIn, dizi), dizi 5 gönderi, EN+TR"}
+{"t":"2026-12-23T13:58:29+03:00","ajan":"icerik-uretici","olay":"teslim","kime":"bekci","cikti":"01-paket.md, 01-paket.tr.md"}
+{"t":"2026-12-23T13:58:32+03:00","ajan":"bekci","olay":"basladi","not":"Medya tur 1 denetimi"}
+{"t":"2026-12-23T13:59:28+03:00","ajan":"bekci","olay":"kabul","cikti":"02-bekci.md","not":"Medya tur 1: 8 madde geçti; sınırlar node ile sayıldı, çeviri birebir, atıflar ve beyan yerinde"}
+{"t":"2026-12-23T13:59:40+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"01-paket.md","not":"Bekçi tur 1 kabul; paylaşım Zehra'da"}
