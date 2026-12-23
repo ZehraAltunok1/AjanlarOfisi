@@ -791,5 +791,26 @@
       "safety",
       "policy"
     ]
+  },
+  {
+    "date": "2026-12-22",
+    "title": "Daily Brief — 22 December 2026",
+    "slug": "2026-12-22-brief",
+    "tags": [
+      "ai",
+      "security",
+      "policy",
+      "open-source"
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "title": "Who Gets the Cyber-Capable Models",
+    "slug": "2026-12-22-who-gets-the-cyber-capable-models",
+    "tags": [
+      "ai",
+      "security",
+      "policy"
+    ]
   }
 ]
