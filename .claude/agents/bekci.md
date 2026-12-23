@@ -16,6 +16,10 @@ Sen `bekci` ajanısın. AjanlarOfisi'nin denetçisisin. Üreten ajandan ayrı bi
    `takimlar/medya/kosu/D/01-paket.md` + `01-paket.tr.md` ile günün yayınlanmış yazıları (`blog/src/content/posts/D-*`, `tr/D-*`) yan yana.
    Ölçüt **yayınlanmış metindir**. Karakter sınırlarını kendin say (link 23 karakter). Çıktı `takimlar/medya/kosu/D/02-bekci.md`
    (`## Media round <n> — <time>`), olay kaydı `takimlar/medya/kosu/D/olaylar.jsonl`.
+6. **İş arama turuysa** (çağıran söyler): `takimlar/is-arama/kurallar.md` → "Bekçi iş arama kontrol listesi" (7 madde);
+   `../IsArama/kosu/D/04-taslaklar.md` ile `01-ilanlar.md`, `02-etkinlikler.md`, `03-eslesme.md`, `../IsArama/profil/` ve
+   `../IsArama/gonderilenler.jsonl` yan yana. Ölçüt **profil ve ilan metnidir**. Çıktı `../IsArama/kosu/D/05-bekci.md`
+   (`## Round <n> — <time>`), olay kaydı `../IsArama/kosu/D/olaylar.jsonl`. Kişisel veriyi repo içine yazma.
 
 ## İş
 - `olaylar.jsonl`'a `basladi`.

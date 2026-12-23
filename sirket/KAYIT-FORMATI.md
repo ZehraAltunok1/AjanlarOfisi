@@ -13,7 +13,7 @@ Olay kaydı: aynı klasörde `olaylar.jsonl` — her satır bir JSON nesnesi:
 | Alan | Zorunlu | Değerler |
 |---|---|---|
 | `t` | ✅ | ISO 8601, Europe/Istanbul |
-| `ajan` | ✅ | `yayin-yonetmeni`, `haber-avcisi`, `dogrulayici`, `yazar`, `bekci`, `cevirmen`, `yayinci`, `icerik-uretici` |
+| `ajan` | ✅ | `yayin-yonetmeni`, `haber-avcisi`, `dogrulayici`, `yazar`, `bekci`, `cevirmen`, `yayinci`, `icerik-uretici`, `ilan-avcisi`, `etkinlik-takipcisi`, `eslestirici`, `basvuru-yazari`, `postaci` |
 | `olay` | ✅ | `basladi`, `bitti`, `teslim`, `kabul`, `red`, `takildi`, `onay-bekliyor`, `onaylandi`, `yayinlandi` |
 | `cikti` | — | üretilen dosyanın adı |
 | `kimden` / `kime` | — | `teslim` olaylarında |
@@ -36,3 +36,4 @@ Koşu dosyaları (sırayla):
 ```
 
 Medya takımı (`takimlar/medya/kosu/D/`): `01-paket.md` + `01-paket.tr.md` (icerik-uretici), `02-bekci.md` (bekci, medya turları).
+İş arama takımı: kayıtları repo dışında, `../IsArama/kosu/D/` (kişisel veri; git'e girmez). Biçim aynı.

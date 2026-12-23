@@ -150,3 +150,12 @@
   - Ön koşul: site yayına alınır (Vercel, ADR-014). Adres belli olana dek linkler `{SITE}` yer tutucusuyla yazılır.
 - **Sonuç:** Anayasa değişmedi. Görsel kartlar (aşama 2) ve video/ses (aşama 3) ayrıca karara bağlanacak;
   ölçüm için Zehra haftalık takipçi/abone sayılarını paylaşırsa ajan rapor eder.
+
+## ADR-016: İş Arama departmanı ve Kariyer Kanadı (2026-12-23)
+- **Bağlam:** Zehra, açık ilanlara bakıp başvuru hazırlayan, etkinlikleri takip eden ve onun adına mail taslağı yazan bir departman istedi. Repo herkese açık.
+- **Karar:** Kişisel veri (CV, profil, ilanlar, taslaklar, gönderim kaydı) repo dışında `Desktop/IsArama` klasöründe durur; ofis onu yalnızca yerelde okur.
+  Ajanlar: ilan-avcisi, etkinlik-takipcisi, eslestirici, basvuru-yazari, postaci; denetimi Bekçi yapar (iş arama turu).
+  Hiçbir mail Zehra sohbette o maili tek tek adıyla onaylamadan gitmez; ajanlar hesaplara giriş yapmaz, form göndermez.
+  Bu yetkiler ANAYASA'ya Madde 10 olarak eklenecek; taslak `docs/ANAYASA-TASLAK-is-arama.md`, Zehra onaylayana kadar yürürlükte değil.
+- **Ofis:** sahne aşağı uzadı (960×930), kemerli kapının ardında Kariyer Kanadı (ilan panosu, posta kutusu, 5 masa). Karakterler artık
+  teslimde kâğıtla yürüyüp konuşuyor, boşta birbirini ziyaret ediyor; hareket azaltma tercihinde ve tekrar oynatmada sessiz kalıyor.
