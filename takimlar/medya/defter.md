@@ -4,6 +4,7 @@
 > Biçim: `- YYYY-MM-DD · <ajan> · <ders>`
 
 ## Dersler
+- 2026-12-24 · icerik-uretici · Teknik konuda her dizi gönderisine konunun adını yaz ("DNSSEC"); "the attack" tek başına okununca belirsiz.
 - 2026-12-23 · icerik-uretici · Konu satırında "çoğu" ya da sayısal bir iddia varsa kapsam niteleyicisini (kaç sınıflandırıcı, hangi tür) ilk taslakta karakter bütçesine kat.
 - 2026-12-23 · icerik-uretici · "Böyle bir girişim" gibi geriye gönderme yapan ifadeleri, gönderi tek başına okunacağı için neyin girişimi olduğunu yazarak aç.
 - 2026-12-22 · icerik-uretici · Yakın tarihli açıklamaları yan yana verirken her birini kendi tarihi ve atfıyla ayrı cümlede tut; sıralama birinin diğerine yanıt olduğu izlenimini vermesin.

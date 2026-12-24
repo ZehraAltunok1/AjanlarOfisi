@@ -1,0 +1,8 @@
+{"t":"2026-12-24T19:25:00+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"Medya koşusu 2026-12-24"}
+{"t":"2026-12-24T19:26:00+03:00","ajan":"icerik-uretici","olay":"basladi","not":"Paylaşım paketi 2026-12-24"}
+{"t":"2026-12-24T19:34:00+03:00","ajan":"icerik-uretici","olay":"bitti","cikti":"01-paket.md, 01-paket.tr.md","not":"3 kanal, dizide 5 gönderi (EN + TR)"}
+{"t":"2026-12-24T19:34:00+03:00","ajan":"icerik-uretici","olay":"teslim","kimden":"icerik-uretici","kime":"bekci"}
+{"t":"2026-12-24T19:36:00+03:00","ajan":"bekci","olay":"basladi","not":"Medya turu 1 — 2026-12-24 paketi"}
+{"t":"2026-12-24T19:37:00+03:00","ajan":"bekci","olay":"kabul","cikti":"02-bekci.md","not":"Medya turu 1: 8 madde kabul; EN LinkedIn ≈1237, TR ≈1263 (≤1300); dizi gönderileri ≤280; notlar: LinkedIn tek çıkarım, dizi 1/5 manşet tanımı"}
+{"t":"2026-12-24T19:38:00+03:00","ajan":"bekci","olay":"bitti","cikti":"02-bekci.md"}
+{"t":"2026-12-24T19:39:00+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","not":"Paylaşım paketi hazır"}
