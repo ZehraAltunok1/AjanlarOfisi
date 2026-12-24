@@ -834,5 +834,26 @@
       "security",
       "policy"
     ]
+  },
+  {
+    "date": "2026-12-24",
+    "title": "Daily Brief — 24 December 2026",
+    "slug": "2026-12-24-brief",
+    "tags": [
+      "policy",
+      "chips",
+      "security",
+      "science",
+      "ai"
+    ]
+  },
+  {
+    "date": "2026-12-24",
+    "title": "How a Valid DNSSEC Signature Could Vouch for a Forged Answer",
+    "slug": "2026-12-24-how-a-valid-dnssec-signature-could-vouch-for-a-forged-answer",
+    "tags": [
+      "security",
+      "networking"
+    ]
   }
 ]

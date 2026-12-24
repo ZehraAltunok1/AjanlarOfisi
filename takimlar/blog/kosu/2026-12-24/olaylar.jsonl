@@ -23,3 +23,5 @@
 {"t":"2026-12-24T07:30:06+03:00","ajan":"bekci","olay":"basladi","not":"Çeviri turu 1: 03-ozet.tr.md ve 04-makale.tr.md İngilizce taslakla karşılaştırılıyor"}
 {"t":"2026-12-24T07:31:52+03:00","ajan":"bekci","olay":"kabul","not":"Çeviri turu 1: 03/04 TR kabul; rakam, URL, atıf, dfn eşleşti; CAS açılımı notu"}
 {"t":"2026-12-24T07:32:24+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"06-rapor.md","not":"EN 2 tur (1 red) + TR 1 tur kabul; 4 taslak draft"}
+{"t":"2026-12-24T19:20:00+03:00","ajan":"yayinci","olay":"basladi","not":"Zehra onayı (iki dil): 4 taslak yayına yerleştirilecek"}
+{"t":"2026-12-24T19:20:00+03:00","ajan":"yayinci","olay":"yayinlandi","not":"EN + TR 4 dosya yerleştirildi; pnpm build çalıştırılamadı (kabuk aracı yok), commit öncesi gerekli"}

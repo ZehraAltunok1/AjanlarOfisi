@@ -2,7 +2,7 @@
 title: "How a Valid DNSSEC Signature Could Vouch for a Forged Answer"
 type: article
 date: 2026-12-24
-status: draft
+status: approved
 tags: [security, networking]
 summary: "Unit 42 details a gap in DNSSEC's standards that let valid signatures back forged answers for nonexistent names. Fixes date from July."
 deck: "A gap between internet standards let the owner of one signed domain plant false answers for nonexistent names in the domain above it"

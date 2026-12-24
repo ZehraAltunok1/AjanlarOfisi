@@ -2,7 +2,7 @@
 title: "Daily Brief — 24 December 2026"
 type: brief
 date: 2026-12-24
-status: draft
+status: approved
 tags: [policy, chips, security, science, ai]
 summary: "The US adds 47 entities to its export blacklist, Forgejo says Actions is safe again after an update, and the EU will review Nvidia's Hugging Face deal."
 weather: "Export clouds thickening, with very bright X-rays over Beijing"

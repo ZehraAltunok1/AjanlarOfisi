@@ -2,7 +2,7 @@
 title: "Günün Özeti — 24 Aralık 2026"
 type: brief
 date: 2026-12-24
-status: draft
+status: approved
 tags: [policy, chips, security, science, ai]
 summary: "ABD ihracat kara listesine 47 kuruluş ekledi, Forgejo güncellemeden sonra Actions'ın yine güvenli olduğunu söylüyor, AB Nvidia–Hugging Face'i inceleyecek."
 weather: "İhracat bulutları yoğunlaşıyor, Pekin üzerinde çok parlak X ışınları"

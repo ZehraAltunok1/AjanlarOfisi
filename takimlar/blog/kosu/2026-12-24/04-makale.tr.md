@@ -2,7 +2,7 @@
 title: "Geçerli Bir DNSSEC İmzası Sahte Bir Yanıta Nasıl Kefil Olabiliyordu"
 type: article
 date: 2026-12-24
-status: draft
+status: approved
 lang: tr
 tags: [security, networking]
 summary: "Unit 42, DNSSEC standartlarında geçerli imzaların var olmayan adlara dair sahte yanıtları desteklemesine yol açan boşluğu anlatıyor. Düzeltmeler Temmuz'dan."
