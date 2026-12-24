@@ -17,9 +17,21 @@ Son başvuru tarihi geçmiş ya da bulunamayan kayıt `tarih yok` diye işaretle
 
 ## Taslaklar (04-taslaklar.md)
 - Her taslak: `### <taslak-id>` (ör. `acme-stajyer`), kime (ilandaki resmî adres), konu, gövde, ek (CV TR/EN), kaynak ilan linki.
-- Dil ilanın dilidir. Ton: kısa, saygılı, somut; en fazla 180 kelime.
+- Dil ilanın dilidir; Zehra sohbette belirli bir taslak için başka dil isterse o dil kullanılır (taslakta `- dil:` alanı yazılır).
+  Ton: kısa, saygılı, somut; en fazla 180 kelime.
 - **Uydurma yok:** CV'de olmayan deneyim, not, tarih, referans yazılmaz. Şirket hakkında yalnızca ilanda/sayfada okunan bilgi.
 - Abartı yok ("hayalimdeki şirket", "en iyi aday"), ünlem yok, emoji yok.
+- **Bir insan yazmış gibi** (Zehra'nın isteği, 2026-12-24). Wikipedia'nın "Signs of AI writing" sayfasındaki kalıplardan uzak dur:
+  - Kelimeler: delve, crucial, pivotal, robust, seamless, meticulous, vibrant, landscape, tapestry, testament, foster, enhance,
+    showcase, underscore, leverage, passionate, align with, additionally; Türkçede "kritik öneme sahip", "vazgeçilmez",
+    "heyecan verici", "tutkulu", "katma değer sağlamak", "sinerji", "dinamik ortam", "bu bağlamda", "ayrıca belirtmek isterim".
+  - Kalıplar: "not only… but also" / "sadece … değil, aynı zamanda"; "It's not X, it's Y"; üçlü sıralamalar (her şeyi üçe bölmek);
+    "serves as / stands as" yerine düz "is"; cümle sonuna eklenen anlam şişiren "-ing" / "-arak" yan cümleleri
+    ("…, highlighting my commitment"); sonda özet ya da tekrar; "I hope this helps", "Feel free to…", "I am confident that…".
+  - Biçim: uzun tire (—) yok, kalın yazı yok, emoji yok, madde işaretli liste yok (mail düz paragraf), başlıklar yok,
+    kıvrık tırnak yok, her paragrafı aynı uzunlukta kurma.
+  - Yaz: kısa ve düz cümleler, somut iş (ne yaptın, hangi araçla), kişinin kendi sesi; "Merhaba," / "Sayın …" ile başla,
+    "Saygılarımla," ile bitir. Emin değilsen daha sade olanı seç.
 - Telefon, adres, kimlik numarası gövdeye yazılmaz; imza satırı `profil/imza.md`'den aynen alınır.
 
 ## Bekçi iş arama kontrol listesi (05-bekci.md)
@@ -30,6 +42,8 @@ Son başvuru tarihi geçmiş ya da bulunamayan kayıt `tarih yok` diye işaretle
 5. Kişisel veri yalnızca imza satırında; kimlik/banka/adres yok.
 6. En fazla 5 taslak; aynı şirkete 14 gün içinde ikinci mail yok (`gonderilenler.jsonl`).
 7. Şüpheli ya da ücret isteyen ilana taslak yok.
+8. Metin yapay zekâ yazısı gibi okunmuyor: "Bir insan yazmış gibi" listesindeki kelime, kalıp ve biçimlerden hiçbiri yok
+   (uzun tire, madde listesi, kalın, üçlü sıralama, "not only… but also", sonda özet). Varsa red ve hangisi olduğu.
 
 ## Kayıt biçimi (Kariyer Paneli bu biçimi okur)
 Panel (`http://127.0.0.1:4400/kariyer.html`) dosyaları alan alan okur; biçim bozulursa kayıt panelde görünmez.
