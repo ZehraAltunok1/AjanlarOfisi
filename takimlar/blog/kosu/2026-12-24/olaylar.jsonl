@@ -1,0 +1,25 @@
+{"t":"2026-12-24T07:10:56+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"zamanlanmış koşu (açılışta)"}
+{"t":"2026-12-24T07:11:08+03:00","ajan":"haber-avcisi","olay":"basladi","not":"en fazla 30 sayfa; YZ disi alanlar oncelikli taranacak"}
+{"t":"2026-12-24T07:16:22+03:00","ajan":"haber-avcisi","olay":"bitti","cikti":"01-haberler.md","not":"15 aday, 30 sayfa; THN sayfasinda supheli talimat (uygulanmadi)"}
+{"t":"2026-12-24T07:16:53+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"haber-avcisi","kime":"dogrulayici","not":"15 aday + notlar"}
+{"t":"2026-12-24T07:17:04+03:00","ajan":"dogrulayici","olay":"basladi","not":"15 aday kontrol edilecek"}
+{"t":"2026-12-24T07:22:21+03:00","ajan":"dogrulayici","olay":"bitti","cikti":"02-dogrulanmis.md","not":"13 ✅ / 2 🟡 / 0 ⛔; Deep Dive: DNSSEC; Forgejo yaması doğrulandı; THN'de şüpheli talimat"}
+{"t":"2026-12-24T07:22:29+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"dogrulayici","kime":"yazar","not":"13 ✅ · 2 🟡 · 0 ⛔; Deep Dive: DNSSEC"}
+{"t":"2026-12-24T07:22:55+03:00","ajan":"yazar","olay":"basladi","not":"7 maddelik brief + DNSSEC Deep Dive"}
+{"t":"2026-12-24T07:24:12+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md, 04-makale.md","not":"brief 7 madde; makale 1046 kelime (DNSSEC)"}
+{"t":"2026-12-24T07:24:23+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"brief 7 madde + DNSSEC Deep Dive taslağı"}
+{"t":"2026-12-24T07:24:25+03:00","ajan":"bekci","olay":"basladi","not":"1. tur İngilizce: 03-ozet.md + 04-makale.md"}
+{"t":"2026-12-24T07:26:57+03:00","ajan":"bekci","olay":"red","not":"1. tur: makale deck'te zone dfn'siz ilk geçiş; brief/makale diğer maddeler kabul"}
+{"t":"2026-12-24T07:27:05+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"yazar","not":"tur 1 red: deck'te tanımsız 'zone'; ayrıca 5 küçük ifade notu"}
+{"t":"2026-12-24T07:27:22+03:00","ajan":"yazar","olay":"basladi","not":"tur 1 düzeltmesi"}
+{"t":"2026-12-24T07:27:27+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md, 04-makale.md","not":"tur 1 düzeltmesi: deck + 6 not; makale 1048 kelime"}
+{"t":"2026-12-24T07:27:35+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"tur 2: deck + 6 not düzeltildi"}
+{"t":"2026-12-24T07:27:37+03:00","ajan":"bekci","olay":"basladi","not":"Tur 2: 1. turdaki deck zone red gerekçesi ve değişen cümleler"}
+{"t":"2026-12-24T07:27:58+03:00","ajan":"bekci","olay":"kabul","not":"Tur 2: deck zone giderildi; değişen cümleler 02 ile uyumlu"}
+{"t":"2026-12-24T07:28:12+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"cevirmen","not":"İngilizce 2. turda kabul"}
+{"t":"2026-12-24T07:28:20+03:00","ajan":"cevirmen","olay":"basladi","not":"Türkçe çeviri: brief + makale"}
+{"t":"2026-12-24T07:29:54+03:00","ajan":"cevirmen","olay":"bitti","cikti":"03-ozet.tr.md, 04-makale.tr.md","not":"brief 7 madde; makale 981 kelime (kaynaklar hariç)"}
+{"t":"2026-12-24T07:30:04+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"cevirmen","kime":"bekci","not":"çeviri turu 1"}
+{"t":"2026-12-24T07:30:06+03:00","ajan":"bekci","olay":"basladi","not":"Çeviri turu 1: 03-ozet.tr.md ve 04-makale.tr.md İngilizce taslakla karşılaştırılıyor"}
+{"t":"2026-12-24T07:31:52+03:00","ajan":"bekci","olay":"kabul","not":"Çeviri turu 1: 03/04 TR kabul; rakam, URL, atıf, dfn eşleşti; CAS açılımı notu"}
+{"t":"2026-12-24T07:32:24+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","cikti":"06-rapor.md","not":"EN 2 tur (1 red) + TR 1 tur kabul; 4 taslak draft"}
