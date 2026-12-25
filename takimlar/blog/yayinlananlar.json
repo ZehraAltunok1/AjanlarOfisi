@@ -855,5 +855,27 @@
       "security",
       "networking"
     ]
+  },
+  {
+    "date": "2026-12-25",
+    "title": "Daily Brief — 25 December 2026",
+    "slug": "2026-12-25-brief",
+    "tags": [
+      "security",
+      "open-source",
+      "developer-tools",
+      "policy",
+      "ai"
+    ]
+  },
+  {
+    "date": "2026-12-25",
+    "title": "Dutch Court Bars Sale of Meta's Camera Glasses in the Netherlands",
+    "slug": "2026-12-25-dutch-court-bars-sale-of-metas-camera-glasses-in-the-netherlands",
+    "tags": [
+      "privacy",
+      "policy",
+      "hardware"
+    ]
   }
 ]

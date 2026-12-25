@@ -2,7 +2,7 @@
 title: "Dutch Court Bars Sale of Meta's Camera Glasses in the Netherlands"
 type: article
 date: 2026-12-25
-status: draft
+status: approved
 tags: [privacy, policy, hardware]
 summary: "An Amsterdam court barred Meta from offering its glasses in the Netherlands and from processing their recordings without a valid GDPR basis."
 deck: "In fast-track proceedings, an Amsterdam judge ordered Meta to stop offering its glasses and limited what it may do with what they record"

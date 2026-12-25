@@ -2,7 +2,7 @@
 title: "Günün Özeti — 25 Aralık 2026"
 type: brief
 date: 2026-12-25
-status: draft
+status: approved
 lang: tr
 tags: [security, open-source, developer-tools, policy, ai]
 summary: "anacron'daki arka kapı Ubuntu 26.10'a ulaştı, PaperCut internete açık sunuculara saldırı bildiriyor, Microsoft yamasız bir SMB açığına karşı uyarıyor."

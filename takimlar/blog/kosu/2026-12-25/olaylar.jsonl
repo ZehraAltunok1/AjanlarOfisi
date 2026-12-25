@@ -25,3 +25,5 @@
 {"t":"2026-12-25T18:25:41+03:00","ajan":"bekci","olay":"basladi","cikti":"05-bekci.md","not":"Translation round 1: 03/04 EN<->TR; olcut EN, kurallar.md çeviri kontrol listesi (8)"}
 {"t":"2026-12-25T18:27:13+03:00","ajan":"bekci","olay":"kabul","cikti":"05-bekci.md","not":"Translation round 1: 8/8 madde gecti; URL/rakam/dfn/etiket eslesiyor; makale TR 730 kelime (EN 884) paragraf paragraf tam; not: bazi calque kaliplari"}
 {"t":"2026-12-25T18:27:39+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","not":"EN Round 2 kabul, TR round 1 kabul"}
+{"t":"2026-12-25T18:40:00+03:00","ajan":"yayinci","olay":"basladi","not":"Zehra onayladı (EN + TR); 4 taslak yayına yerleştirilecek"}
+{"t":"2026-12-25T18:40:00+03:00","ajan":"yayinci","olay":"yayinlandi","not":"4 dosya (EN 2 + TR 2) yerleştirildi; build yayıncı tarafından çalıştırılamadı (kabuk aracı yok), commit öncesi gerekli"}

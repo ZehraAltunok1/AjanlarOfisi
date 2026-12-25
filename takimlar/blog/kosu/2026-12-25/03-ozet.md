@@ -2,7 +2,7 @@
 title: "Daily Brief — 25 December 2026"
 type: brief
 date: 2026-12-25
-status: draft
+status: approved
 tags: [security, open-source, developer-tools, policy, ai]
 summary: "A backdoor in anacron reached Ubuntu 26.10, PaperCut cites attacks on internet-facing servers, and Microsoft warns of an unpatched SMB flaw."
 weather: "Heavy patch showers, with a draft through an unexpected back door"

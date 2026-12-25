@@ -2,7 +2,7 @@
 title: "Hollanda'da Bir Mahkeme, Meta'nın Kameralı Gözlüklerinin Satışını Yasakladı"
 type: article
 date: 2026-12-25
-status: draft
+status: approved
 lang: tr
 tags: [privacy, policy, hardware]
 summary: "Amsterdam'daki bir mahkeme, Meta'nın gözlüklerini Hollanda'da satışa sunmasını ve geçerli bir GDPR dayanağı olmadan kayıtlarını işlemesini yasakladı."
