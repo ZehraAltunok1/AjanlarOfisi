@@ -5,6 +5,11 @@
 > Kural önerileri ayrı başlık altında; Zehra onaylarsa `kurallar.md`'ye taşınır.
 
 ## Dersler
+- 2026-12-25 · haber-avcisi · Tatil günlerinde CISA, NVIDIA ve Anthropic haber listeleri boş çıkıyor; HN + Lobsters + TechCrunch ile başlayıp proje sürüm notlarına gitmek sayfa bütçesini daha iyi kullanıyor.
+- 2026-12-25 · yazar · Doğrulayıcının yasak notlarının ("kişi adı verme" gibi) kapsamını 02'deki asıl cümleyle karşılaştır; özetlenince daha geniş okunabiliyor.
+- 2026-12-25 · yayin-yonetmeni · Uygulama açılışındaki zamanlanmış koşu, elle başlatılan koşuyla aynı anda başladı ve 01-haberler.md'yi değiştirdi; elle başlatmadan önce durum.json ve olaylar.jsonl'da aynı günün basladi satırına bak. Ajanlara tahmini ileri saat verme, date ile gerçek saati kullan.
+- 2026-12-25 · cevirmen · Rakam kontrol betiğinde TR binlik noktasını (100.000 €) normalize ederken sürüm numaralarını (1.101.0) bozma; ikisini ayrı kalıpla karşılaştır. Hukuki metinde order → "emir", judgment → "karar" diye baştan ayır.
+- 2026-12-25 · dogrulayici · Taranmış mahkeme PDF'leri WebFetch'te boş geliyor; kaydedilen PDF'e `pdftotext -layout` uygulayıp "De beslissing" bölümünü okumak yetiyor. Apple güvenlik sayfası CVE'yi listelese de araştırmacıyı anmayabilir; bağlamı (AirDrop vb.) araştırmacıya atfet.
 - 2026-12-24 · haber-avcisi · Federal Register PDF'leri okuma aracında ikili veri geliyor ama dosya kaydediliyor; `pdftotext` ek sayfa harcamadan birincil metni veriyor. Forgejo sürüm tarihleri için Codeberg `/api/v1/repos/.../releases` çalışıyor, HTML sayfası bot kontrolü veriyor.
 - 2026-12-24 · dogrulayici · Codeberg'de sürüm notu sayfası açılmazsa `/api/v1/repos/<repo>/contents/release-notes-published/<sürüm>.md` (base64), projenin duyuruları için Mastodon `/api/v1/accounts/<id>/statuses` okunuyor; "yama çıktı mı" sorusunu bu ikisi çözdü.
 - 2026-12-24 · yazar · Takip maddelerinde "aynı gün" gibi göreli zaman yerine tarih yaz; UTC ile Türkiye saati farklı güne düşebiliyor.

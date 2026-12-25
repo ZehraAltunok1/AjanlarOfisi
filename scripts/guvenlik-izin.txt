@@ -1,2 +1,4 @@
 # Yanlış alarm izin listesi: her satır, taramanın görmezden geleceği tam metin.
 # Eklemeden önce bir "# gerekçe" satırı yaz.
+# Debian projesinin herkese açık güvenlik ekibi adresi (kişisel değil), doğrulayıcı notunda anacron bildirimi için geçiyor (2026-12-25)
+security@debian.org
