@@ -2,7 +2,7 @@
 title: "Chatbots Drop Safe Medical Advice Under Pushback, Study Finds"
 type: article
 date: 2026-12-26
-status: draft
+status: approved
 tags: [ai, health, science]
 summary: "In simulated chats, three AI models usually began with safe medical advice, then abandoned it in about 83% of those cases after objections."
 deck: "In simulated conversations, three AI models nearly always started with safe advice and usually gave it up as the patient kept objecting"

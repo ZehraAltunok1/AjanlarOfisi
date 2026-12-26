@@ -2,7 +2,7 @@
 title: "Günün Özeti — 26 Aralık 2026"
 type: brief
 date: 2026-12-26
-status: draft
+status: approved
 lang: tr
 tags: [chips, policy, space, ai]
 summary: "ABD'nin çip ihracat denetimi tasarısı Trump'ın imzasını bekliyor, NASA ikinci onarım yürüyüşünü planlıyor, New York veri merkezlerine kural koyuyor."

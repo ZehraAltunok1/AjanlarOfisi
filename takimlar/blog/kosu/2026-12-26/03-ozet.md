@@ -2,7 +2,7 @@
 title: "Daily Brief — 26 December 2026"
 type: brief
 date: 2026-12-26
-status: draft
+status: approved
 tags: [chips, policy, space, ai]
 summary: "A US chip export-control bill awaits Trump's signature, NASA plans a second repair spacewalk, and New York sets data center rules."
 weather: "Cool in orbit on a single loop, with export controls on the horizon"

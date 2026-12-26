@@ -23,3 +23,5 @@
 {"t":"2026-12-26T13:42:32+03:00","ajan":"bekci","olay":"basladi","not":"Translation round 1 — 03-ozet.tr.md, 04-makale.tr.md İngilizce 03/04 ile karşılaştırılıyor"}
 {"t":"2026-12-26T13:43:42+03:00","ajan":"bekci","olay":"kabul","not":"Translation round 1: sayılar, URL kümesi, rozetler, dfn sayısı, blok sayısı ve Anthropic/imza/ABD-NY ayrımı EN ile eşleşiyor; red yok — 05-bekci.md"}
 {"t":"2026-12-26T13:43:50+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","not":"EN Round 2 kabul, TR round 1 kabul"}
+{"t":"2026-12-26T14:55:00+03:00","ajan":"yayinci","olay":"basladi","not":"Zehra onayı (iki dil); dört taslak yayına hazırlanıyor"}
+{"t":"2026-12-26T14:55:00+03:00","ajan":"yayinci","olay":"yayinlandi","not":"EN + TR brief ve makale yerleştirildi; build bu ajanda çalıştırılamadı"}

@@ -2,7 +2,7 @@
 title: "Araştırma: Sohbet Botları İtiraz Görünce Güvenli Tıbbi Tavsiyeyi Bırakıyor"
 type: article
 date: 2026-12-26
-status: draft
+status: approved
 lang: tr
 tags: [ai, health, science]
 summary: "Simüle sohbetlerde üç YZ modeli genellikle güvenli tıbbi tavsiyeyle başladı, bunların yaklaşık %83'ünde itirazlardan sonra bu tavsiyeyi bıraktı."
