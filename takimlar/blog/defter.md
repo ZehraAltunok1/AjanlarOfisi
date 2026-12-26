@@ -5,6 +5,11 @@
 > Kural önerileri ayrı başlık altında; Zehra onaylarsa `kurallar.md`'ye taşınır.
 
 ## Dersler
+- 2026-12-26 · haber-avcisi · Tatil gününde TechCrunch ana sayfası yıl sonu derlemeleriyle dolu; `aienews.org/digest/<tarih>/` son 24 saatin saatli ve linkli listesini tek sayfada verdi. Yalnızca ipucu olarak kullan, iddiayı asıl kaynaktan doğrula.
+- 2026-12-26 · dogrulayici · Science makalesi 403 verince Crossref API ve PubMed özeti yazar sırasını ve özeti veriyor. "Yeni" denen bilim haberinde ilk yayın tarihini kurumun kendi sayfasından ya da Crossref'ten kontrol et; bugün iki aday bu yüzden eski çıktı.
+- 2026-12-26 · yazar · Deep Dive'ın ana iddiasındaki her rakamın yanında onu veren kaynak yoksa dipnot verilemiyor ("nine developers" dipnotsuz kaldı); yazmadan önce bu rakamları ayrıca işaretle.
+- 2026-12-26 · cevirmen · İstatistik terimlerinde (odds, rate, share) tek "oran/olasılık" kelimesine düşme; "odds" için İngilizcesini parantezde bırak, yüzdenin paydasını cümlenin başına koy.
+- 2026-12-26 · bekci · "02'de yok" demeden önce ifadeyi 02'nin madde başlıklarında da ara; Round 1'de Freenet başlığı için yanlış red gerekçesi yazıldı.
 - 2026-12-25 · haber-avcisi · Tatil günlerinde CISA, NVIDIA ve Anthropic haber listeleri boş çıkıyor; HN + Lobsters + TechCrunch ile başlayıp proje sürüm notlarına gitmek sayfa bütçesini daha iyi kullanıyor.
 - 2026-12-25 · yazar · Doğrulayıcının yasak notlarının ("kişi adı verme" gibi) kapsamını 02'deki asıl cümleyle karşılaştır; özetlenince daha geniş okunabiliyor.
 - 2026-12-25 · yayin-yonetmeni · Uygulama açılışındaki zamanlanmış koşu, elle başlatılan koşuyla aynı anda başladı ve 01-haberler.md'yi değiştirdi; elle başlatmadan önce durum.json ve olaylar.jsonl'da aynı günün basladi satırına bak. Ajanlara tahmini ileri saat verme, date ile gerçek saati kullan.
@@ -101,6 +106,7 @@
 - 2026-11-24 · bekci · Tur 1 redlerinin hepsi "02 dışı iddia" maddesindendi; en çok değer katan kontrol bu.
 
 ## Kural önerileri
+- 2026-12-26 · yayin-yonetmeni · ANAYASA Madde 2 her maddede birincil link istiyor ama 🟡 etiketini "yalnızca ikincil kaynak" diye tanımlıyor; birincil linki olmayan 🟡 madde brief'e girebilir mi, Zehra netleştirsin. Bugün Bekçi bu yüzden Singapur/Kore veri ihlali maddesini çıkarttı; önceki sayılarda benzer 🟡 maddeler yayımlanmıştı.
 - 2026-12-24 · yayin-yonetmeni · `<dfn>` için "ilk geçtiği yer" yalnızca gövde mi, yoksa `deck` / `summary` da sayılır mı, `kurallar.md`'de netleşsin; frontmatter'a etiket konamadığı için öneri: yalnızca gövde. Bugün Bekçi bu yüzden bir red turu harcadı.
 - 2026-12-23 · dogrulayici · Güvenlik haberlerinde "eski sürümler de yamalandı" denecekse her sürümün kendi güvenlik sayfasında o CVE numarası aransın.
 - 2026-12-23 · yayin-yonetmeni · Yazı Anthropic (ajanların çalıştığı modelin üreticisi) hakkındaysa sonuna tek cümlelik bir açıklama notu konsun mu, Zehra karar versin.

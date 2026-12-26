@@ -1,0 +1,25 @@
+{"t":"2026-12-26T13:22:39+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"zamanlanmış koşu (açılışta)"}
+{"t":"2026-12-26T13:22:52+03:00","ajan":"haber-avcisi","olay":"basladi","not":"en fazla 30 sayfa taranacak"}
+{"t":"2026-12-26T13:27:38+03:00","ajan":"haber-avcisi","olay":"bitti","cikti":"01-haberler.md","not":"13 aday, 30 sayfa"}
+{"t":"2026-12-26T13:27:50+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"haber-avcisi","kime":"dogrulayici","not":"01-haberler.md, 13 aday, 30 sayfa"}
+{"t":"2026-12-26T13:28:28+03:00","ajan":"dogrulayici","olay":"basladi","not":"13 aday kontrol edilecek"}
+{"t":"2026-12-26T13:34:27+03:00","ajan":"dogrulayici","olay":"bitti","cikti":"02-dogrulanmis.md","not":"✅ 8 · 🟡 4 · ⛔ 0 · 1 eski (elendi); ⚠️ şüpheli talimat: docs.z.ai, uygulanmadı"}
+{"t":"2026-12-26T13:34:31+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"dogrulayici","kime":"yazar","not":"02-dogrulanmis.md ✅8 🟡4 ⛔0"}
+{"t":"2026-12-26T13:34:55+03:00","ajan":"yazar","olay":"basladi","not":"7 maddelik brief + Deep Dive #1"}
+{"t":"2026-12-26T13:36:21+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md, 04-makale.md","not":"brief 7 madde; makale 912 kelime"}
+{"t":"2026-12-26T13:36:33+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"03-ozet.md + 04-makale.md"}
+{"t":"2026-12-26T13:38:36+03:00","ajan":"bekci","olay":"basladi","not":"Round 1 — 03-ozet.md, 04-makale.md denetleniyor"}
+{"t":"2026-12-26T13:39:12+03:00","ajan":"bekci","olay":"red","not":"Round 1: (1) item 3 birincil kaynak yok, (2) Freenet başlığı 02 dışı, (3) Çin tepkisi hedge yok — 05-bekci.md"}
+{"t":"2026-12-26T13:39:22+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"yazar","not":"R1 red: birincilsiz ihlal maddesi, Freenet başlığı, Çin tepkisi"}
+{"t":"2026-12-26T13:39:37+03:00","ajan":"yazar","olay":"basladi","not":"bekci tur 1 düzeltmeleri"}
+{"t":"2026-12-26T13:39:40+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md, 04-makale.md","not":"bekci tur 1 düzeltmeleri"}
+{"t":"2026-12-26T13:39:53+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"Round 2: brief 6 madde"}
+{"t":"2026-12-26T13:40:04+03:00","ajan":"bekci","olay":"basladi","not":"Round 2 — 03-ozet.md, 04-makale.md yeniden denetleniyor"}
+{"t":"2026-12-26T13:40:25+03:00","ajan":"bekci","olay":"kabul","not":"Round 2: Round 1 red gerekçeleri giderildi; Freenet başlığı 02 satır 131 ile eşleşiyor; 04 sözcük sayısı 1112 (Sources dahil), red değil — 05-bekci.md"}
+{"t":"2026-12-26T13:40:37+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"cevirmen","not":"İngilizce Round 2 kabul"}
+{"t":"2026-12-26T13:40:45+03:00","ajan":"cevirmen","olay":"basladi","not":"03-ozet.md ve 04-makale.md Türkçeye çevriliyor"}
+{"t":"2026-12-26T13:42:19+03:00","ajan":"cevirmen","olay":"bitti","cikti":"03-ozet.tr.md, 04-makale.tr.md","not":"brief 6 madde; makale 964 kelime (EN 1112); URL, dfn, rozet, dipnot sayıları aynı"}
+{"t":"2026-12-26T13:42:29+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"cevirmen","kime":"bekci","not":"03-ozet.tr.md + 04-makale.tr.md"}
+{"t":"2026-12-26T13:42:32+03:00","ajan":"bekci","olay":"basladi","not":"Translation round 1 — 03-ozet.tr.md, 04-makale.tr.md İngilizce 03/04 ile karşılaştırılıyor"}
+{"t":"2026-12-26T13:43:42+03:00","ajan":"bekci","olay":"kabul","not":"Translation round 1: sayılar, URL kümesi, rozetler, dfn sayısı, blok sayısı ve Anthropic/imza/ABD-NY ayrımı EN ile eşleşiyor; red yok — 05-bekci.md"}
+{"t":"2026-12-26T13:43:50+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","not":"EN Round 2 kabul, TR round 1 kabul"}
