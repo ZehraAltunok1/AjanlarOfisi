@@ -1,0 +1,6 @@
+{"t":"2026-12-27T20:25:36+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"medya koşusu: 2026-12-27 yayını"}
+{"t":"2026-12-27T20:26:00+03:00","ajan":"icerik-uretici","olay":"basladi","not":"iki dilli paylaşım paketi"}
+{"t":"2026-12-27T20:28:00+03:00","ajan":"icerik-uretici","olay":"bitti","cikti":"01-paket.md, 01-paket.tr.md","not":"3 kanal, 5 dizi gönderisi (iki dil)"}
+{"t":"2026-12-27T20:30:00+03:00","ajan":"bekci","olay":"basladi","not":"medya turu 1: 01-paket.md + 01-paket.tr.md, yayınlanmış 2026-12-27 yazılarıyla karşılaştırma"}
+{"t":"2026-12-27T20:30:00+03:00","ajan":"bekci","olay":"kabul","cikti":"02-bekci.md","not":"medya turu 1 kabul; 8/8 madde; notlar: 'Also today' (Japonya 25 Aralık) düzeltme önerisi, TR dizi 3/5 ~273 karakter"}
+{"t":"2026-12-27T20:28:39+03:00","ajan":"yayin-yonetmeni","olay":"paylasima-hazir","not":"Bekçi medya turu 1 kabul"}

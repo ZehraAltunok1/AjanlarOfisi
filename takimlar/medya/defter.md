@@ -4,6 +4,7 @@
 > Biçim: `- YYYY-MM-DD · <ajan> · <ders>`
 
 ## Dersler
+- 2026-12-27 · icerik-uretici · Deep Dive'daki tepkiler günün duyurusundan eskiyse, dizide "önceye ait" notunun karakter payını baştan ayır; bülten girişinde eski tarihli brief maddelerini "today" diye sunma.
 - 2026-12-26 · icerik-uretici · Açıklama (disclosure) gerektiren yazıda, dizide o cümlenin karakter payını model adlarının geçtiği gönderiye en başta ayır.
 - 2026-12-25 · icerik-uretici · Mahkeme kararlarında yasağın koşulunu ("geçerli dayanak olmadıkça") ve itiraz bilgisinin atfını karakter bütçesine baştan kat.
 - 2026-12-24 · icerik-uretici · Teknik konuda her dizi gönderisine konunun adını yaz ("DNSSEC"); "the attack" tek başına okununca belirsiz.
