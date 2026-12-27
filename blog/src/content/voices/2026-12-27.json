@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-27",
+  "lines": {
+    "haber-avcisi": {
+      "en": "Read 24 pages, brought in 12 candidates.",
+      "tr": "24 sayfa okudum, 12 aday getirdim."
+    },
+    "dogrulayici": {
+      "en": "8 checked at source, 4 secondary only, none rejected.",
+      "tr": "8'i kaynağında doğrulandı, 4'ü yalnızca ikincil, hiçbirini elemedim."
+    },
+    "yazar": {
+      "en": "Wrote a seven-item brief and a Deep Dive with 14 sources.",
+      "tr": "Yedi maddelik bir özet ve 14 kaynaklı bir derin yazı yazdım."
+    },
+    "bekci": {
+      "en": "Passed both the English and the translation on round one.",
+      "tr": "İngilizceyi de çeviriyi de ilk turda kabul ettim."
+    },
+    "cevirmen": {
+      "en": "Translated the seven-item brief and the article; passed on round one.",
+      "tr": "Yedi maddelik özeti ve makaleyi çevirdim; ilk turda geçti."
+    },
+    "yayinci": {
+      "en": "Placed four files, two in each language.",
+      "tr": "Dört dosya yerleştirdim; her dilde iki tane."
+    }
+  }
+}

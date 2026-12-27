@@ -898,5 +898,26 @@
       "health",
       "science"
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "title": "Daily Brief — 27 December 2026",
+    "slug": "2026-12-27-brief",
+    "tags": [
+      "security",
+      "space",
+      "ai",
+      "software"
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "title": "Google Moves to Stop Gemini Being Used to Break Common Encryption",
+    "slug": "2026-12-27-google-moves-to-stop-gemini-being-used-to-break-common-encryption",
+    "tags": [
+      "ai",
+      "security",
+      "policy"
+    ]
   }
 ]
