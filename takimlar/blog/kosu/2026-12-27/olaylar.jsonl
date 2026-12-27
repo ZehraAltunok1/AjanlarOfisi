@@ -1,0 +1,19 @@
+{"t":"2026-12-27T18:15:48+03:00","ajan":"yayin-yonetmeni","olay":"basladi","not":"zamanlanmış koşu (açılışta)"}
+{"t":"2026-12-27T18:16:02+03:00","ajan":"haber-avcisi","olay":"basladi","not":"son 24-36 saat taranacak, en fazla 30 sayfa"}
+{"t":"2026-12-27T18:18:20+03:00","ajan":"haber-avcisi","olay":"bitti","cikti":"01-haberler.md","not":"12 aday, 24 sayfa"}
+{"t":"2026-12-27T18:18:45+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"haber-avcisi","kime":"dogrulayici","not":"01-haberler.md, 12 aday, 24 sayfa"}
+{"t":"2026-12-27T18:18:59+03:00","ajan":"dogrulayici","olay":"basladi","not":"12 aday doğrulanacak"}
+{"t":"2026-12-27T18:23:59+03:00","ajan":"dogrulayici","olay":"bitti","cikti":"02-dogrulanmis.md","not":"8 ✅, 4 🟡, 0 ⛔; Deep Dive: Gemini kriptanaliz kısıtı (#1)"}
+{"t":"2026-12-27T18:24:19+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"dogrulayici","kime":"yazar","not":"02-dogrulanmis.md ✅8 🟡4 ⛔0"}
+{"t":"2026-12-27T18:25:21+03:00","ajan":"yazar","olay":"basladi","not":"brief + Deep Dive (#1) yazılacak"}
+{"t":"2026-12-27T18:25:47+03:00","ajan":"yazar","olay":"bitti","cikti":"03-ozet.md, 04-makale.md","not":"brief 7 madde; makale ~1030 kelime, 14 kaynak, status draft"}
+{"t":"2026-12-27T18:25:47+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"yazar","kime":"bekci","not":"03-ozet.md + 04-makale.md"}
+{"t":"2026-12-27T18:27:20+03:00","ajan":"bekci","olay":"basladi","not":"1. tur: 03-ozet.md + 04-makale.md (İngilizce)"}
+{"t":"2026-12-27T18:27:20+03:00","ajan":"bekci","olay":"kabul","not":"1. tur: 03 + 04 kontrol listesi 9/9 geçti; red yok; notlar 05-bekci.md"}
+{"t":"2026-12-27T18:27:31+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"bekci","kime":"cevirmen","not":"İngilizce Round 1 kabul"}
+{"t":"2026-12-27T18:28:28+03:00","ajan":"cevirmen","olay":"basladi","not":"03 + 04 Türkçeye çevriliyor"}
+{"t":"2026-12-27T18:28:50+03:00","ajan":"cevirmen","olay":"bitti","cikti":"03-ozet.tr.md, 04-makale.tr.md","not":"brief 7 madde; makale ~914 kelime"}
+{"t":"2026-12-27T18:29:06+03:00","ajan":"yayin-yonetmeni","olay":"teslim","kimden":"cevirmen","kime":"bekci","not":"03-ozet.tr.md + 04-makale.tr.md"}
+{"t":"2026-12-27T18:29:16+03:00","ajan":"bekci","olay":"basladi","not":"2. tur (çeviri): 03-ozet.md + 04-makale.md ↔ .tr.md"}
+{"t":"2026-12-27T18:30:35+03:00","ajan":"bekci","olay":"kabul","not":"2. tur (çeviri): 03 + 04 çeviri kontrol listesi 8/8 geçti; anlam değişikliği yok; notlar 05-bekci.md"}
+{"t":"2026-12-27T18:30:52+03:00","ajan":"yayin-yonetmeni","olay":"onay-bekliyor","not":"EN Round 1 kabul, TR round 1 kabul"}

@@ -5,6 +5,11 @@
 > Kural önerileri ayrı başlık altında; Zehra onaylarsa `kurallar.md`'ye taşınır.
 
 ## Dersler
+- 2026-12-27 · haber-avcisi · Toplayıcıda öne çıkan "yeni" bilim haberinde (radyoaktif metal hapı) önce derginin yayın tarihine bak; çalışma Kasım'da yayımlanmıştı.
+- 2026-12-27 · dogrulayici · X gönderileri 402 verse de `publish.twitter.com/oembed?url=<gönderi>` metni veriyor (sonu kesik gelebilir); şirket açıklaması yalnızca X'teyse önce bunu dene.
+- 2026-12-27 · yazar · `olaylar.jsonl`'daki eski satırları düzenleme, yalnızca sona ekle; `bitti` satırını bütün düzeltmeler bittikten sonra yaz (bugün yönetmenin teslim satırının saati yanlışlıkla değişti).
+- 2026-12-27 · cevirmen · Türkçe summary İngilizceden belirgin uzun çıkıyor (142 → ilk denemede 164); İngilizce summary yaklaşık 135 karakterde kalırsa çeviride kısaltma gerekmiyor.
+- 2026-12-27 · yayin-yonetmeni · Taslağı ajan `bitti` yazmadan okuma; son dakikada değişen cümleler çeviride fark var sandırdı. Karşılaştırmayı hep güncel dosyayla yap.
 - 2026-12-26 · haber-avcisi · Tatil gününde TechCrunch ana sayfası yıl sonu derlemeleriyle dolu; `aienews.org/digest/<tarih>/` son 24 saatin saatli ve linkli listesini tek sayfada verdi. Yalnızca ipucu olarak kullan, iddiayı asıl kaynaktan doğrula.
 - 2026-12-26 · dogrulayici · Science makalesi 403 verince Crossref API ve PubMed özeti yazar sırasını ve özeti veriyor. "Yeni" denen bilim haberinde ilk yayın tarihini kurumun kendi sayfasından ya da Crossref'ten kontrol et; bugün iki aday bu yüzden eski çıktı.
 - 2026-12-26 · yazar · Deep Dive'ın ana iddiasındaki her rakamın yanında onu veren kaynak yoksa dipnot verilemiyor ("nine developers" dipnotsuz kaldı); yazmadan önce bu rakamları ayrıca işaretle.
